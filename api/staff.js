@@ -56,6 +56,23 @@ async function handler(req, res) {
       if (!who) return res.status(401).json({ error: 'Please sign in.' });
       return res.status(200).json({ email: who });
     }
+    if (b.action === 'bookings' || b.action === 'setStatus') {
+      const who = await staffFromToken(b.token);
+      if (!who) return res.status(401).json({ error: 'Please sign in.' });
+      if (b.action === 'setStatus') {
+        const ref = String(b.ref || '').toUpperCase(), st = String(b.status || '');
+        if (!/^QR-\d{6}$/.test(ref) || ['awaiting payment', 'paid', 'room sent', 'completed', 'cancelled'].indexOf(st) < 0) return res.status(400).json({ error: 'Invalid request' });
+        await redis([['HSET', 'qr:bk:' + ref, 'status', st, 'updatedBy', who, 'updated', String(Date.now())]]);
+        return res.status(200).json({ ok: true });
+      }
+      const refs = (await redis([['ZREVRANGE', 'qr:bookings', 0, 99]]))[0] || [];
+      if (!refs.length) return res.status(200).json({ bookings: [] });
+      const rows = await redis(refs.map(r => ['HGETALL', 'qr:bk:' + r]));
+      const list = rows.map(toObj).filter(x => x.ref);
+      const gone = refs.filter((r, i) => !toObj(rows[i]).ref);
+      if (gone.length) await redis([['ZREM', 'qr:bookings', ...gone]]);
+      return res.status(200).json({ bookings: list });
+    }
     if (b.action === 'logout') {
       if (b.token) await redis([['DEL', 'qr:sess:' + String(b.token).slice(0, 100)]]);
       return res.status(200).json({ ok: true });

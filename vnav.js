@@ -38,7 +38,7 @@
         '<li><button aria-expanded="false"><span class="vn-g"><b>Veridian Consultants</b></span></button><ul class="vn-sub">' +
         a("/#consultancy", "Overview") + a("/#c-about", "About the company") + a("/#c-projects", "Projects") + a("/#c-contact", "Consultants contact") + '</ul></li>' +
         a("/#founder", "Founder") + a("/#community", "Community projects") +
-        '<li><a href="/quiet-room"' + (on === "quiet-room" ? ' class="on" aria-current="page"' : '') + '><span class="vn-g"><b>Feel better today</b><small>Quiet Room · private sessions</small></span><span class="vn-new">New</span></a></li>' +
+        '<li><a href="/quiet-room"' + (on === "quiet-room" ? ' class="on" aria-current="page"' : '') + '>Quiet Room<span class="vn-new">New</span></a></li>' +
         a("/school", "Zaytoun School") +
         '<li><button aria-expanded="false">E-Learning</button><ul class="vn-sub">' + a("/#courses", "Online courses") + a("/#adult-learning", "Computer &amp; English for adults") + a("/#ebooks", "E-books") + '</ul></li>' +
         a("/#contact", "Contact us") +

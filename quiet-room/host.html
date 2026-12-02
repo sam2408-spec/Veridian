@@ -25,6 +25,15 @@ input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--li
 .note{font-size:.88rem;color:var(--mut)}
 .err{color:#b4432f;font-weight:600}
 .list a{color:var(--acc)}
+.bk{border:1px solid var(--line);border-left:5px solid #FDBA1E;border-radius:6px;padding:12px 14px;margin-top:12px}
+.bk.paid,.bk.room-sent{border-left-color:#153462}.bk.completed{border-left-color:#2f7d3a;opacity:.75}.bk.cancelled{border-left-color:#b4432f;opacity:.6}
+.bk .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.bk b.code{font:700 1rem ui-monospace,Menlo,Consolas,monospace}
+.bk dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:.95rem}.bk dt{color:var(--mut)}.bk dd{margin:0}
+.bk .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bk select{width:auto;padding:6px 8px}
+.bk .btn{margin:0;min-height:38px;font-size:14px}
+.reveal{background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 .list div{padding:8px 0;border-bottom:1px solid var(--line)}
 </style>
 </head>
@@ -33,6 +42,12 @@ input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--li
 <header><p class="note" style="margin:0">Quiet Room · staff only · <span id="who"></span> · <button id="out-btn" style="background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0">Sign out</button></p><h1>Psychologist console</h1></header>
 
 <div class="card">
+<h2>Bookings <button class="btn ghost" id="refresh" style="min-height:34px;padding:0 12px;margin:0 0 0 8px;font-size:14px">Refresh</button></h2>
+<p class="note" style="margin:0">Visible only to signed-in staff. Newest first.</p>
+<div id="bk"><p class="note">Loading…</p></div>
+</div>
+
+<div class="card" id="roomcard">
 <h2>Open a room for a paid booking</h2>
 <p class="note" style="margin:0">Use this after the client's payment slip has been checked on WhatsApp.</p>
 <label for="code">Booking code</label><input id="code" placeholder="QR-123456" autocapitalize="characters">
@@ -86,6 +101,22 @@ $("go").onclick=function(){
     try{localStorage.setItem("qr_host_rooms",JSON.stringify(r.slice(0,50)))}catch(e){}draw();
   }).catch(function(e){$("msg").textContent=e.message;if(/sign in/i.test(e.message))setTimeout(signout,1500)}).then(function(){$("go").disabled=false});
 };
+function post(b){b.token=tok;return fetch("/api/staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){if(r.status===401)signout();if(!r.ok)throw new Error(d.error||"Error");return d})})}
+function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var STS=["awaiting payment","paid","room sent","completed","cancelled"];
+function loadBk(){post({action:"bookings"}).then(function(d){var L=d.bookings||[];
+  if(!L.length){$("bk").innerHTML='<p class="note">No bookings yet.</p>';return}
+  $("bk").innerHTML=L.map(function(x){var w=x.whenIso?new Date(x.whenIso).toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):x.when;
+   return '<div class="bk '+x.status.replace(/ /g,"-")+'"><div class="top"><b class="code">'+esc(x.ref)+'</b><span>'+esc(w)+'</span></div><dl>'+
+   '<dt>Session</dt><dd>'+esc(x.length)+' · '+esc(x.format)+' · '+esc(x.lang)+'</dd><dt>Type</dt><dd>'+esc(x.type)+' · '+esc(x.total)+'</dd><dt>Name</dt><dd>'+esc(x.nick||"—")+'</dd>'+
+   '<dt>Emergency</dt><dd><button class="reveal" data-ec="'+esc(x.emergency)+'">Show</button></dd><dt>Booked</dt><dd>'+new Date(+x.created).toLocaleString()+'</dd></dl>'+
+   '<div class="acts"><select data-ref="'+esc(x.ref)+'" aria-label="Status">'+STS.map(function(s){return '<option'+(s===x.status?' selected':'')+'>'+s+'</option>'}).join("")+'</select>'+
+   '<button class="btn" data-open="'+esc(x.ref)+'" data-min="'+esc(x.minutes)+'" data-fmt="'+(/voice/i.test(x.format)?"voice":"chat")+'">Open room</button></div></div>'}).join("")
+ }).catch(function(e){$("bk").innerHTML='<p class="err">'+esc(e.message)+'</p>'})}
+$("bk").addEventListener("click",function(e){var r=e.target.closest(".reveal");if(r){r.outerHTML=esc(r.dataset.ec||"—");return}
+ var o=e.target.closest("[data-open]");if(o){$("code").value=o.dataset.open;$("min").value=o.dataset.min;$("fmt").value=o.dataset.fmt;$("roomcard").scrollIntoView({behavior:"smooth"});$("go").focus()}});
+$("bk").addEventListener("change",function(e){var s=e.target.closest("select[data-ref]");if(!s)return;post({action:"setStatus",ref:s.dataset.ref,status:s.value}).then(loadBk).catch(function(x){alert(x.message)})});
+$("refresh").onclick=loadBk;loadBk();
 $("copy").onclick=function(){var t=$("clink").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("copy").textContent="Copied"},function(){})};
 })();
 </script>

@@ -377,6 +377,11 @@ $("#pay").onclick=function(){
   var ref="QR-"+String(rec.id).slice(-6);rec.ref=ref;rec.status="awaiting payment";save();
   var q={ref:ref,total:totalTxt(),len:durLabel(st.dur),fmt:fmtLabel(st.fmt),lang:st.lang,type:st.mode==="pack"?"Pack of 4":"One session",when:slotText(),name:db.profile.nick||""};
   st.mode="one";update();
+  var wd=null;try{wd=new Date(days[st.day]);wd.setHours(st.slot,0,0,0);wd=wd.toISOString()}catch(e){wd=""}
+  var payUrl="/quiet-room/pay?"+Object.keys(q).map(function(k){return k+"="+encodeURIComponent(q[k])}).join("&");
+  var go=function(){location.href=payUrl};
+  try{fetch("/api/booking",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({ref:ref,when:q.when,whenIso:wd,length:q.len,minutes:rec.dur,format:q.fmt,lang:q.lang,type:q.type,total:q.total,nick:db.profile.nick,emergency:db.profile.ec})}).then(go,go);setTimeout(go,2500)}catch(e){go()}
+  return;
   location.href="/quiet-room/pay?"+Object.keys(q).map(function(k){return k+"="+encodeURIComponent(q[k])}).join("&");
 };
 
