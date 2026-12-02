@@ -8,8 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/png" href="/img/icon-512.png">
 <style>
-:root{--bg:#eef1f2;--card:#fff;--ink:#1b2330;--mut:#5d6877;--acc:#1f6f6b;--line:#d5dcdf;--mine:#dcefec;--theirs:#e7eaf0;--navy:#153462;--warn:#b4432f}
-@media (prefers-color-scheme:dark){:root{--bg:#10161c;--card:#18212a;--ink:#e8edf1;--mut:#9aa6b3;--acc:#5fc2b8;--line:#2a3541;--mine:#1c3b38;--theirs:#232d39;color-scheme:dark}}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#14213a;--mut:#4a5670;--acc:#153462;--line:#dde3ec;--mine:#dcefec;--theirs:#e7eaf0;--navy:#153462;--warn:#b4432f}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1a33;--card:#132a52;--ink:#e9eef7;--mut:#aab6cc;--acc:#FDBA1E;--line:#24395f;--mine:#1c3b38;--theirs:#232d39;color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -20,13 +20,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-app
 .clock{font:700 1.4rem ui-monospace,Menlo,Consolas,monospace;color:var(--navy);min-width:4.5ch;text-align:right}
 .clock.warn{color:var(--warn)}
 @media (prefers-color-scheme:dark){.clock{color:#FDBA1E}}
-.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--acc);transform-origin:left;transition:transform .5s linear}
+.bar{height:5px;background:#e9edf4;border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:#FDBA1E;transform-origin:left;transition:transform .5s linear}
 .state{margin:12px 0 0;padding:10px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:.95rem}
 .state.ok{border-color:var(--acc)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9aa6b3;margin-right:6px;vertical-align:1px}.dot.on{background:#2f9e5a}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9aa6b3;margin-right:6px;vertical-align:1px}.dot.on{background:#FDBA1E}
 .call{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 button{font:inherit}
-.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#153462;color:#fff;font-weight:600;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.red{background:var(--warn)}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
@@ -35,6 +35,8 @@ button{font:inherit}
 .m small{display:block;font-size:.72rem;color:var(--mut);margin-top:3px}
 .m.me{align-self:flex-end;background:var(--mine);border-bottom-right-radius:4px}
 .m.them{align-self:flex-start;background:var(--theirs);border-bottom-left-radius:4px}
+.m.cli{background:#FDBA1E;color:#153462}.m.cli small{color:#5a4300}
+.m.psy{background:#153462;color:#fff}.m.psy small{color:#cfd8ea}
 .m.sys{align-self:center;background:none;color:var(--mut);font-size:.85rem;text-align:center}
 .send{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
 .send textarea{flex:1;resize:none;min-height:46px;max-height:140px;border:1px solid var(--line);border-radius:22px;padding:11px 16px;font:inherit;background:var(--card);color:var(--ink)}
@@ -117,7 +119,7 @@ function alertMsg(t){add("sys",t)}
 
 function handleMsgs(list){list.forEach(function(m){since++;
   if(m.f==="sys"){if(m.t==="start")add("sys","The session started at "+hm(m.at)+".");else if(m.t==="ended")add("sys","The session was ended "+(m.by===role?"by you":"by "+them())+".");return}
-  add(m.f===role?"me":"them",m.t,m.at)})}
+  add((m.f===role?"me ":"them ")+(m.f==="host"?"psy":"cli"),m.t,m.at)})}
 
 function finish(){
   hangup(false);clearInterval(tk);
@@ -139,7 +141,7 @@ var pt=null;
 function poll(){
   if(busy)return;busy=true;
   api({action:"poll",since:since}).then(function(d){
-    handleMsgs(d.msgs||[]);(d.signals||[]).forEach(onSignal);
+    role=d.role;handleMsgs(d.msgs||[]);(d.signals||[]).forEach(onSignal);
     if(d.status==="ended"){render(d);finish();clearTimeout(pt);return}
     render(d);schedule();
   }).catch(function(e){setState(e.message);if(/not valid|does not exist|closed/.test(e.message)){$("clock").textContent="";return}schedule(4000)})
