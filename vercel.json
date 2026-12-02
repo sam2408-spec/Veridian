@@ -1,4 +1,7 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/heartspace", "destination": "/quiet-room", "permanent": false }
+  ]
 }

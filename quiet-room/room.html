@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Session room · Quiet Room</title>
+<title>Session room · Heartspace</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/png" href="/img/icon-512.png">
@@ -48,7 +48,7 @@ button{font:inherit}
 <body>
 <div class="app" id="app">
   <div class="head">
-    <div><b>Quiet Room</b><div class="sub" id="sub">Private session · no camera</div></div>
+    <div><b>Heartspace</b><div class="sub" id="sub">Private session · no camera</div></div>
     <div class="clock" id="clock" aria-live="off">--:--</div>
   </div>
   <div class="bar"><i id="bar"></i></div>
@@ -124,7 +124,7 @@ function handleMsgs(list){list.forEach(function(m){since++;
 function finish(){
   hangup(false);clearInterval(tk);
   $("inp").disabled=true;$("snd").disabled=true;$("callbox").innerHTML="";$("clock").textContent="00:00";$("bar").style.transform="scaleX(0)";
-  setState("This session has ended. Thank you for being here."+(role==="client"?' You can book again whenever you are ready: <a href="/quiet-room">Quiet Room</a>.':""));
+  setState("This session has ended. Thank you for being here."+(role==="client"?' You can book again whenever you are ready: <a href="/quiet-room">Heartspace</a>.':""));
 }
 
 var tk=setInterval(function(){

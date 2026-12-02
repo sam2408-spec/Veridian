@@ -1,4 +1,4 @@
-/* Veridian site menu for pages outside the main page (Quiet Room): same navy side panel, amber edge and serif type as veridian.lk.
+/* Veridian site menu for pages outside the main page (Heartspace): same navy side panel, amber edge and serif type as veridian.lk.
    Call VNav.draw("quiet-room") on load. */
 (function () {
   var css =
@@ -38,11 +38,11 @@
         '<li><button aria-expanded="false"><span class="vn-g"><b>Veridian Consultants</b></span></button><ul class="vn-sub">' +
         a("/#consultancy", "Overview") + a("/#c-about", "About the company") + a("/#c-projects", "Projects") + a("/#c-contact", "Consultants contact") + '</ul></li>' +
         a("/#founder", "Founder") + a("/#community", "Community projects") +
-        '<li><a href="/quiet-room"' + (on === "quiet-room" ? ' class="on" aria-current="page"' : '') + '>Quiet Room<span class="vn-new">New</span></a></li>' +
+        '<li><a href="/quiet-room"' + (on === "quiet-room" ? ' class="on" aria-current="page"' : '') + '>Heartspace<span class="vn-new">New</span></a></li>' +
         a("/school", "Zaytoun School") +
         '<li><button aria-expanded="false">E-Learning</button><ul class="vn-sub">' + a("/#courses", "Online courses") + a("/#adult-learning", "Computer &amp; English for adults") + a("/#ebooks", "E-books") + '</ul></li>' +
         a("/#contact", "Contact us") +
-        '</ul></nav><div class="vn-mini">+94 76 171 8171<br>+94 11 228 5097<br>veridian@sltnet.lk<br><a href="/quiet-room/staff" style="color:inherit;opacity:.8">Heartspace</a></div>';
+        '</ul></nav><div class="vn-mini">+94 76 171 8171<br>+94 11 228 5097<br>veridian@sltnet.lk<br><a href="/quiet-room/staff" style="color:inherit;opacity:.8">Staff login</a></div>';
       var shade = document.createElement("button"); shade.className = "vn-shade"; shade.tabIndex = -1; shade.setAttribute("aria-label", "Close menu");
       var top = document.createElement("div"); top.className = "vn-top";
       top.innerHTML = '<a class="vn-brand" href="/"><img src="/img/mark.png" alt="Veridian logo"><b>VERIDIAN</b></a><button class="vn-btn" id="vn-btn" aria-expanded="false" aria-controls="vn-side"><span></span>Menu</button>';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Payment · Quiet Room</title>
+<title>Payment · Heartspace</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" href="/img/icon-512.png">
 <style>
@@ -34,13 +34,13 @@ ol{padding-left:1.3em;margin:8px 0 0}li{margin:4px 0}
 </head>
 <body>
 <div class="wrap">
-<header><p class="kick">Quiet Room · Payment</p><h1>Complete your payment</h1></header>
+<header><p class="kick">Heartspace · Payment</p><h1>Complete your payment</h1></header>
 
 <div class="card">
 <h2>Your booking</h2>
 <dl id="sum"></dl>
 <p style="margin:14px 0 0">Booking code <span class="ref" id="ref"></span></p>
-<p class="note" style="margin:6px 0 0">Use this code as your payment reference. It does not mention Quiet Room.</p>
+<p class="note" style="margin:6px 0 0">Use this code as your payment reference. It does not mention Heartspace.</p>
 </div>
 
 <div class="card">
@@ -64,8 +64,8 @@ ol{padding-left:1.3em;margin:8px 0 0}li{margin:4px 0}
 <p class="note" style="margin:10px 0 0">WhatsApp +94 76 171 8171 · Questions are welcome too.</p>
 </div>
 
-<p class="help">Quiet Room is not an emergency service. To talk to someone straight away, call 1333 (CCCline) or 1926 (National Mental Health Helpline), free and open 24 hours. In an emergency call 119 (police) or 1990 (Suwa Seriya ambulance).</p>
-<p class="note"><a href="/quiet-room" style="color:inherit">← Back to Quiet Room</a></p>
+<p class="help">Heartspace is not an emergency service. To talk to someone straight away, call 1333 (CCCline) or 1926 (National Mental Health Helpline), free and open 24 hours. In an emergency call 119 (police) or 1990 (Suwa Seriya ambulance).</p>
+<p class="note"><a href="/quiet-room" style="color:inherit">← Back to Heartspace</a></p>
 </div>
 <script>
 (function(){
@@ -81,7 +81,7 @@ var ob=document.getElementById("o-bank"),bk=document.getElementById("bank");
 ob.onclick=function(){bk.hidden=!bk.hidden;ob.setAttribute("aria-expanded",!bk.hidden);
  if(!bk.dataset.ready){bk.dataset.ready=1;document.getElementById("bank-dl").innerHTML=B.map(function(r){return "<dt>"+r[0]+"</dt><dd>"+esc(r[1])+(r[2]?' <button class="copy" data-c="'+esc(r[1])+'">Copy</button>':"")+"</dd>"}).join("")}};
 bk.addEventListener("click",function(e){var c=e.target.closest(".copy");if(!c)return;var v=c.dataset.c;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){c.textContent="Copied"},function(){c.textContent=v});setTimeout(function(){c.textContent="Copy"},2000)});
-var msg="Hello, I have paid for my Quiet Room booking.\nBooking code: "+ref+(q.total?"\nAmount: "+q.total:"")+(q.len?"\n"+q.len+" · "+(q.fmt||"")+" · "+(q.lang||""):"")+(q.when?"\nTime: "+q.when:"")+(q.name?"\nName: "+q.name:"")+"\nMy payment slip is attached.";
+var msg="Hello, I have paid for my Heartspace booking.\nBooking code: "+ref+(q.total?"\nAmount: "+q.total:"")+(q.len?"\n"+q.len+" · "+(q.fmt||"")+" · "+(q.lang||""):"")+(q.when?"\nTime: "+q.when:"")+(q.name?"\nName: "+q.name:"")+"\nMy payment slip is attached.";
 document.getElementById("wa").href="https://wa.me/94761718171?text="+encodeURIComponent(msg);
 })();
 </script>
