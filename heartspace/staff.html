@@ -45,18 +45,18 @@ input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);bor
 <p class="err" id="rerr" role="alert"></p>
 <p class="note" style="margin:14px 0 0"><button type="button" class="sw" id="toLogin">Back to sign in</button></p>
 </form>
-<p class="note"><a href="/quiet-room" style="color:inherit">← Heartspace</a></p>
+<p class="note"><a href="/heartspace" style="color:inherit">← Heartspace</a></p>
 </div>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
 function api(b){return fetch("/api/staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Error");return d})})}
 var t=null;try{t=localStorage.getItem("qr_staff")}catch(e){}
-if(t)api({action:"me",token:t}).then(function(){location.replace("/quiet-room/host")}).catch(function(){try{localStorage.removeItem("qr_staff")}catch(e){}});
+if(t)api({action:"me",token:t}).then(function(){location.replace("/heartspace/host")}).catch(function(){try{localStorage.removeItem("qr_staff")}catch(e){}});
 function mode(reg){$("login").hidden=reg;$("reg").hidden=!reg;$("title").textContent=reg?"Create staff account":"Staff sign in"}
 $("toReg").onclick=function(){mode(true)};$("toLogin").onclick=function(){mode(false)};
 $("login").onsubmit=function(e){e.preventDefault();$("lerr").textContent="";
-  api({action:"login",email:$("e").value,password:$("p").value}).then(function(d){try{localStorage.setItem("qr_staff",d.token);localStorage.setItem("qr_staff_email",d.email)}catch(x){}location.replace("/quiet-room/host")}).catch(function(x){$("lerr").textContent=x.message})};
+  api({action:"login",email:$("e").value,password:$("p").value}).then(function(d){try{localStorage.setItem("qr_staff",d.token);localStorage.setItem("qr_staff_email",d.email)}catch(x){}location.replace("/heartspace/host")}).catch(function(x){$("lerr").textContent=x.message})};
 $("reg").onsubmit=function(e){e.preventDefault();$("rerr").textContent="";
   api({action:"register",name:$("rn").value,email:$("re").value,password:$("rp").value,setupPin:$("rs").value}).then(function(){$("e").value=$("re").value;$("p").value=$("rp").value;mode(false);$("login").requestSubmit()}).catch(function(x){$("rerr").textContent=x.message})};
 })();

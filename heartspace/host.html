@@ -77,12 +77,12 @@ input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--li
 (function(){
 var $=function(i){return document.getElementById(i)};
 var tok=null;try{tok=localStorage.getItem("qr_staff");$("who").textContent=localStorage.getItem("qr_staff_email")||""}catch(e){}
-if(!tok){location.replace("/quiet-room/staff");return}
-function signout(){try{localStorage.removeItem("qr_staff")}catch(e){}location.replace("/quiet-room/staff")}
+if(!tok){location.replace("/heartspace/staff");return}
+function signout(){try{localStorage.removeItem("qr_staff")}catch(e){}location.replace("/heartspace/staff")}
 fetch("/api/staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"me",token:tok})}).then(function(r){if(r.status===401)signout()});
 $("out-btn").onclick=function(){fetch("/api/staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout",token:tok})}).then(signout,signout)};
 function rooms(){try{return JSON.parse(localStorage.getItem("qr_host_rooms"))||[]}catch(e){return []}}
-function draw(){var r=rooms();if(!r.length)return;$("list").innerHTML=r.slice(0,20).map(function(x){return '<div><b>'+x.code+'</b> · '+x.minutes+' min · '+x.fmt+' · '+new Date(x.at).toLocaleString()+'<br><a target="_blank" rel="noopener" href="/quiet-room/room?c='+x.code+'&k='+encodeURIComponent(x.hostKey)+'">Open my room</a></div>'}).join("")}
+function draw(){var r=rooms();if(!r.length)return;$("list").innerHTML=r.slice(0,20).map(function(x){return '<div><b>'+x.code+'</b> · '+x.minutes+' min · '+x.fmt+' · '+new Date(x.at).toLocaleString()+'<br><a target="_blank" rel="noopener" href="/heartspace/room?c='+x.code+'&k='+encodeURIComponent(x.hostKey)+'">Open my room</a></div>'}).join("")}
 draw();
 $("go").onclick=function(){
   var code=$("code").value.trim().toUpperCase();$("msg").textContent="";
@@ -91,7 +91,7 @@ $("go").onclick=function(){
   fetch("/api/room",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create",code:code,staffToken:tok,minutes:$("min").value,fmt:$("fmt").value})})
   .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Error");return d})})
   .then(function(d){
-    var base=location.origin+"/quiet-room/room?c="+d.code+"&k=";
+    var base=location.origin+"/heartspace/room?c="+d.code+"&k=";
     var cl=base+encodeURIComponent(d.clientKey);
     $("clink").textContent=cl;$("hlink").href=base+encodeURIComponent(d.hostKey);
     $("wa").href="https://wa.me/?text="+encodeURIComponent("Your session is confirmed. At your booked time, open this private link (no camera is used):\n"+cl+"\nPlease keep this link to yourself.");
