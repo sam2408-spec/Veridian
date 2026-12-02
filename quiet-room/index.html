@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiet Room – private sessions with a clinical psychologist</title>
+<meta name="description" content="Private voice and chat sessions with a clinical psychologist. No camera, no waiting room. In Sinhala, Tamil or English. By Veridian Academy.">
+<link rel="canonical" href="https://veridian.lk/quiet-room">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Veridian Academy">
+<meta property="og:title" content="Quiet Room · private sessions with a clinical psychologist"><meta property="og:description" content="No camera, no waiting room. Talk by voice or chat, in Sinhala, Tamil or English. By Veridian Academy.">
+<meta property="og:url" content="https://veridian.lk/quiet-room">
+<meta property="og:image" content="https://veridian.lk/img/share/quiet-room.jpg?v=1"><meta property="og:image:secure_url" content="https://veridian.lk/img/share/quiet-room.jpg?v=1"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Quiet Room by Veridian Academy">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://veridian.lk/img/share/quiet-room.jpg?v=1">
+<link rel="icon" type="image/png" href="/img/icon-512.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+:root{--bg:#eef1f2;--card:#fff;--ink:#1b2330;--mut:#5d6877;--acc:#1f6f6b;--acc-ink:#fff;--line:#d5dcdf;--lamp:#c27a14;--mine:#dcefec;--theirs:#e7eaf0;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161c;--card:#18212a;--ink:#e8edf1;--mut:#9aa6b3;--acc:#5fc2b8;--acc-ink:#08201e;--line:#2a3541;--lamp:#e6a850;--mine:#1c3b38;--theirs:#232d39;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161c;--card:#18212a;--ink:#e8edf1;--mut:#9aa6b3;--acc:#5fc2b8;--acc-ink:#08201e;--line:#2a3541;--lamp:#e6a850;--mine:#1c3b38;--theirs:#232d39;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:520px;margin:0 auto;padding:20px 18px 40px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0}
+h1{font-size:2rem;margin-bottom:10px}
+h2{font-size:1.25rem;margin-bottom:6px}
+p{margin:0 0 12px;color:var(--mut)}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:1.05rem;margin-bottom:26px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--lamp)}
+.group{margin:22px 0}
+.group>h2{font-size:1.05rem;font-family:system-ui,sans-serif;font-weight:600;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.opt{flex:1 1 0;min-width:96px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;text-align:left;cursor:pointer}
+.opt b{display:block;font-size:1rem}
+.opt span{font-size:.85rem;color:var(--mut)}
+.opt[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--card)}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.primary{width:100%;border:0;background:var(--acc);color:var(--acc-ink);padding:15px;border-radius:12px;font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:none;border:1.5px solid var(--line);color:var(--ink);padding:12px;border-radius:12px;font:inherit;cursor:pointer;width:100%}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0 6px;margin-top:20px;border-top:1px solid var(--line)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-size:.95rem;color:var(--mut)}
+.sum b{font-size:1.3rem;color:var(--ink);font-family:Georgia,serif}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.panel dt{color:var(--mut)}.panel dd{margin:0;text-align:right}
+.note{font-size:.85rem;color:var(--mut);margin-top:10px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--mut);margin:16px 0}
+[hidden]{display:none!important}
+/* room */
+.room{display:flex;flex-direction:column;height:calc(100dvh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:420px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.who{font-weight:600}.who small{display:block;font-weight:400;color:var(--mut)}
+.clock{font-family:Georgia,serif;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.clock.warn{color:var(--lamp)}
+.track{height:4px;background:var(--line);border-radius:2px;margin:10px 0 14px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--lamp);width:100%;transform-origin:left}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.m{max-width:82%;padding:10px 13px;border-radius:16px;font-size:.97rem;white-space:pre-wrap;word-wrap:break-word}
+.m.me{align-self:flex-end;background:var(--mine);border-bottom-right-radius:4px}
+.m.them{align-self:flex-start;background:var(--theirs);border-bottom-left-radius:4px}
+.m.sys{align-self:center;background:none;color:var(--mut);font-size:.85rem;text-align:center;max-width:95%}
+.m.sys.end{color:var(--lamp);font-weight:600}
+.m small{display:block;color:var(--mut);font-size:.72rem;margin-top:3px}
+.send{display:flex;gap:8px;margin-top:10px}
+.send input{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:13px;font:inherit}
+.send input:disabled,.send button:disabled{opacity:.45}
+.send button{border:0;background:var(--acc);color:var(--acc-ink);border-radius:12px;padding:0 18px;font:inherit;font-weight:600;cursor:pointer}
+.voice{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--acc),color-mix(in srgb,var(--acc) 45%,var(--bg)));display:grid;place-items:center;color:var(--acc-ink);font-family:Georgia,serif;font-size:1.1rem}
+.orb.live{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.06);box-shadow:0 0 0 18px color-mix(in srgb,var(--acc) 14%,transparent)}}
+@media (prefers-reduced-motion:reduce){.orb.live{animation:none}}
+.ctrls{display:flex;gap:10px;width:100%}
+.end-btn{margin-top:10px;background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;align-self:center}
+.help{font-size:.82rem;color:var(--mut);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-8px 0 26px}
+.tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:10px 4px;font:inherit;color:var(--mut);cursor:pointer}
+.tabs button[aria-current="page"]{color:var(--ink);border-bottom-color:var(--lamp);font-weight:600}
+.prose h1{font-size:2.05rem;margin-bottom:18px}
+.prose h2{margin-top:30px}
+.prose p{font-size:1.04rem;line-height:1.7;color:var(--ink)}
+.prose p.note{font-size:.85rem;color:var(--mut);line-height:1.5}
+.pull{border-left:3px solid var(--lamp);padding:4px 0 4px 16px;margin:26px 0;font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;line-height:1.35}
+.feat{background:var(--card);border:1.5px solid var(--acc);border-radius:16px;padding:18px;margin:24px 0}
+.feat .price{font-family:Georgia,serif;font-size:1.9rem;margin:2px 0 6px}
+.steps{padding-left:22px;margin:0 0 12px}.steps li{margin:9px 0;line-height:1.6}
+.prices div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.prices b{font-family:Georgia,serif}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:.82rem;color:var(--mut)}
+.tabs button{font-size:.88rem}
+.field{margin:12px 0}.field label{display:block;font-size:.9rem;margin-bottom:4px}
+.field input{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px;font:inherit}
+.field small{display:block;color:var(--mut);font-size:.8rem;margin-top:4px}
+.row .primary,.row .ghost{flex:1 1 0;width:auto}
+a{color:var(--acc)}
+#ast-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;border:0;border-radius:999px;background:var(--acc);color:var(--acc-ink);padding:13px 20px;font:inherit;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}
+#ast-btn.up{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+#ast{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:400px;margin-left:auto;height:min(72dvh,540px);background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+#ast .ah{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+#ast .ah button{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer}
+#ast .am{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+#ast .ab{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.94rem;white-space:pre-wrap;word-wrap:break-word}
+#ast .ab.me{align-self:flex-end;background:var(--mine)}
+#ast .ab.bot{align-self:flex-start;background:var(--theirs)}
+#ast .ab.safety{border:1.5px solid var(--lamp)}
+#ast .aq{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+#ast .aq button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:.82rem;cursor:pointer}
+#ast .as{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#ast .as input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;font:inherit}
+#ast .as button{border:0;background:var(--acc);color:var(--acc-ink);border-radius:10px;padding:0 14px;font:inherit;font-weight:600;cursor:pointer}
+.demo-bar{background:#fff4d6;color:#5a4300;border:1px solid #f0d58a;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem;line-height:1.5}
+.vback{display:inline-flex;align-items:center;gap:8px;color:var(--mut);text-decoration:none;font-size:.9rem;margin-bottom:6px}.vback img{height:26px;width:auto}
+</style>
+</head>
+<body>
+<main>
+<div class="demo-bar" role="note"><b>Demo preview.</b> Booking and payment are not live yet, no money is taken, and the session room does not yet connect you to a psychologist. To talk to someone now, call <b>1333</b> (CCCline, free, 24 hours) or <b>1926</b> (National Mental Health Helpline). In an emergency call <b>119</b> (police) or <b>1990</b> (Suwa Seriya ambulance).</div>
+<a class="vback" href="/"><img src="/img/mark.png" alt="">Veridian Academy</a>
+
+<div id="top">
+  <div class="brand"><span class="dot"></span>Quiet Room</div>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button data-go="intro">Welcome</button>
+    <button data-go="explore">Explore</button>
+    <button data-go="book">Book</button>
+    <button data-go="dash">My sessions</button>
+  </nav>
+</div>
+
+<section id="s-intro" class="prose">
+  <h1>Some things are easier to say when nobody is looking at you.</h1>
+  <p>Many of us grew up learning to carry things quietly. We smile at family gatherings. We say we’re just tired. We keep going, because asking for help can feel like admitting something is wrong with us, and because someone might see us walk into the clinic.</p>
+  <p>So the heaviest things stay unsaid. Not because they don’t matter, but because the first step feels too exposed.</p>
+  <div class="pull">You shouldn’t have to be seen in order to be heard.</div>
+  <h2>Why a faceless space</h2>
+  <p>When there is no waiting room, no camera and no one to bump into, there is less to manage. You don’t have to arrange your face or wonder who noticed. People often find the real sentence comes out faster when they aren’t being watched, and that sentence is usually where relief begins.</p>
+  <h2>How it can help</h2>
+  <p>A conversation with a clinical psychologist can help you make sense of stress, low mood, worry, grief, burnout or pressure at home, and decide what to do next. One conversation won’t fix everything. But a weight you have carried alone often feels different once it has been shared with someone trained to listen.</p>
+  <p>You talk by voice or by typing, from wherever feels safe, in Sinhala, Tamil or English.</p>
+  <h2>Your privacy comes first</h2>
+  <ul class="steps"><li>Your camera is never used.</li><li>A first name or nickname is enough.</li><li>Sessions are not recorded.</li><li>Your statement and reminders use neutral wording.</li><li>Your emergency contact is used only if we believe you are in danger.</li></ul>
+  <div style="height:18px"></div>
+  <button class="primary" data-go="explore">See how it works</button>
+  <p class="note" style="margin-top:14px">Quiet Room is not an emergency service. If you are in immediate danger, call 119 (police) or 1990 (ambulance). To talk to someone now, call 1333 or 1926, free and open 24 hours.</p>
+</section>
+
+<section id="s-explore" class="prose" hidden>
+  <div class="pull">You don’t have to be falling apart to deserve a conversation.</div>
+  <p>Most people wait until it feels unbearable. Fifteen minutes is for the day before that.</p>
+  <p>You don’t need a diagnosis, a good reason or the right words. Start with the sentence that has been sitting in your chest: “I’m so tired.” “I can’t switch off.” “I don’t know why I feel like this.” Someone trained to listen will take it from there.</p>
+  <p>What you’ve been carrying won’t get lighter by waiting. It usually gets lighter by being said out loud.</p>
+  <div class="feat">
+    <h2 style="margin-top:0">Start with 15 minutes</h2>
+    <div class="price">$5.99</div>
+    <p>A small first step, not a commitment. Say what feels heaviest. Leave whenever you like. If it helped, come back. If it didn’t, you’ve risked very little.</p>
+    <button class="primary" data-go="book" data-d="15">Book 15 minutes</button>
+    <p class="note" style="margin:10px 0 0">Want more room? 30 minutes $8.99, 1 hour $11.99, or type your own length when you book.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>Choose a length, voice or chat, and your language.</li>
+    <li>Pick a time slot that suits you.</li>
+    <li>Pay for that one session.</li>
+    <li>Open your private room at the booked time. No camera.</li>
+    <li>Talk. The session ends exactly when your paid time does, with a warning just before.</li>
+  </ol>
+
+  <h2>Payment</h2>
+  <div class="prices">
+    <div><span>15 minutes</span><b>$5.99</b></div>
+    <div><span>30 minutes</span><b>$8.99</b></div>
+    <div><span>1 hour</span><b>$11.99</b></div>
+  </div>
+  <p style="margin-top:12px">You pay per session. No subscription. Your statement shows “QR Services” and reminders are worded neutrally, so nobody who sees your phone or statement learns what this is.</p>
+
+  <p>Prefer to keep going? A pack of four sessions saves 15%, and you book each one when it suits you.</p>
+
+  <h2>Time slots</h2>
+  <p>Sessions start on the hour, from 9:00 am to 8:00 pm, today and over the next two days. You choose your time when you book, in your local time.</p>
+  <h2>For organizations</h2>
+  <p>Offering confidential sessions to your team or students? <a href="mailto:you@example.com">Get in touch</a> and we’ll set up a plan.</p>
+  <button class="primary" data-go="book">Choose a time</button>
+</section>
+
+<section id="s-dash" class="prose" hidden><div id="dash"></div></section>
+
+<section id="s-book" hidden>
+  <h1>Book your session</h1>
+  <p>Choose what suits you. Nobody sees your face.</p>
+
+  <div class="group"><h2>How long?</h2>
+    <div class="row" id="g-dur">
+      <button class="opt" data-v="15"><b>15 min</b><span>$5.99</span></button>
+      <button class="opt" data-v="30"><b>30 min</b><span>$8.99</span></button>
+      <button class="opt" data-v="60"><b>1 hour</b><span>$11.99</span></button>
+      <button class="opt" data-v="custom"><b>Custom</b><span>Type minutes</span></button>
+    </div>
+  </div>
+  <div class="field" id="cust" hidden><label for="cm">How many minutes? (15 to 120)</label><input id="cm" type="number" inputmode="numeric" min="15" max="120" step="1" placeholder="e.g. 45"><small>The price updates as you type and is shown before you pay.</small></div>
+  <div class="group"><h2>One session or a pack?</h2>
+    <div class="row" id="g-mode">
+      <button class="opt" data-v="one"><b>One session</b><span id="m-one"></span></button>
+      <button class="opt" data-v="pack"><b>Pack of 4</b><span id="m-pack"></span></button>
+    </div>
+  </div>
+  <div class="group"><h2>How do you want to talk?</h2>
+    <div class="row" id="g-fmt">
+      <button class="opt" data-v="voice"><b>Voice</b><span>Audio only</span></button>
+      <button class="opt" data-v="chat"><b>Chat</b><span>Type your words</span></button>
+    </div>
+  </div>
+  <div class="group"><h2>Language</h2>
+    <div class="row" id="g-lang">
+      <button class="chip" data-v="English">English</button>
+      <button class="chip" data-v="සිංහල">සිංහල</button>
+      <button class="chip" data-v="தமிழ்">தமிழ்</button>
+    </div>
+  </div>
+  <div class="group"><h2>When?</h2>
+    <div class="row" id="g-day" style="margin-bottom:10px"></div>
+    <div class="row" id="g-slot"></div>
+  </div>
+
+  <div class="bar">
+    <div class="sum"><span id="sum-txt">Choose a time to continue</span><b id="sum-price">$8.99</b></div>
+    <button class="primary" id="to-pay" disabled>Continue to payment</button>
+  </div>
+</section>
+
+<section id="s-pay" hidden>
+  <div class="brand"><span class="dot"></span>Quiet Room</div>
+  <h1>Confirm and pay</h1>
+  <div class="panel"><dl id="pay-dl"></dl></div>
+  <div class="field"><label for="nick">What should we call you?</label><input id="nick" type="text" placeholder="A first name or nickname is enough" autocomplete="off"></div>
+  <div class="field"><label for="ec">Emergency contact (name and number)</label><input id="ec" type="text" autocomplete="off"><small>Used only if we believe you are in danger. Never shared otherwise.</small></div>
+  <p class="note">Your statement will show “QR Services”. Reminders say “Your appointment is ready” and nothing more.</p>
+  <label class="chk"><input type="checkbox" id="demo"><span>Prototype only: run this as a 1-minute session so I can see the session end exactly on time.</span></label>
+  <button class="primary" id="pay">Pay and confirm</button>
+  <p class="note">In this prototype no payment is taken.</p>
+  <button class="end-btn" id="pay-back">Change booking</button>
+</section>
+
+<section id="s-ok" hidden>
+  <div class="brand"><span class="dot"></span>Quiet Room</div>
+  <h1>You’re booked</h1>
+  <div class="panel"><dl id="ok-dl"></dl></div>
+  <p class="note">Your session room opens at the booked time. The session ends exactly when the paid time runs out, with a warning shortly before.</p>
+  <div style="height:8px"></div>
+  <button class="primary" id="enter">Open the session room now (prototype)</button>
+  <button class="end-btn" data-go="dash">View my sessions</button>
+</section>
+
+<section id="s-room" hidden>
+  <div class="room">
+    <div class="top">
+      <div class="who">Clinical psychologist<small id="r-sub"></small></div>
+      <div class="clock" id="clock" aria-live="off">00:00</div>
+    </div>
+    <div class="track" aria-hidden="true"><i id="bar"></i></div>
+
+    <div id="r-chat" style="display:flex;flex-direction:column;flex:1;min-height:0">
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="send">
+        <input id="inp" type="text" placeholder="Type here" autocomplete="off" aria-label="Message">
+        <button id="snd">Send</button>
+      </div>
+    </div>
+
+    <div id="r-voice" class="voice" hidden>
+      <div class="orb live" id="orb">Connected</div>
+      <p id="v-note" style="max-width:300px">Audio only. Your camera is never used. Prototype: a real call would connect here.</p>
+      <div class="ctrls"><button class="ghost" id="mute">Mute</button></div>
+    </div>
+
+    <button class="end-btn" id="end-early">Leave session early</button>
+    <div class="help">If you are in immediate danger, call 119 (police) or 1990 (ambulance). To talk to someone now: 1333 or 1926, free, 24 hours.</div>
+  </div>
+</section>
+
+<section id="s-end" hidden>
+  <div class="brand"><span class="dot"></span>Quiet Room</div>
+  <h1>Your session has ended</h1>
+  <p id="end-txt"></p>
+  <button class="primary" id="again">Book another session</button>
+</section>
+
+<footer id="foot" class="foot">Powered by <a href="/" style="color:inherit">Veridian Academy Pvt Ltd</a></footer>
+</main>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var PRICE={15:5.99,30:8.99,60:11.99};
+var st={dur:30,fmt:"chat",lang:"English",day:0,slot:null,mode:"one",isCustom:false,bad:false};
+var sess=null;
+function load(){try{return JSON.parse(localStorage.getItem("qr_db"))||{sessions:[],pack:null,profile:{}}}catch(e){return {sessions:[],pack:null,profile:{}}}}
+function save(){try{localStorage.setItem("qr_db",JSON.stringify(db))}catch(e){}}
+var db=load(),cur=null;
+function price(m){if(PRICE[m])return PRICE[m];var p=m<=15?5.99:m<=30?5.99+(m-15)*0.2:m<=60?8.99+(m-30)*0.1:11.99+(m-60)*0.1;return Math.round(p*100)/100}
+function packPrice(d){return Math.round(4*price(d)*0.85)-0.01}
+function useCredit(){return !!(db.pack&&db.pack.left>0&&db.pack.dur===st.dur&&st.mode==="one")}
+function curPrice(){return st.mode==="pack"?packPrice(st.dur):(useCredit()?0:price(st.dur))}
+function totalTxt(){var p=curPrice();return p===0?"1 credit":money(p)}
+function chkEc(){$("#pay").disabled=$("#ec").value.trim().length<6}
+$("#ec").oninput=chkEc;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function dash(){
+  var box=$("#dash");box.innerHTML="";
+  var up=db.sessions.filter(function(s){return s.status==="upcoming"}),past=db.sessions.filter(function(s){return s.status!=="upcoming"});
+  box.appendChild(el("h1","",db.profile.nick?"Hello, "+db.profile.nick:"My sessions"));
+  if(db.pack&&db.pack.left>0){var pk=el("div","feat"),n=db.pack.left;pk.appendChild(el("h2","",n+(n===1?" session":" sessions")+" left in your pack"));pk.appendChild(el("p","",durLabel(db.pack.dur)+" each. Booking one uses a credit, so there is nothing more to pay."));var bb=el("button","primary","Book with a credit");bb.onclick=function(){st.dur=db.pack.dur;st.mode="one";st.isCustom=!PRICE[st.dur];st.bad=false;$("#cm").value=st.dur;update();show("book")};pk.appendChild(bb);box.appendChild(pk)}
+  box.appendChild(el("h2","","Upcoming"));
+  if(!up.length)box.appendChild(el("p","","No sessions booked. A 15-minute first session is a gentle place to begin."));
+  up.forEach(function(s){var c=el("div","panel");c.style.marginBottom="10px";c.appendChild(el("b","",s.when));c.appendChild(el("p","note",durLabel(s.dur)+" · "+fmtLabel(s.fmt)+" · "+s.lang));var r=el("div","row");var o=el("button","primary","Open room (prototype)");o.onclick=function(){cur=s.id;st.dur=s.dur;st.fmt=s.fmt;st.lang=s.lang;startRoom()};var x=el("button","ghost","Cancel");x.onclick=function(){s.status="cancelled";save();dash()};r.appendChild(o);r.appendChild(x);c.appendChild(r);box.appendChild(c)});
+  if(past.length){box.appendChild(el("h2","","Past"));past.forEach(function(s){box.appendChild(el("p","",s.when+" · "+durLabel(s.dur)+" · "+(s.status==="done"?"completed":"cancelled")))})}
+  var nb=el("button","ghost","Book a session");nb.style.marginTop="16px";nb.onclick=function(){show("book")};box.appendChild(nb);
+}
+
+function show(id){["intro","explore","book","dash","pay","ok","room","end"].forEach(function(k){$("#s-"+k).hidden=(k!==id)});var tab=["intro","explore","book","dash"].indexOf(id)>-1;$("#top").hidden=!tab;$("#foot").hidden=(id==="room");document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-current",b.dataset.go===id?"page":"false")});if(id==="dash")dash();window.scrollTo(0,0);if(window.__ast)window.__ast(id)}
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(!g)return;if(g.dataset.d){st.dur=+g.dataset.d;st.isCustom=false;st.bad=false;update()}show(g.dataset.go)});
+function press(group,val){document.querySelectorAll(group+" button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===String(val)))})}
+function money(n){return "$"+n.toFixed(2)}
+function durLabel(m){return m===60?"1 hour":m+" minutes"}
+function fmtLabel(f){return f==="voice"?"Voice":"Chat"}
+
+/* day + slot chips */
+var days=[];
+(function(){
+  var now=new Date();
+  for(var i=0;i<3;i++){var d=new Date(now);d.setDate(now.getDate()+i);days.push(d)}
+  var names=["Today","Tomorrow",days[2].toLocaleDateString(undefined,{weekday:"long"})];
+  names.forEach(function(n,i){var b=document.createElement("button");b.className="chip";b.dataset.v=i;b.textContent=n;b.onclick=function(){st.day=i;st.slot=null;press("#g-day",i);buildSlots();update()};$("#g-day").appendChild(b)});
+  press("#g-day",0);buildSlots();
+})();
+function buildSlots(){
+  var box=$("#g-slot");box.innerHTML="";var now=new Date();var any=false;
+  for(var h=9;h<=20;h++){
+    if(st.day===0&&h<=now.getHours())continue;
+    any=true;
+    var b=document.createElement("button");b.className="chip";b.dataset.v=h;
+    var d=new Date(2000,0,1,h,0);b.textContent=d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+    b.onclick=function(){st.slot=+this.dataset.v;press("#g-slot",st.slot);update()};
+    box.appendChild(b);
+  }
+  if(!any){box.innerHTML="<p class='note'>No more slots today. Try tomorrow.</p>"}
+  press("#g-slot",st.slot);
+}
+function slotText(){
+  if(st.slot===null)return "";
+  var d=new Date(days[st.day]);d.setHours(st.slot,0,0,0);
+  var day=st.day===0?"Today":st.day===1?"Tomorrow":d.toLocaleDateString(undefined,{weekday:"long"});
+  return day+", "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+}
+function update(){
+  press("#g-dur",st.isCustom?"custom":st.dur);$("#cust").hidden=!st.isCustom;press("#g-fmt",st.fmt);press("#g-lang",st.lang);
+  press("#g-mode",st.mode);$("#m-one").textContent=money(price(st.dur));$("#m-pack").textContent=money(packPrice(st.dur))+" · save 15%";$("#sum-price").textContent=st.bad?"—":totalTxt();
+  $("#sum-txt").textContent=st.bad?"Enter 15 to 120 minutes":st.slot===null?"Choose a time to continue":durLabel(st.dur)+" · "+fmtLabel(st.fmt)+" · "+st.lang;
+  $("#to-pay").disabled=st.slot===null||st.bad;
+}
+$("#g-dur").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.v==="custom"){st.isCustom=true;$("#cm").value=st.dur;update();$("#cm").focus()}else{st.isCustom=false;st.bad=false;st.dur=+b.dataset.v;update()}};
+$("#cm").oninput=function(){var v=parseInt(this.value,10);st.bad=!(v>=15&&v<=120);if(!st.bad)st.dur=v;update()};
+$("#g-fmt").onclick=function(e){var b=e.target.closest("button");if(b){st.fmt=b.dataset.v;update()}};
+$("#g-lang").onclick=function(e){var b=e.target.closest("button");if(b){st.lang=b.dataset.v;update()}};
+$("#g-mode").onclick=function(e){var b=e.target.closest("button");if(b){st.mode=b.dataset.v;update()}};
+update();
+
+function rows(dl){return [["Length",durLabel(st.dur)],["Format",fmtLabel(st.fmt)],["Language",st.lang],["Type",st.mode==="pack"?"Pack of 4":"One session"],["Time",slotText()],["Total",totalTxt()]].map(function(r){return "<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>"}).join("")}
+$("#to-pay").onclick=function(){$("#pay-dl").innerHTML=rows();$("#nick").value=db.profile.nick||"";$("#ec").value=db.profile.ec||"";chkEc();show("pay")};
+$("#pay-back").onclick=function(){show("book")};
+$("#pay").onclick=function(){
+  db.profile={nick:$("#nick").value.trim(),ec:$("#ec").value.trim()};
+  var rec={id:Date.now(),when:slotText(),dur:st.dur,fmt:st.fmt,lang:st.lang,status:"upcoming"};
+  if(st.mode==="pack")db.pack={dur:st.dur,left:3};else if(useCredit())db.pack.left--;
+  db.sessions.unshift(rec);save();cur=rec.id;
+  $("#ok-dl").innerHTML=rows();st.mode="one";update();show("ok");
+};
+
+/* session room */
+var timer=null,replyT=null;
+var REPLIES=["Thank you for telling me that. Take your time.","That sounds like a lot to carry. What has been the hardest part?","I’m listening. Can you say more about when this started?","It makes sense that you feel that way. What would help most right now?"];
+var ri=0;
+
+function addMsg(cls,text,time){
+  var d=document.createElement("div");d.className="m "+cls;d.textContent=text;
+  if(time){var s=document.createElement("small");s.textContent=time;d.appendChild(s)}
+  $("#msgs").appendChild(d);$("#msgs").scrollTop=1e9;return d;
+}
+function hhmm(){return new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}
+function pad(n){return (n<10?"0":"")+n}
+
+function startRoom(){
+  var demo=$("#demo").checked;
+  var total=demo?60:st.dur*60;
+  var start=Date.now();
+  sess={start:start,end:start+total*1000,total:total,warn:total>300?120:20,warned:false,over:false,muted:false};
+  $("#msgs").innerHTML="";ri=0;
+  $("#r-sub").textContent=fmtLabel(st.fmt)+" · "+st.lang;
+  $("#r-chat").hidden=st.fmt!=="chat";$("#r-voice").hidden=st.fmt!=="voice";
+  $("#inp").disabled=false;$("#snd").disabled=false;$("#end-early").hidden=false;
+  $("#mute").textContent="Mute";$("#orb").className="orb live";$("#orb").textContent="Connected";
+  $("#clock").classList.remove("warn");
+  show("room");
+  if(st.fmt==="chat"){
+    addMsg("sys","Session started at "+hhmm()+". It ends at exactly "+new Date(sess.end).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",second:"2-digit"})+".");
+    setTimeout(function(){if(!sess.over)addMsg("them","Hello, I’m glad you’re here. What would you like to talk about today?",hhmm())},900);
+    $("#inp").focus();
+  }
+  tick();timer=setInterval(tick,200);
+}
+$("#enter").onclick=startRoom;
+
+function tick(){
+  if(!sess)return;
+  var left=Math.max(0,sess.end-Date.now());
+  var secs=Math.ceil(left/1000);
+  $("#clock").textContent=pad(Math.floor(secs/60))+":"+pad(secs%60);
+  $("#bar").style.transform="scaleX("+(left/(sess.total*1000))+")";
+  if(!sess.warned&&secs<=sess.warn&&left>0){
+    sess.warned=true;$("#clock").classList.add("warn");
+    var t=sess.warn>=60?Math.round(sess.warn/60)+" minutes":sess.warn+" seconds";
+    if(st.fmt==="chat")addMsg("sys","About "+t+" left. The chat will close at the paid time.");
+    else $("#v-note").textContent="About "+t+" left. The call will end at the paid time.";
+  }
+  if(left<=0)finish("time");
+}
+
+function send(){
+  if(!sess||sess.over||Date.now()>=sess.end)return;
+  var v=$("#inp").value.trim();if(!v)return;
+  $("#inp").value="";addMsg("me",v,hhmm());
+  clearTimeout(replyT);
+  replyT=setTimeout(function(){
+    if(!sess||sess.over||Date.now()>=sess.end)return;
+    addMsg("them",REPLIES[ri++%REPLIES.length],hhmm());
+  },1400);
+}
+$("#snd").onclick=send;
+$("#inp").onkeydown=function(e){if(e.key==="Enter")send()};
+$("#mute").onclick=function(){if(!sess||sess.over)return;sess.muted=!sess.muted;this.textContent=sess.muted?"Unmute":"Mute";$("#orb").className="orb"+(sess.muted?"":" live");$("#orb").textContent=sess.muted?"Muted":"Connected"};
+$("#end-early").onclick=function(){finish("early")};
+
+function finish(why){
+  if(!sess||sess.over)return;
+  sess.over=true;clearInterval(timer);clearTimeout(replyT);
+  db.sessions.forEach(function(s){if(s.id===cur)s.status="done"});save();
+  $("#inp").disabled=true;$("#snd").disabled=true;$("#end-early").hidden=true;
+  $("#clock").textContent=why==="time"?"00:00":$("#clock").textContent;
+  if(why==="time"){$("#bar").style.transform="scaleX(0)"}
+  var msg=why==="time"?"Time’s up. This session ended at the paid time.":"You left the session early.";
+  if(st.fmt==="chat")addMsg("sys end",msg);
+  else{$("#orb").className="orb";$("#orb").textContent="Ended";$("#v-note").textContent=msg;$("#mute").disabled=true}
+  setTimeout(function(){
+    $("#end-txt").textContent=(why==="time"?"The "+durLabel(st.dur)+" you booked is complete. ":"You ended the session early. ")+"Nothing from this session is shown on your phone or statement. You can book again whenever you’re ready.";
+    $("#mute").disabled=false;
+    show("end");
+  },2800);
+}
+$("#again").onclick=function(){sess=null;st.slot=null;buildSlots();update();show("book")};
+/* live assistant */
+var aOK=false,aCur='intro',aBusy=false,aHist=[];
+var aBtn=document.createElement('button');aBtn.id='ast-btn';aBtn.textContent='Ask us';aBtn.hidden=true;aBtn.setAttribute('aria-label','Ask the Quiet Room guide');
+var aPan=document.createElement('div');aPan.id='ast';aPan.hidden=true;aPan.setAttribute('role','dialog');aPan.setAttribute('aria-label','Quiet Room guide');
+aPan.innerHTML='<div class=ah><b>Quiet Room guide</b><button id=ax>Close</button></div><div class=am id=am aria-live=polite></div><div class=aq id=aq></div><div class=as><input id=ai type=text autocomplete=off><button id=ag>Send</button></div>';
+document.body.appendChild(aBtn);document.body.appendChild(aPan);
+var AM=aPan.querySelector('#am'),AI=aPan.querySelector('#ai');
+AI.placeholder='Ask anything';AI.setAttribute('aria-label','Your question');
+['Which length is right for me?','Is it really private?','What happens in 15 minutes?'].forEach(function(q){var b=document.createElement('button');b.textContent=q;b.onclick=function(){aSend(q)};aPan.querySelector('#aq').appendChild(b)});
+function aAdd(cls,t){var d=document.createElement('div');d.className='ab '+cls;d.textContent=t;AM.appendChild(d);AM.scrollTop=1e9;return d}
+var CRISIS=/(kill myself|suicid|end my life|want to die|hurt myself|self[- ]?harm|no reason to live|better off dead)/i;
+var INSTR=['You are the Quiet Room guide, a warm, calm assistant on a private booking service where people talk to a clinical psychologist by voice or chat, with no camera, in Sinhala, Tamil or English.','Facts you may use: 15 minutes $5.99, 30 minutes $8.99, 1 hour $11.99; pay per session, no subscription; the bank statement shows a neutral name; reminders are worded neutrally; sessions start on the hour from 9 am to 8 pm, today and the next two days; each session ends exactly at the paid time, with a warning shortly before; the camera is never used; custom lengths from 15 to 120 minutes can be typed on the booking page and the price is shown there before paying; Quiet Room is not an emergency service.','Rules: reply in at most three short, plain sentences, in the language the visitor writes in. You are not a therapist: never diagnose or give treatment advice. If they share feelings, answer kindly in one line and mention that the 15-minute session is a gentle first step. Never invent facts such as credentials, refunds, discounts or availability, and say you are not sure when you do not know. Never use pressure or fake urgency. If they mention suicide, self-harm or being in danger, gently urge them to contact local emergency services or someone they trust right now, and not to wait for a booking. When they want to book, call prepare_booking, then tell them to close this chat and choose a time.'].join(' ');
+function aSend(text){
+  text=(text||'').trim();if(!text||aBusy)return;
+  aAdd('me',text);aHist.push({r:'Visitor',t:text});
+  if(CRISIS.test(text)){aAdd('bot safety','I’m really sorry you’re carrying this. If you might act on these thoughts, or you’re in danger, please contact your local emergency services or someone you trust right now. Please don’t wait for a booking. In Sri Lanka you can call 1333 (CCCline) or 1926 (National Mental Health Helpline), free and open 24 hours. In an emergency call 119 or 1990.');return}
+  aBusy=true;var out=aAdd('bot','Thinking…');
+  var input=INSTR+'\n\nConversation so far:\n'+aHist.slice(-8).map(function(m){return m.r+': '+m.t}).join('\n')+'\n\nWrite only the guide’s next reply.';
+  fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:aHist.slice(-8).map(function(m){return {role:m.r==='Guide'?'assistant':'user',content:m.t}})})})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(d){
+    var b=d.booking;
+    if(b){if(PRICE[b.duration])st.dur=+b.duration;if(b.format==='chat'||b.format==='voice')st.fmt=b.format;if(['English','සිංහල','தமிழ்'].indexOf(b.language)>-1)st.lang=b.language;update();show('book')}
+    out.textContent=d.text;aHist.push({r:'Guide',t:d.text});AM.scrollTop=1e9;
+  }).catch(function(){out.textContent='The guide isn’t available right now, but you can explore and book any time.'})
+  .then(function(){aBusy=false});
+}
+aBtn.onclick=function(){aPan.hidden=false;aBtn.hidden=true;if(!AM.children.length)aAdd('bot','Hi, I’m here to help you find your way around. Ask me anything about how Quiet Room works, or tell me what you’re looking for.');AI.focus()};
+aPan.querySelector('#ax').onclick=function(){aPan.hidden=true;window.__ast(aCur)};
+aPan.querySelector('#ag').onclick=function(){var v=AI.value;AI.value='';aSend(v)};
+AI.onkeydown=function(e){if(e.key==='Enter'){var v=AI.value;AI.value='';aSend(v)}};
+window.__ast=function(id){aCur=id;var off=(id==='room'||id==='end');if(off)aPan.hidden=true;aBtn.hidden=off||!aOK||aPan.hidden===false;aBtn.classList.toggle('up',id==='book')};
+aOK=true;window.__ast(aCur);
+show("intro");
+})();
+</script>
+</body>
+</html>
