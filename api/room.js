@@ -57,7 +57,8 @@ module.exports = async function handler(req, res) {
     // The psychologist opens a room for a paid booking.
     if (b.action === 'create') {
       const pin = process.env.QR_HOST_PIN;
-      if (!pin || !same(b.pin, pin)) return res.status(403).json({ error: 'Wrong PIN' });
+      const staff = await require('./staff.js').staffFromToken(b.staffToken);
+      if (!staff && !(pin && same(b.pin, pin))) return res.status(401).json({ error: 'Please sign in to the staff area again.' });
       const minutes = Math.max(5, Math.min(180, parseInt(b.minutes, 10) || 30));
       const fmt = b.fmt === 'voice' ? 'voice' : 'chat';
       const existing = toObj((await redis([['HGETALL', K]]))[0]);

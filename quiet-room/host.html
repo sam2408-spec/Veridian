@@ -30,12 +30,11 @@ input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--li
 </head>
 <body>
 <div class="wrap">
-<header><p class="note" style="margin:0">Quiet Room · staff only</p><h1>Psychologist console</h1></header>
+<header><p class="note" style="margin:0">Quiet Room · staff only · <span id="who"></span> · <button id="out-btn" style="background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0">Sign out</button></p><h1>Psychologist console</h1></header>
 
 <div class="card">
 <h2>Open a room for a paid booking</h2>
 <p class="note" style="margin:0">Use this after the client's payment slip has been checked on WhatsApp.</p>
-<label for="pin">Your PIN</label><input id="pin" type="password" autocomplete="current-password">
 <label for="code">Booking code</label><input id="code" placeholder="QR-123456" autocapitalize="characters">
 <div class="row">
 <div><label for="min">Length (minutes)</label><input id="min" type="number" min="5" max="180" value="30"></div>
@@ -62,16 +61,19 @@ input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--li
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-try{$("pin").value=sessionStorage.getItem("qr_pin")||""}catch(e){}
+var tok=null;try{tok=localStorage.getItem("qr_staff");$("who").textContent=localStorage.getItem("qr_staff_email")||""}catch(e){}
+if(!tok){location.replace("/quiet-room/staff");return}
+function signout(){try{localStorage.removeItem("qr_staff")}catch(e){}location.replace("/quiet-room/staff")}
+fetch("/api/staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"me",token:tok})}).then(function(r){if(r.status===401)signout()});
+$("out-btn").onclick=function(){fetch("/api/staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout",token:tok})}).then(signout,signout)};
 function rooms(){try{return JSON.parse(localStorage.getItem("qr_host_rooms"))||[]}catch(e){return []}}
 function draw(){var r=rooms();if(!r.length)return;$("list").innerHTML=r.slice(0,20).map(function(x){return '<div><b>'+x.code+'</b> · '+x.minutes+' min · '+x.fmt+' · '+new Date(x.at).toLocaleString()+'<br><a target="_blank" rel="noopener" href="/quiet-room/room?c='+x.code+'&k='+encodeURIComponent(x.hostKey)+'">Open my room</a></div>'}).join("")}
 draw();
 $("go").onclick=function(){
-  var code=$("code").value.trim().toUpperCase(),pin=$("pin").value;$("msg").textContent="";
+  var code=$("code").value.trim().toUpperCase();$("msg").textContent="";
   if(!/^QR-[A-Z0-9]{4,10}$/.test(code)){$("msg").textContent="Enter the booking code, for example QR-123456.";return}
-  try{sessionStorage.setItem("qr_pin",pin)}catch(e){}
   $("go").disabled=true;
-  fetch("/api/room",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create",code:code,pin:pin,minutes:$("min").value,fmt:$("fmt").value})})
+  fetch("/api/room",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create",code:code,staffToken:tok,minutes:$("min").value,fmt:$("fmt").value})})
   .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Error");return d})})
   .then(function(d){
     var base=location.origin+"/quiet-room/room?c="+d.code+"&k=";
@@ -82,7 +84,7 @@ $("go").onclick=function(){
     if(d.reused)$("msg").textContent="A room already exists for this code, so these are its links.";
     var r=rooms().filter(function(x){return x.code!==d.code});r.unshift({code:d.code,hostKey:d.hostKey,minutes:d.minutes,fmt:d.fmt,at:Date.now()});
     try{localStorage.setItem("qr_host_rooms",JSON.stringify(r.slice(0,50)))}catch(e){}draw();
-  }).catch(function(e){$("msg").textContent=e.message}).then(function(){$("go").disabled=false});
+  }).catch(function(e){$("msg").textContent=e.message;if(/sign in/i.test(e.message))setTimeout(signout,1500)}).then(function(){$("go").disabled=false});
 };
 $("copy").onclick=function(){var t=$("clink").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("copy").textContent="Copied"},function(){})};
 })();

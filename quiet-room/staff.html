@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff sign in · Quiet Room</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/img/icon-512.png">
+<style>
+:root{--bg:#eef1f2;--card:#fff;--ink:#1b2330;--mut:#5d6877;--acc:#1f6f6b;--line:#d5dcdf;--navy:#153462}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--card:#18212a;--ink:#e8edf1;--mut:#9aa6b3;--acc:#5fc2b8;--line:#2a3541;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:460px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:16px}
+h1{font:700 1.8rem "Times New Roman",Times,serif;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:22px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.btn{width:100%;min-height:48px;margin-top:18px;border:0;border-radius:6px;background:var(--acc);color:#fff;font:600 16px system-ui;cursor:pointer}
+.err{color:#b4432f;font-weight:600;margin:10px 0 0}
+.note{font-size:.88rem;color:var(--mut)}
+.sw{background:none;border:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><p class="note" style="margin:0">Quiet Room · staff only</p><h1 id="title">Staff sign in</h1></header>
+
+<form class="card" id="login">
+<label for="e">Email</label><input id="e" type="email" autocomplete="username" required>
+<label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required>
+<button class="btn" type="submit">Sign in</button>
+<p class="err" id="lerr" role="alert"></p>
+<p class="note" style="margin:14px 0 0">First time? <button type="button" class="sw" id="toReg">Create a staff account</button></p>
+</form>
+
+<form class="card" id="reg" hidden>
+<p class="note" style="margin:0">You need the Veridian setup PIN to create a staff account.</p>
+<label for="rn">Your name</label><input id="rn" autocomplete="name">
+<label for="re">Email</label><input id="re" type="email" autocomplete="username" required>
+<label for="rp">Choose a password (8 characters or more)</label><input id="rp" type="password" autocomplete="new-password" minlength="8" required>
+<label for="rs">Setup PIN</label><input id="rs" type="password" autocomplete="off" required>
+<button class="btn" type="submit">Create account</button>
+<p class="err" id="rerr" role="alert"></p>
+<p class="note" style="margin:14px 0 0"><button type="button" class="sw" id="toLogin">Back to sign in</button></p>
+</form>
+<p class="note"><a href="/quiet-room" style="color:inherit">← Quiet Room</a></p>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function api(b){return fetch("/api/staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Error");return d})})}
+var t=null;try{t=localStorage.getItem("qr_staff")}catch(e){}
+if(t)api({action:"me",token:t}).then(function(){location.replace("/quiet-room/host")}).catch(function(){try{localStorage.removeItem("qr_staff")}catch(e){}});
+function mode(reg){$("login").hidden=reg;$("reg").hidden=!reg;$("title").textContent=reg?"Create staff account":"Staff sign in"}
+$("toReg").onclick=function(){mode(true)};$("toLogin").onclick=function(){mode(false)};
+$("login").onsubmit=function(e){e.preventDefault();$("lerr").textContent="";
+  api({action:"login",email:$("e").value,password:$("p").value}).then(function(d){try{localStorage.setItem("qr_staff",d.token);localStorage.setItem("qr_staff_email",d.email)}catch(x){}location.replace("/quiet-room/host")}).catch(function(x){$("lerr").textContent=x.message})};
+$("reg").onsubmit=function(e){e.preventDefault();$("rerr").textContent="";
+  api({action:"register",name:$("rn").value,email:$("re").value,password:$("rp").value,setupPin:$("rs").value}).then(function(){$("e").value=$("re").value;$("p").value=$("rp").value;mode(false);$("login").requestSubmit()}).catch(function(x){$("rerr").textContent=x.message})};
+})();
+</script>
+</body>
+</html>
