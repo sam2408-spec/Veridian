@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Session room · Quiet Room</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/img/icon-512.png">
+<style>
+:root{--bg:#eef1f2;--card:#fff;--ink:#1b2330;--mut:#5d6877;--acc:#1f6f6b;--line:#d5dcdf;--mine:#dcefec;--theirs:#e7eaf0;--navy:#153462;--warn:#b4432f}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--card:#18212a;--ink:#e8edf1;--mut:#9aa6b3;--acc:#5fc2b8;--line:#2a3541;--mine:#1c3b38;--theirs:#232d39;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{max-width:760px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 10px;border-bottom:1px solid var(--line)}
+.head b{font:700 1.15rem Georgia,"Times New Roman",serif}
+.sub{font-size:.85rem;color:var(--mut)}
+.clock{font:700 1.4rem ui-monospace,Menlo,Consolas,monospace;color:var(--navy);min-width:4.5ch;text-align:right}
+.clock.warn{color:var(--warn)}
+@media (prefers-color-scheme:dark){.clock{color:#FDBA1E}}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--acc);transform-origin:left;transition:transform .5s linear}
+.state{margin:12px 0 0;padding:10px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:.95rem}
+.state.ok{border-color:var(--acc)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9aa6b3;margin-right:6px;vertical-align:1px}.dot.on{background:#2f9e5a}
+.call{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button{font:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--warn)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px 2px;min-height:240px}
+.m{max-width:82%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.m small{display:block;font-size:.72rem;color:var(--mut);margin-top:3px}
+.m.me{align-self:flex-end;background:var(--mine);border-bottom-right-radius:4px}
+.m.them{align-self:flex-start;background:var(--theirs);border-bottom-left-radius:4px}
+.m.sys{align-self:center;background:none;color:var(--mut);font-size:.85rem;text-align:center}
+.send{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+.send textarea{flex:1;resize:none;min-height:46px;max-height:140px;border:1px solid var(--line);border-radius:22px;padding:11px 16px;font:inherit;background:var(--card);color:var(--ink)}
+.help{font-size:.8rem;color:var(--mut);text-align:center;margin-top:10px}
+.ended{text-align:center;padding:30px 10px}
+.ended h1{font:700 1.6rem Georgia,"Times New Roman",serif}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="head">
+    <div><b>Quiet Room</b><div class="sub" id="sub">Private session · no camera</div></div>
+    <div class="clock" id="clock" aria-live="off">--:--</div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="state" id="state" role="status">Connecting…</div>
+  <div class="call" id="callbox"></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="send" id="sendbox">
+    <textarea id="inp" rows="1" placeholder="Type your message" aria-label="Your message" disabled></textarea>
+    <button class="btn" id="snd" disabled>Send</button>
+  </div>
+  <p class="help">Nothing is recorded, and the conversation is deleted shortly after the session. If you are in danger, call 119 or 1990. To talk to someone now: 1333 or 1926, free and open 24 hours.</p>
+  <audio id="remote" autoplay playsinline></audio>
+</div>
+<script>
+(function(){
+var q={};location.search.slice(1).split("&").forEach(function(p){var kv=p.split("=");if(kv[0])q[kv[0]]=decodeURIComponent(kv[1]||"")});
+var code=(q.c||"").toUpperCase(),key=q.k||"";
+// Remove the private key from the address bar and history once read.
+try{if(key){sessionStorage.setItem("qr_room",JSON.stringify({c:code,k:key}));history.replaceState(null,"",location.pathname+"?c="+encodeURIComponent(code))}else{var sv=JSON.parse(sessionStorage.getItem("qr_room")||"null");if(sv&&sv.c===code)key=sv.k}}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var since=0,role=null,status="",endAt=0,minutes=0,fmt="chat",skew=0,warned=false,busy=false,ice=[{urls:"stun:stun.l.google.com:19302"}];
+var pc=null,local=null,pendingOffer=null,iceQueue=[],inCall=false,muted=false;
+
+function api(body){body.code=code;body.key=key;return fetch("/api/room",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Error");return d})})}
+function hm(t){return new Date(t).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}
+function add(cls,text,at){var d=document.createElement("div");d.className="m "+cls;d.textContent=text;if(at){var s=document.createElement("small");s.textContent=hm(at);d.appendChild(s)}$("msgs").appendChild(d);$("msgs").scrollTop=1e9}
+function setState(html,ok){$("state").innerHTML=html;$("state").className="state"+(ok?" ok":"")}
+function them(){return role==="host"?"your client":"your psychologist"}
+
+if(!code||!key){setState("This link is not complete. Please open the full link you received on WhatsApp.");$("clock").textContent="";return}
+
+function render(d){
+  role=d.role;status=d.status;minutes=d.minutes;fmt=d.fmt;endAt=d.endAt||0;skew=d.now-Date.now();ice=d.ice||ice;
+  $("sub").textContent=(role==="host"?"Psychologist view · ":"")+minutes+" minutes · "+(fmt==="voice"?"voice and chat":"chat")+" · no camera";
+  var here='<span class="dot'+(d.otherHere?" on":"")+'"></span>';
+  var live=status==="live";
+  $("inp").disabled=!live;$("snd").disabled=!live;
+  if(status==="waiting"){
+    setState(here+(role==="host"?(d.otherHere?"Your client is here. Start the session when you are ready.":"Waiting for your client to open the link."):(d.otherHere?"Your psychologist is here and will start the session shortly.":"Your psychologist will join at your booked time. Please keep this page open.")));
+  }else if(live){
+    setState(here+(d.otherHere?"Connected with "+them()+".":"Waiting for "+them()+" to reconnect…"),d.otherHere);
+  }
+  drawCall();
+}
+function drawCall(){
+  var box=$("callbox"),h="";
+  if(status==="waiting"&&role==="host")h+='<button class="btn" id="start">Start session ('+minutes+' min)</button>';
+  if(status==="live"){
+    if(fmt==="voice"){
+      if(inCall)h+='<button class="btn ghost" id="mute">'+(muted?"Unmute":"Mute")+'</button><button class="btn ghost" id="hang">Hang up call</button>';
+      else if(pendingOffer)h+='<button class="btn" id="answer">Join voice call</button>';
+      else if(role==="host")h+='<button class="btn" id="call">Start voice call</button>';
+      else h+='<span class="sub">Your psychologist will start the voice call. You can type here too.</span>';
+    }
+    h+='<button class="btn red" id="end">'+(role==="host"?"End session":"Leave session")+'</button>';
+  }
+  if(box.dataset.h===h)return;box.dataset.h=h;box.innerHTML=h;
+  var b;
+  if(b=$("start"))b.onclick=function(){this.disabled=true;api({action:"start"}).then(poll).catch(function(e){alertMsg(e.message)})};
+  if(b=$("call"))b.onclick=startCall;
+  if(b=$("answer"))b.onclick=answerCall;
+  if(b=$("hang"))b.onclick=function(){hangup(true)};
+  if(b=$("mute"))b.onclick=function(){muted=!muted;if(local)local.getAudioTracks().forEach(function(t){t.enabled=!muted});drawCall()};
+  if(b=$("end"))b.onclick=function(){if(!confirmEnd())return;api({action:"end"}).then(poll)};
+}
+function confirmEnd(){var b=$("end");if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent="Tap again to end";setTimeout(function(){if(b){delete b.dataset.sure;b.textContent=role==="host"?"End session":"Leave session"}},3000);return false}
+function alertMsg(t){add("sys",t)}
+
+function handleMsgs(list){list.forEach(function(m){since++;
+  if(m.f==="sys"){if(m.t==="start")add("sys","The session started at "+hm(m.at)+".");else if(m.t==="ended")add("sys","The session was ended "+(m.by===role?"by you":"by "+them())+".");return}
+  add(m.f===role?"me":"them",m.t,m.at)})}
+
+function finish(){
+  hangup(false);clearInterval(tk);
+  $("inp").disabled=true;$("snd").disabled=true;$("callbox").innerHTML="";$("clock").textContent="00:00";$("bar").style.transform="scaleX(0)";
+  setState("This session has ended. Thank you for being here."+(role==="client"?' You can book again whenever you are ready: <a href="/quiet-room">Quiet Room</a>.':""));
+}
+
+var tk=setInterval(function(){
+  if(status!=="live"||!endAt){if(status==="waiting"){$("clock").textContent=String(minutes).padStart(2,"0")+":00"}return}
+  var left=Math.max(0,endAt-(Date.now()+skew)),s=Math.ceil(left/1000);
+  $("clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  $("bar").style.transform="scaleX("+(left/(minutes*60000))+")";
+  var warnAt=minutes>5?120:30;
+  if(s<=warnAt&&!warned){warned=true;$("clock").classList.add("warn");add("sys",(warnAt>=60?Math.round(warnAt/60)+" minutes":warnAt+" seconds")+" left in this session.")}
+  if(left<=0){status="ended";finish()}
+},250);
+
+var pt=null;
+function poll(){
+  if(busy)return;busy=true;
+  api({action:"poll",since:since}).then(function(d){
+    handleMsgs(d.msgs||[]);(d.signals||[]).forEach(onSignal);
+    if(d.status==="ended"){render(d);finish();clearTimeout(pt);return}
+    render(d);schedule();
+  }).catch(function(e){setState(e.message);if(/not valid|does not exist|closed/.test(e.message)){$("clock").textContent="";return}schedule(4000)})
+  .then(function(){busy=false});
+}
+function schedule(ms){clearTimeout(pt);pt=setTimeout(poll,ms||(document.hidden?3000:1500))}
+
+function send(){var t=$("inp").value.trim();if(!t||status!=="live")return;$("inp").value="";autosize();$("snd").disabled=true;
+  api({action:"send",text:t}).then(function(){poll()}).catch(function(e){alertMsg(e.message);$("inp").value=t}).then(function(){$("snd").disabled=status!=="live"})}
+$("snd").onclick=send;
+$("inp").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&window.matchMedia("(pointer:fine)").matches){e.preventDefault();send()}});
+function autosize(){var t=$("inp");t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight)+"px"}
+$("inp").addEventListener("input",autosize);
+
+/* audio-only call over WebRTC: peer to peer, encrypted, never passes through our server */
+function sig(d){return api({action:"signal",data:d}).catch(function(){})}
+function makePC(){
+  pc=new RTCPeerConnection({iceServers:ice});
+  pc.onicecandidate=function(e){if(e.candidate)sig({type:"ice",c:e.candidate})};
+  pc.ontrack=function(e){$("remote").srcObject=e.streams[0];$("remote").play().catch(function(){})};
+  pc.onconnectionstatechange=function(){var s=pc&&pc.connectionState;
+    if(s==="connected")add("sys","Voice call connected.");
+    if(s==="failed"){add("sys","The voice call could not connect on this network. Please keep chatting here.");hangup(true)}};
+}
+function getMic(){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false})}
+function startCall(){
+  getMic().then(function(s){local=s;makePC();s.getTracks().forEach(function(t){pc.addTrack(t,s)});return pc.createOffer()})
+  .then(function(o){return pc.setLocalDescription(o)}).then(function(){inCall=true;drawCall();add("sys","Calling…");sig({type:"offer",sdp:pc.localDescription})})
+  .catch(function(){add("sys","Please allow the microphone to start a voice call.")});
+}
+function answerCall(){
+  var off=pendingOffer;pendingOffer=null;
+  getMic().then(function(s){local=s;makePC();s.getTracks().forEach(function(t){pc.addTrack(t,s)});return pc.setRemoteDescription(off)})
+  .then(flushIce).then(function(){return pc.createAnswer()}).then(function(a){return pc.setLocalDescription(a)})
+  .then(function(){inCall=true;drawCall();sig({type:"answer",sdp:pc.localDescription})})
+  .catch(function(){pendingOffer=off;drawCall();add("sys","Please allow the microphone to join the voice call.")});
+}
+function flushIce(){var qd=iceQueue;iceQueue=[];return Promise.all(qd.map(function(c){return pc.addIceCandidate(c).catch(function(){})}))}
+function onSignal(d){
+  if(!d||!d.type)return;
+  if(d.type==="offer"){if(inCall)hangup(false);pendingOffer=d.sdp;iceQueue=[];add("sys","Your psychologist is calling. Tap “Join voice call”.");drawCall();if(navigator.vibrate)navigator.vibrate([200,100,200])}
+  else if(d.type==="answer"&&pc){pc.setRemoteDescription(d.sdp).then(flushIce).catch(function(){})}
+  else if(d.type==="ice"){if(pc&&pc.remoteDescription)pc.addIceCandidate(d.c).catch(function(){});else iceQueue.push(d.c)}
+  else if(d.type==="bye"){if(inCall||pendingOffer)add("sys","The voice call ended.");pendingOffer=null;hangup(false)}
+}
+function hangup(tell){
+  if(tell&&(inCall||pc))sig({type:"bye"});
+  if(pc){try{pc.close()}catch(e){}pc=null}
+  if(local){local.getTracks().forEach(function(t){t.stop()});local=null}
+  inCall=false;muted=false;iceQueue=[];$("remote").srcObject=null;drawCall();
+}
+window.addEventListener("pagehide",function(){if(inCall)sig({type:"bye"})});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
+poll();
+})();
+</script>
+</body>
+</html>

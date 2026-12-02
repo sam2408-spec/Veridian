@@ -118,7 +118,6 @@ a{color:var(--acc)}
 </head>
 <body>
 <main>
-<div class="demo-bar" role="note"><b>Opening soon.</b> You can book and pay now; we confirm each session on WhatsApp once your payment arrives. To talk to someone straight away, call <b>1333</b> (CCCline, free, 24 hours) or <b>1926</b> (National Mental Health Helpline). In an emergency call <b>119</b> (police) or <b>1990</b> (Suwa Seriya ambulance).</div>
 
 <div id="top">
   <div class="brand"><span class="dot"></span>Quiet Room</div>
@@ -309,12 +308,12 @@ $("#ec").oninput=chkEc;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function dash(){
   var box=$("#dash");box.innerHTML="";
-  var up=db.sessions.filter(function(s){return s.status==="upcoming"}),past=db.sessions.filter(function(s){return s.status!=="upcoming"});
+  var up=db.sessions.filter(function(s){return s.status==="upcoming"||s.status==="awaiting payment"}),past=db.sessions.filter(function(s){return s.status!=="upcoming"&&s.status!=="awaiting payment"});
   box.appendChild(el("h1","",db.profile.nick?"Hello, "+db.profile.nick:"My sessions"));
   if(db.pack&&db.pack.left>0){var pk=el("div","feat"),n=db.pack.left;pk.appendChild(el("h2","",n+(n===1?" session":" sessions")+" left in your pack"));pk.appendChild(el("p","",durLabel(db.pack.dur)+" each. Booking one uses a credit, so there is nothing more to pay."));var bb=el("button","primary","Book with a credit");bb.onclick=function(){st.dur=db.pack.dur;st.mode="one";st.isCustom=!PRICE[st.dur];st.bad=false;$("#cm").value=st.dur;update();show("book")};pk.appendChild(bb);box.appendChild(pk)}
   box.appendChild(el("h2","","Upcoming"));
   if(!up.length)box.appendChild(el("p","","No sessions booked. A 15-minute first session is a gentle place to begin."));
-  up.forEach(function(s){var c=el("div","panel");c.style.marginBottom="10px";c.appendChild(el("b","",s.when));c.appendChild(el("p","note",durLabel(s.dur)+" · "+fmtLabel(s.fmt)+" · "+s.lang));var r=el("div","row");var o=el("button","primary","Open room (prototype)");o.onclick=function(){cur=s.id;st.dur=s.dur;st.fmt=s.fmt;st.lang=s.lang;startRoom()};var x=el("button","ghost","Cancel");x.onclick=function(){s.status="cancelled";save();dash()};r.appendChild(o);r.appendChild(x);c.appendChild(r);box.appendChild(c)});
+  up.forEach(function(s){var c=el("div","panel");c.style.marginBottom="10px";c.appendChild(el("b","",s.when));c.appendChild(el("p","note",durLabel(s.dur)+" · "+fmtLabel(s.fmt)+" · "+s.lang+(s.ref?" · "+s.ref:"")));c.appendChild(el("p","note","Your private room link is sent to you on WhatsApp once your payment is confirmed."));var r=el("div","row");var o=el("a","primary",s.status==="awaiting payment"?"Pay or send slip":"Message us");o.style.textDecoration="none";o.style.display="inline-flex";o.style.alignItems="center";o.style.justifyContent="center";o.href=s.status==="awaiting payment"&&s.ref?"/quiet-room/pay?ref="+s.ref+"&len="+encodeURIComponent(durLabel(s.dur))+"&fmt="+encodeURIComponent(fmtLabel(s.fmt))+"&lang="+encodeURIComponent(s.lang)+"&when="+encodeURIComponent(s.when):"https://wa.me/94761718171?text="+encodeURIComponent("Hello, about my Quiet Room booking "+(s.ref||""));var x=el("button","ghost","Cancel");x.onclick=function(){s.status="cancelled";save();dash()};r.appendChild(o);r.appendChild(x);c.appendChild(r);box.appendChild(c)});
   if(past.length){box.appendChild(el("h2","","Past"));past.forEach(function(s){box.appendChild(el("p","",s.when+" · "+durLabel(s.dur)+" · "+(s.status==="done"?"completed":"cancelled")))})}
   var nb=el("button","ghost","Book a session");nb.style.marginTop="16px";nb.onclick=function(){show("book")};box.appendChild(nb);
 }
