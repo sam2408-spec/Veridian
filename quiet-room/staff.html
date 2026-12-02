@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Care team sign in · Quiet Room</title>
+<title>Heartspace sign in · Quiet Room</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/png" href="/img/icon-512.png">
@@ -25,14 +25,14 @@ input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);bor
 </head>
 <body>
 <div class="wrap">
-<header><p class="note" style="margin:0">Quiet Room · staff only</p><h1 id="title">Care team sign in</h1></header>
+<header><p class="note" style="margin:0">Quiet Room · Heartspace · for our psychologists</p><h1 id="title">Heartspace sign in</h1></header>
 
 <form class="card" id="login">
 <label for="e">Email</label><input id="e" type="email" autocomplete="username" required>
 <label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required>
 <button class="btn" type="submit">Sign in</button>
 <p class="err" id="lerr" role="alert"></p>
-<p class="note" style="margin:14px 0 0">First time? <button type="button" class="sw" id="toReg">Create a care team account</button></p>
+<p class="note" style="margin:14px 0 0">First time? <button type="button" class="sw" id="toReg">Create a Heartspace account</button></p>
 </form>
 
 <form class="card" id="reg" hidden>
@@ -53,7 +53,7 @@ var $=function(i){return document.getElementById(i)};
 function api(b){return fetch("/api/staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Error");return d})})}
 var t=null;try{t=localStorage.getItem("qr_staff")}catch(e){}
 if(t)api({action:"me",token:t}).then(function(){location.replace("/quiet-room/host")}).catch(function(){try{localStorage.removeItem("qr_staff")}catch(e){}});
-function mode(reg){$("login").hidden=reg;$("reg").hidden=!reg;$("title").textContent=reg?"Create care team account":"Care team sign in"}
+function mode(reg){$("login").hidden=reg;$("reg").hidden=!reg;$("title").textContent=reg?"Create Heartspace account":"Heartspace sign in"}
 $("toReg").onclick=function(){mode(true)};$("toLogin").onclick=function(){mode(false)};
 $("login").onsubmit=function(e){e.preventDefault();$("lerr").textContent="";
   api({action:"login",email:$("e").value,password:$("p").value}).then(function(d){try{localStorage.setItem("qr_staff",d.token);localStorage.setItem("qr_staff_email",d.email)}catch(x){}location.replace("/quiet-room/host")}).catch(function(x){$("lerr").textContent=x.message})};
