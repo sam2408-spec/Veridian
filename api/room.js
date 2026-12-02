@@ -37,6 +37,12 @@ function toObj(arr) { const o = {}; for (let i = 0; arr && i < arr.length; i += 
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET') {
+    // Health check: is the store connected and the PIN set? Reveals nothing else.
+    let store = false;
+    try { if (URL_ && TOKEN) store = (await redis([['PING']]))[0] === 'PONG'; } catch (e) { store = false; }
+    return res.status(200).json({ store, pin: !!process.env.QR_HOST_PIN });
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!URL_ || !TOKEN) return res.status(503).json({ error: 'The session room is not set up yet.' });
   let b = req.body;
