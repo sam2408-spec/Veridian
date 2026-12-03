@@ -30,7 +30,7 @@ html{scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Times New Roman",Times,serif;overflow-x:clip}
 a{color:inherit}img{max-width:100%}
 h1,h2,h3{font-family:"Times New Roman",Times,serif;font-weight:700;line-height:1.12;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:21px;line-height:1.25}
+h1,.hero h2,.phero h2{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:21px;line-height:1.25}
 p{margin:0 0 .85em;max-width:80ch}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(28px,3.4vw,52px) max(4vw,16px)}
@@ -89,7 +89,7 @@ body{padding-left:272px}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 94%,transparent) 0%,color-mix(in srgb,var(--c1) 78%,transparent) 45%,color-mix(in srgb,var(--c1) 10%,transparent) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding:clamp(32px,4.5vw,64px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:end}
-.hero h1{color:#fff;max-width:16ch}.hero p{color:#eef2f9;font-size:18px;max-width:52ch}
+.hero h1,.hero h2{color:#fff;max-width:16ch}.hero p{color:#eef2f9;font-size:18px;max-width:52ch}
 .hero .kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--c2);margin-bottom:14px}
 body.co-cons .hero .kicker{color:#ffd2c2}
 .hero .kicker img{height:34px}
@@ -115,7 +115,7 @@ body.co-cons .facts{border-top-color:var(--rust)}
 @media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>div:nth-child(2){border-right:0}.facts>div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.12)}.facts .fi{width:38px;height:38px}}
 /* page hero */
 .phero{background:var(--c1);color:#fff;padding:clamp(28px,3.6vw,52px) max(4vw,16px) clamp(24px,3vw,40px);position:relative;overflow:hidden}
-.phero h1{color:#fff;max-width:20ch}.phero p{color:#e3e9f4;font-size:18px}
+.phero h1,.phero h2{color:#fff;max-width:20ch}.phero p{color:#e3e9f4;font-size:18px}
 .phero .wrap{position:relative;z-index:1}
 .phero .b1,.phero .b2,.phero .b3{position:absolute;border-radius:50%}
 .phero .b1{right:-80px;bottom:-130px;width:340px;height:340px;background:var(--c2);opacity:.95}
@@ -306,6 +306,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:20px;font-siz
 .newtag{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:99px;background:#FDBA1E;color:#153462;font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
 @media(max-width:760px){.qr-band .wrap{grid-template-columns:1fr}.qr-art{display:none}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Veridian Academy & Consultants","url":"https://veridian.lk/","logo":"https://veridian.lk/img/icon-512.png","description":"Courses, workshops and consultation services in Colombo, empowering individuals through education and personal development.","foundingDate":"2023","founder":{"@type":"Person","name":"Sameera Mahboobdeen"},"email":"veridian@sltnet.lk","telephone":["+94 76 171 8171","+94 11 228 5097"],"address":{"@type":"PostalAddress","streetAddress":"Malay Street","addressLocality":"Colombo 02","addressCountry":"LK"}}</script>
 </head>
 <body class="co-acad">
 <aside class="side" id="side" aria-label="Site menu">
@@ -401,7 +402,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:20px;font-siz
 
 <!-- ================= ACADEMY ABOUT ================= -->
 <section class="view" id="v-about">
-  <div class="phero"><div class="wrap"><div class="crumb">Veridian Academy · About us</div><h1>Growth, vitality and renewal</h1><p>Veridian Academy for Skill Enhancement is dedicated to empowering individuals through education and personal development.</p></div></div>
+  <div class="phero"><div class="wrap"><div class="crumb">Veridian Academy · About us</div><h2>Growth, vitality and renewal</h2><p>Veridian Academy for Skill Enhancement is dedicated to empowering individuals through education and personal development.</p></div></div>
   <section class="band"><div class="wrap split">
     <div class="rv">
       <div class="label">Who we are</div><h2>About the academy</h2>
@@ -425,7 +426,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:20px;font-siz
 
 <!-- ================= COURSES ================= -->
 <section class="view" id="v-courses">
-  <div class="phero"><div class="wrap"><div class="crumb">Veridian Academy · Online Courses</div><h1>Courses &amp; workshops</h1><p>Practical programmes taught through lectures, discussion, group activities, case studies and hands-on exercises.</p></div></div>
+  <div class="phero"><div class="wrap"><div class="crumb">Veridian Academy · Online Courses</div><h2>Courses &amp; workshops</h2><p>Practical programmes taught through lectures, discussion, group activities, case studies and hands-on exercises.</p></div></div>
   <section class="band" style="background:linear-gradient(135deg,#E8470C,#FF6A13 60%,#FF8A3D);color:#fff" id="adult-learning"><div class="wrap split" style="align-items:start">
     <div>
       <div class="label" style="color:#FDE68A">New programme · Adult learning</div>
@@ -449,7 +450,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:20px;font-siz
 
 <!-- ================= SERVICES ================= -->
 <section class="view" id="v-services">
-  <div class="phero"><div class="wrap"><div class="crumb">Veridian Academy · Online Services</div><h1>Consultation services</h1><p>One-to-one guidance in psychology, education, career and lifestyle — and tailored programmes for organisations.</p></div></div>
+  <div class="phero"><div class="wrap"><div class="crumb">Veridian Academy · Online Services</div><h2>Consultation services</h2><p>One-to-one guidance in psychology, education, career and lifestyle — and tailored programmes for organisations.</p></div></div>
   <section class="band"><div class="wrap"><div class="grid" id="svcGrid"></div></div></section>
   <section class="band alt" id="enquire"><div class="wrap split" style="align-items:start">
     <div><div class="label">Enquiries</div><h2>Request a consultation or course</h2><p class="lede">Tell us what you are looking for and the team will help you choose the right programme.</p>
@@ -468,13 +469,13 @@ footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:20px;font-siz
 
 <!-- ================= EBOOKS ================= -->
 <section class="view" id="v-ebooks">
-  <div class="phero"><div class="wrap"><div class="crumb">Veridian Academy · E-books</div><h1>E-books &amp; publications</h1><p>Reading for learners, parents, teachers and professionals.</p></div></div>
+  <div class="phero"><div class="wrap"><div class="crumb">Veridian Academy · E-books</div><h2>E-books &amp; publications</h2><p>Reading for learners, parents, teachers and professionals.</p></div></div>
   <section class="band"><div class="wrap"><div class="grid" id="bookGrid"></div></div></section>
 </section>
 
 <!-- ================= COMMUNITY ================= -->
 <section class="view" id="v-community">
-  <div class="phero"><div class="wrap"><div class="crumb">Community Projects</div><h1>Our work in the community</h1><p>Free programmes and relief work that take Veridian’s training and psychology expertise beyond the classroom.</p></div></div>
+  <div class="phero"><div class="wrap"><div class="crumb">Community Projects</div><h2>Our work in the community</h2><p>Free programmes and relief work that take Veridian’s training and psychology expertise beyond the classroom.</p></div></div>
   <section class="band" style="padding-bottom:0"><div class="wrap"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
     <a class="card" href="#expressions" style="text-decoration:none"><div class="thumb"><img src="img/ex-room.webp" alt=""></div><div class="body"><span class="tag">Project 1 · Parenting &amp; child psychology</span><h3>Expressions — where art speaks for your soul</h3><p>A free art session for parents and children at the Light House Galley, Colombo.</p><span class="more">Read more →</span></div></a>
     <a class="card" href="#ditwah" style="text-decoration:none"><div class="thumb"><img src="img/dw-medical.webp" alt="" style="object-position:center 35%"></div><div class="body"><span class="tag">Project 2 · Disaster relief</span><h3>Cyclone Ditwah relief</h3><p>Medical assistance in Wellampitiya relief camps, relief materials and two clothes drives — in collaboration with the Free Palestine Movement Sri Lanka.</p><span class="more">Read more →</span></div></a>
@@ -722,7 +723,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:20px;font-siz
 
 <!-- ================= ACADEMY CONTACT ================= -->
 <section class="view" id="v-contact">
-  <div class="phero"><div class="wrap"><div class="crumb">Veridian Academy · Contact</div><h1>Get in touch</h1><p>Questions, concerns or suggestions — the team is here to help.</p></div></div>
+  <div class="phero"><div class="wrap"><div class="crumb">Veridian Academy · Contact</div><h2>Get in touch</h2><p>Questions, concerns or suggestions — the team is here to help.</p></div></div>
   <section class="band dark"><div class="wrap">
     <div class="contactgrid"><div class="ci"><b>Phone</b><span>+94 76 171 8171</span><span>+94 11 228 5097</span></div><div class="ci"><b>Email</b><span>veridian@sltnet.lk</span></div><div class="ci"><b>Address</b><span>40/2/7 Metro Home Residency</span><span>Malay Street, Colombo 02</span></div></div>
     <div class="btns" style="margin-top:16px"><a class="btn" href="#enquire">Send an enquiry</a></div>
@@ -736,7 +737,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:20px;font-siz
     <div class="wrap">
       <div>
         <div class="kicker"><img src="img/mark.png" alt="">Veridian Consultants</div>
-        <h1>Bringing your ideas into function</h1>
+        <h2>Bringing your ideas into function</h2>
         <p>Veridian Consultants is more than just a business; we are a catalyst for innovation. Our core belief lies in the power of ideas and our relentless pursuit of turning them into tangible realities.</p>
         <div class="btns"><a class="btn" href="#c-projects">See our projects</a><a class="btn ghost" href="#c-contact">Contact us</a></div>
       </div>
@@ -785,7 +786,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.15);margin-top:20px;font-siz
 
 <!-- ================= FOUNDER ================= -->
 <section class="view" id="v-founder">
-  <div class="phero"><div class="wrap"><div class="crumb">Founder &amp; CEO</div><h1>Sameera Mahboobdeen</h1><p>Corporate Trainer &amp; Coach · Educational Consultant · Psychology-Informed Facilitator</p></div></div>
+  <div class="phero"><div class="wrap"><div class="crumb">Founder &amp; CEO</div><h2>Sameera Mahboobdeen</h2><p>Corporate Trainer &amp; Coach · Educational Consultant · Psychology-Informed Facilitator</p></div></div>
   <section class="band"><div class="wrap split">
     <div class="portrait rv"><img src="img/sameera.webp" alt="Portrait of Sameera Mahboobdeen"></div>
     <div class="rv">
