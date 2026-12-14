@@ -66,22 +66,51 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
 </head>
 <body>
 <main>
-  <div class="draft">Draft preview. Not open to the public yet; no payments are taken.</div>
+  <div class="draft">Draft preview. Not open to the public yet; please don't make payments.</div>
   <h1>My Life 🌿</h1>
   <p>Everyday herbal tips with the warnings included, a daily 7-minute workout, and a plan made for you.</p>
 
   <nav class="tabs" role="tablist" aria-label="Sections">
-    <button role="tab" data-tab="today" aria-selected="true">Today</button>
+    <button role="tab" data-tab="welcome" aria-selected="true">Welcome</button>
+    <button role="tab" data-tab="today">Today</button>
     <button role="tab" data-tab="plan">My plan</button>
     <button role="tab" data-tab="move">7-minute workout</button>
     <button role="tab" data-tab="library">Herbs</button>
     <button role="tab" data-tab="shop">Shop</button>
     <button role="tab" data-tab="inquire">Inquire<span id="inqCount"></span></button>
+    <button role="tab" data-tab="services">Services</button>
     <button role="tab" data-tab="safety">My safety check</button>
   </nav>
 
   <!-- TODAY -->
-  <section data-panel="today">
+  <!-- WELCOME -->
+  <section data-panel="welcome">
+    <div class="card" style="background:linear-gradient(160deg,var(--soft),var(--card))">
+      <span class="pill">The herbal way of life</span>
+      <h2 style="font-size:1.6rem;margin-top:10px">Small, daily rituals from the Sri Lankan kitchen garden</h2>
+      <p>Long before wellness had a name, our grandmothers had a cup of koththamalli (කොත්තමල්ලි, coriander) for a cold evening, a plate of gotukola mallum (මැල්ලුම්, a chopped green salad) at lunch, and a quiet moment of gilanpasa (ගිලන්පස, an evening herbal drink) as the light went down.</p>
+      <p>A herbal lifestyle is not about one magic herb. It is about rhythm: what you eat, how you move, how you rest and how you breathe, day after day. My Life brings that wisdom into your day, with the safety information our grandmothers never had.</p>
+      <div class="row" style="margin-top:6px"><button class="btn" data-go="safety">Start in 2 minutes</button><button class="btn ghost" data-go="shop">Explore the shop</button></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>🍵 Herbs you already know</h3><p class="small">28 kitchen and Ayurvedic herbs, each with its traditional uses, how to use it, side effects, and who should take care.</p></div>
+      <div class="card"><h3>🛡️ Safety first</h3><p class="small">A 2-minute health check keeps out anything that may not suit your medicines or health, so every tip is right for you.</p></div>
+      <div class="card"><h3>🌱 A plan made for you</h3><p class="small">Pick sleep, calm, digestion, energy or focus. Get 7, 21 or 30 days of simple daily steps with a check-in.</p></div>
+      <div class="card"><h3>💪 7 minutes to move</h3><p class="small">A guided daily workout with a timer and voice, plus a gentle version if you need it.</p></div>
+    </div>
+    <div class="card">
+      <h3>Trusted Sri Lankan brands, to your door</h3>
+      <p>Herbal teas, Ayurvedic oils, balms and pure foods from Baraka, Beam and Link Natural. Delivered within 3 days in Sri Lanka, and sent overseas too.</p>
+      <button class="btn ghost" data-go="shop">See the products</button>
+    </div>
+    <div class="card">
+      <h3>Guided by people who care</h3>
+      <p>Created by Veridian Academy, led by a clinical psychologist, with a mind-and-body approach. Talk to a registered Ayurvedic doctor, or to a psychologist through Heartspace, whenever you need more than a tip.</p>
+      <div class="row"><button class="btn ghost" data-go="services">See our services</button><a class="btn ghost" href="/heartspace">Heartspace</a></div>
+    </div>
+  </section>
+
+  <section data-panel="today" class="hide">
     <div class="card">
       <span class="pill">Tip of the day</span>
       <h2 id="tipTitle" style="margin-top:8px"></h2>
@@ -208,6 +237,32 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
       <h3>Talk to an Ayurvedic doctor</h3>
       <p>Book a private phone or video talk with a registered Ayurvedic doctor, in Sinhala, Tamil or English.</p>
       <button class="btn ghost" data-doctor="1">Book a talk on WhatsApp</button>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section data-panel="services" class="hide">
+    <div class="card">
+      <h2>Services</h2>
+      <p>Choose a service, then pay by bank transfer. We confirm on WhatsApp, usually the same day.</p>
+      <div class="choices" id="svcCur">
+        <label><input type="radio" name="cur" value="LKR" checked><span>I'm in Sri Lanka (LKR)</span></label>
+        <label><input type="radio" name="cur" value="USD"><span>I'm overseas (USD)</span></label>
+      </div>
+    </div>
+    <div id="svcList"></div>
+    <div class="card hide" id="payCard">
+      <h2>Pay for <span id="paySvc"></span></h2>
+      <p style="font-size:1.3rem"><b id="payAmt"></b></p>
+      <p>Your payment code: <b id="payRef"></b><br><span class="small">Use it as the reference when you pay.</span></p>
+      <label class="opt" style="display:block;border:0"><b>Your name</b><br><input id="payName" autocomplete="name" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></label>
+      <h3>Bank transfer or deposit</h3>
+      <div class="warnbox" style="background:var(--soft);color:var(--ink)" id="bankBox"></div>
+      <p class="small" id="payAbroad"></p>
+      <button class="btn ghost" disabled style="margin:4px 0 12px">Card payment · coming soon</button>
+      <h3>After you pay</h3>
+      <ol class="steps"><li>Send a photo or screenshot of your payment slip on WhatsApp, with your payment code.</li><li>We confirm and set up your service on WhatsApp.</li></ol>
+      <button class="btn" id="paySend">Send my payment slip on WhatsApp</button>
     </div>
   </section>
 
@@ -562,11 +617,38 @@ $("orderForm").addEventListener("submit",function(e){
  window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg),"_blank");
 });
 
+/* ---------- Paid services. Draft prices to confirm. ---------- */
+var SVC=[
+ {id:"plus-m",n:"My Life Plus · monthly",lkr:590,usd:4.99,d:"Unlimited plans, all herb cards, daily check-ins and reminders, in English, Sinhala and Tamil as they arrive."},
+ {id:"plus-y",n:"My Life Plus · yearly",lkr:4900,usd:39,d:"Everything in Plus for 12 months: about two months free."},
+ {id:"g-sleep",n:"21-day Sleep Reset",lkr:1490,usd:9,d:"A guided plan with short audio from our psychologist: evening herbal rituals, wind-down routines and sleep habits."},
+ {id:"g-calm",n:"30-day Calm Mind",lkr:1490,usd:9,d:"A guided plan for everyday stress: breathing, gentle movement, calming teas and journaling."},
+ {id:"ayur",n:"Talk to an Ayurvedic doctor",lkr:2500,usd:15,d:"A private 20-minute phone or video consultation with a registered Ayurvedic doctor, in Sinhala, Tamil or English."}
+];
+var PAY=null;
+function cur(){var r=document.querySelector('input[name=cur]:checked');return r?r.value:"LKR"}
+function fee(x){return cur()==="USD"?"USD "+x.usd.toFixed(2):"LKR "+x.lkr.toLocaleString("en-LK")}
+function drawSvc(){
+ $("svcList").innerHTML=SVC.map(function(x){return '<div class="card"><h3>'+esc(x.n)+'</h3><p class="small">'+esc(x.d)+'</p><div class="row" style="justify-content:space-between"><b>'+fee(x)+'</b><button class="btn" data-buy="'+x.id+'">Choose</button></div></div>'}).join("");
+ if(PAY)showPay(PAY.x);
+}
+var BANK=[["Account name","Veridian Academy Pvt Ltd"],["Account number","1000668832"],["Bank","Commercial Bank of Ceylon"],["Branch","Kollupitiya"]];
+function showPay(x){
+ PAY=PAY&&PAY.x.id===x.id?PAY:{x:x,ref:"ML-"+String(Date.now()).slice(-6)};
+ $("paySvc").textContent=x.n;$("payAmt").textContent=fee(x);$("payRef").textContent=PAY.ref;
+ $("bankBox").innerHTML=BANK.concat([["Reference",PAY.ref]]).map(function(r){return '<div><b style="display:inline">'+r[0]+':</b> '+esc(r[1])+'</div>'}).join("");
+ $("payAbroad").textContent=cur()==="USD"?"Paying from overseas? You can send an international transfer to this account. Ask us on WhatsApp for the SWIFT details, or wait for card payment, coming soon.":"";
+ $("payCard").classList.remove("hide");
+}
+document.querySelectorAll('input[name=cur]').forEach(function(r){r.addEventListener("change",drawSvc)});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-buy]");if(!b)return;showPay(SVC.filter(function(x){return x.id===b.dataset.buy})[0]);$("payCard").scrollIntoView({behavior:"smooth"})});
+$("paySend").addEventListener("click",function(){if(!PAY)return;var m="Hello, I have paid for a My Life service.\nService: "+PAY.x.n+"\nAmount: "+fee(PAY.x)+"\nPayment code: "+PAY.ref+($("payName").value?"\nName: "+$("payName").value:"")+"\nMy payment slip is attached.";window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(m),"_blank")});
+
 /* ---------- Tabs ---------- */
 function show(t){
  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===t?"true":"false")});
  document.querySelectorAll("[data-panel]").forEach(function(p){p.classList.toggle("hide",p.dataset.panel!==t)});
- if(t==="library")drawLib();if(t==="plan")drawPlan();if(t==="today")drawToday();if(t==="move")drawEx();if(t==="shop"||t==="inquire")drawShop();
+ if(t==="library")drawLib();if(t==="plan")drawPlan();if(t==="today")drawToday();if(t==="move")drawEx();if(t==="shop"||t==="inquire")drawShop();if(t==="services")drawSvc();
  window.scrollTo(0,0);
 }
 document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.tab)})});
