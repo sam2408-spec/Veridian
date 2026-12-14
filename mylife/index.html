@@ -169,9 +169,18 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
   <section data-panel="shop" class="hide">
     <div class="card">
       <h2>Shop</h2>
-      <p>Trusted Sri Lankan brands, delivered to your door within 3 days. Pay cash on delivery or by bank transfer.</p>
-      <p class="small">Draft prices: estimated from online listings and to be confirmed with each supplier before launch.</p>
+      <p id="shopIntro"></p>
+      <label style="display:block"><b>Where should we deliver?</b><br>
+        <select id="country" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:6px;background:var(--card);color:var(--ink)"></select></label>
+      <p class="small" style="margin-top:8px">Draft prices: estimated from online listings and to be confirmed with each supplier before launch.</p>
     </div>
+    <div id="shopBody" class="hide">
+    <div class="card">
+      <h3>Talk to an Ayurvedic doctor</h3>
+      <p>Not sure what suits you? Book a private phone or video talk with a registered Ayurvedic doctor, in Sinhala, Tamil or English. The fee is confirmed when you book.</p>
+      <button class="btn ghost" data-doctor="1">Book a talk on WhatsApp</button>
+    </div>
+    <div class="tabs" style="position:static;padding-top:0" id="shopCats"></div>
     <div class="grid" id="shopGrid"></div>
     <div class="card" id="cartCard" style="margin-top:14px">
       <h2>My order</h2>
@@ -182,13 +191,14 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
         <label class="opt" style="display:block;border:0"><b>Delivery address</b><br><textarea name="addr" required rows="3" autocomplete="street-address" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px"></textarea></label>
         <h3>Payment</h3>
         <div class="choices">
-          <label><input type="radio" name="pay" value="Cash on delivery" checked><span>Cash on delivery</span></label>
+          <label id="codOpt"><input type="radio" name="pay" value="Cash on delivery" checked><span>Cash on delivery</span></label>
           <label><input type="radio" name="pay" value="Bank transfer"><span>Bank transfer</span></label>
         </div>
         <label class="opt"><input type="checkbox" name="ok" required><span class="small">I have read the safety notes for each item. I will check with my doctor or pharmacist first if I take medicines, am pregnant or breastfeeding, or have a health condition.</span></label>
-        <p class="small">Delivery within 3 days. The delivery fee and final total are confirmed on WhatsApp before we send your order.</p>
+        <p class="small" id="deliveryNote"></p>
         <button class="btn" type="submit">Send my order on WhatsApp</button>
       </form>
+    </div>
     </div>
   </section>
 
@@ -352,6 +362,30 @@ var H=[
   how:"A few dried flowers in hot water for 5 to 10 minutes, with a little coriander if you like. 1 cup a day.",
   no:["diabetes","pregnant"],notes:["Might lower blood sugar."],
   goals:["digestion","sleep"],when:"evening",src:"Traditional Sri Lankan use"},
+ {id:"blackseed",n:"Black seed",si:"කළු දුරු (kalu duru)",ta:"கருஞ்சீரகம் (karunjeeragam)",
+  use:"A seed used in Sri Lankan, Middle Eastern and Unani traditions for general wellbeing; widely used in cooking and as an oil.",
+  side:"Stomach upset or bloating in some people. The oil on the skin can cause an allergic rash.",
+  how:"Sprinkle ¼ to ½ teaspoon of seeds on bread, rice or curry, or use a teaspoon of the oil in food.",
+  no:["pregnant","bloodthin","diabetes","bp","surgery"],notes:["Large amounts may lower blood sugar and blood pressure and slow clotting."],
+  goals:["energy"],when:"morning",src:"Memorial Sloan Kettering: Nigella sativa"},
+ {id:"garlic",n:"Garlic",si:"සුදු ළූණු (sudu lunu)",ta:"பூண்டு (poondu)",
+  use:"An everyday kitchen herb, used in Ayurveda and home remedies for heart health and colds.",
+  side:"Bad breath, body odour, heartburn and an upset stomach, especially raw.",
+  how:"1 to 2 cloves a day in cooking. No garlic pills in this app.",
+  no:["bloodthin","surgery","reflux"],notes:["May increase bleeding with blood thinners.","Garlic supplements reduce the effect of some HIV medicines."],
+  goals:["energy"],when:"midday",src:"NIH NCCIH: Garlic"},
+ {id:"clove",n:"Clove",si:"කරාබු නැටි (karabu nati)",ta:"கிராம்பு (kirambu)",
+  use:"A warming spice for tea, rice and curries; clove oil is a traditional remedy for toothache.",
+  side:"Food amounts are safe. Clove oil can burn the mouth and skin, and swallowing it is dangerous for children.",
+  how:"2 or 3 cloves in tea or rice. Never give clove oil to children by mouth.",
+  no:["bloodthin","surgery"],notes:["Clove oil by mouth can harm the liver, especially in children."],
+  goals:["digestion"],when:"afternoon",src:"Memorial Sloan Kettering: Clove"},
+ {id:"pepper",n:"Black pepper",si:"ගම්මිරිස් (gammiris)",ta:"மிளகு (milagu)",
+  use:"Used in Ayurveda to support digestion and added to turmeric drinks.",
+  side:"Food amounts are safe. Large amounts can cause heartburn or stomach irritation.",
+  how:"A pinch with turmeric milk, or in rasam and curries.",
+  no:["reflux"],notes:["Piperine in pepper can change how some medicines are absorbed; avoid pepper supplements."],
+  goals:["digestion"],when:"midday",src:"Traditional food use"},
  {id:"ashwagandha",group:"ayur",n:"Ashwagandha",si:"අශ්වගන්ධා (ashwagandha)",ta:"அமுக்கரா (amukkaraa)",locked:true,
   use:"A rasayana (රසායන, rasayana: rejuvenating tonic) herb used in Ayurveda for strength, stress and sleep.",
   side:"Upset stomach, loose stools, nausea and drowsiness. It has been linked to liver injury in some people.",
@@ -452,44 +486,85 @@ var EX=[
 var WORK=30,REST=10;
 function gentleNeeded(){return has("heart")||has("pregnant")||has("joints")||has("bp")||has("surgery")}
 
-/* ---------- Shop catalog (draft). Prices: estimated in LKR from online listings (Kapruka, Lakpura) at about LKR 300 per USD; confirm with suppliers. ---------- */
+/* ---------- Shop catalog (draft) ----------
+   lkr: estimated Sri Lankan price; usd: price for overseas buyers, from USD online listings (Kapruka, Lakpura).
+   g: estimated packed weight in grams, for the courier estimate. lk: true = Sri Lanka only.
+   All prices and courier rates are estimates to confirm before launch. */
 var SHOP_WA="94761718171";
 var P=[
- {id:"bk-honey",b:"Baraka",n:"Bee Honey",sz:"275 g",lkr:1760,d:"Pure Sri Lankan bee honey for tea, porridge and toast.",no:["diabetes"],w:["Never give honey to a baby under 1 year old.","Honey is sugar: count it if you have diabetes."]},
- {id:"bk-bso",b:"Baraka",n:"Black Seed Oil",sz:"100 ml",lkr:1820,d:"Cold-pressed black seed (kalu duru, කළු දුරු) oil, a traditional kitchen and wellness oil.",no:["pregnant","bloodthin","diabetes","bp","surgery"],w:["May lower blood sugar and blood pressure, and may slow clotting.","Not for pregnancy beyond food amounts."]},
- {id:"bk-vco",b:"Baraka",n:"Virgin Coconut Oil",sz:"750 ml",lkr:2950,d:"Cold-pressed virgin coconut oil for cooking, skin and hair.",no:[],w:["High in saturated fat: use in normal cooking amounts."]},
- {id:"bk-balm",b:"Baraka",n:"Herbal Balm",sz:"50 g",lkr:1200,d:"A warming rub with black seed, cinnamon, clove, citronella and eucalyptus oils, menthol and camphor. For external use only.",no:[],w:["External use only. Do not swallow.","Contains camphor: not for children under 2, and keep away from eyes, nose and broken skin."]},
- {id:"bk-soap-h",b:"Baraka",n:"Bee Honey Soap",sz:"50 g",lkr:670,d:"Gentle soap with bee honey.",no:[],w:["Stop if your skin gets red or itchy."]},
- {id:"bk-soap-c",b:"Baraka",n:"Virgin Coconut Oil Soap",sz:"50 g",lkr:670,d:"Mild soap made with virgin coconut oil.",no:[],w:["Stop if your skin gets red or itchy."]},
- {id:"bk-hair",b:"Baraka",n:"Hairmenn Hair Oil",sz:"110 ml",lkr:500,d:"Herbal hair oil for men.",no:[],w:["External use only. Patch-test on your arm first."]},
- {id:"bk-cocole",b:"Baraka · Cocole",n:"Moisturising Face Cream",sz:"50 g",lkr:1890,d:"Daily face moisturiser from Baraka's Cocole skin range.",no:[],w:["Patch-test first; stop if irritation appears."]},
- {id:"bm-gc",b:"Beam",n:"Ginger Coriander Tea",sz:"10 tea bags (20 g)",lkr:600,d:"Ginger, coriander seed and green tea: a warm everyday cup.",no:["bloodthin","surgery"],w:["Contains green tea (caffeine): best before 2 pm.","Ginger may add to the effect of blood thinners."]},
- {id:"bm-kh",b:"Beam",n:"Kothala Himbutu Tea",sz:"20 tea bags (40 g)",lkr:900,d:"Kothala himbutu (කොතල හිඹුටු, Salacia reticulata) with green tea, a traditional Sri Lankan infusion.",no:["diabetes","pregnant"],w:["Kothala himbutu may lower blood sugar: take care with diabetes medicine.","Contains green tea (caffeine)."]},
- {id:"bm-gp",b:"Beam",n:"Ashta Gilanpasa Herbal Drink",sz:"8 tea bags (16 g)",lkr:400,d:"Eight-herb traditional gilanpasa (ගිලන්පස, evening herbal drink): iramusu, beli mal, ranawara, coriander, nelli, rasakinda, curry leaves and cinnamon.",no:["liver","diabetes","pregnant"],w:["Contains rasakinda (guduchi), which has been linked to liver injury: avoid with liver disease, and stop if you notice yellow eyes or dark urine.","May lower blood sugar."],stock:"Check stock"},
- {id:"ln-gk",b:"Link Natural",n:"Gotukola Herbal Tea",sz:"25 tea bags (37.5 g)",lkr:900,d:"Gotukola (ගොටුකොළ) herbal tea from Link Natural.",no:["liver","pregnant","mood"],w:["May add to the effect of sleeping tablets.","Rare reports of liver problems with gotukola supplements."]}
+ {c:"tea",id:"bm-gc",b:"Beam",n:"Ginger Coriander Tea",sz:"10 tea bags (20 g)",lkr:600,usd:2.00,g:60,d:"Ginger, coriander seed and green tea: a warm everyday cup.",no:["bloodthin","surgery"],w:["Contains green tea (caffeine): best before 2 pm.","Ginger may add to the effect of blood thinners."]},
+ {c:"tea",id:"bm-kh",b:"Beam",n:"Kothala Himbutu Tea",sz:"20 tea bags (40 g)",lkr:900,usd:3.00,g:90,d:"Kothala himbutu (කොතල හිඹුටු, Salacia reticulata) with green tea, a traditional Sri Lankan infusion.",no:["diabetes","pregnant"],w:["Kothala himbutu may lower blood sugar: take care with diabetes medicine.","Contains green tea (caffeine)."]},
+ {c:"tea",id:"bm-kp",b:"Beam",n:"Katupila Tea",sz:"10 tea bags (20 g)",lkr:300,usd:1.00,g:50,d:"Katupila (කටුපිල, Flueggea leucopyrus) with green tea, a light traditional cup.",no:["pregnant"],w:["The maker advises use under medical supervision.","Contains green tea (caffeine)."]},
+ {c:"tea",id:"bm-gp",b:"Beam",n:"Ashta Gilanpasa Herbal Drink",sz:"8 tea bags (16 g)",lkr:400,usd:1.34,g:45,d:"Eight-herb traditional gilanpasa (ගිලන්පස, evening herbal drink): iramusu, beli mal, ranawara, coriander, nelli, rasakinda, curry leaves and cinnamon.",no:["liver","diabetes","pregnant"],w:["Contains rasakinda (guduchi), which has been linked to liver injury: avoid with liver disease, and stop if you notice yellow eyes or dark urine.","May lower blood sugar."],stock:"Check stock"},
+ {c:"tea",id:"ln-gk",b:"Link Natural",n:"Gotukola Herbal Tea",sz:"25 tea bags (37.5 g)",lkr:900,usd:3.00,g:90,d:"Gotukola (ගොටුකොළ) herbal tea.",no:["liver","pregnant","mood"],w:["May add to the effect of sleeping tablets.","Rare reports of liver problems with gotukola supplements."]},
+ {c:"tea",id:"ln-sm",b:"Link Natural",n:"Samahan Herbal Drink",sz:"Sachets (pack size to confirm)",lkr:900,usd:3.00,g:120,d:"Sri Lanka's best-known herbal drink, a blend of traditional herbs and spices taken hot.",no:["pregnant","diabetes"],w:["Read the full ingredient list on the pack before use.","Not for children or pregnancy without a doctor's advice."]},
+ {c:"oil",id:"bk-bso",b:"Baraka",n:"Black Seed Oil",sz:"100 ml",lkr:1820,usd:6.07,g:220,d:"Cold-pressed black seed (kalu duru, කළු දුරු) oil, a traditional kitchen and wellness oil.",no:["pregnant","bloodthin","diabetes","bp","surgery"],w:["May lower blood sugar and blood pressure, and may slow clotting.","Not for pregnancy beyond food amounts."]},
+ {c:"oil",id:"bk-vco",b:"Baraka",n:"Virgin Coconut Oil",sz:"750 ml",lkr:2950,usd:9.83,g:950,d:"Cold-pressed virgin coconut oil for cooking, skin and hair.",no:[],w:["High in saturated fat: use in normal cooking amounts."]},
+ {c:"oil",id:"ln-mn",b:"Link Natural",n:"Mahanarayana Oil",sz:"Bottle (size to confirm)",lkr:300,usd:1.00,g:120,d:"A classic Ayurvedic massage oil (thailaya, තෛලය, herbal oil) for body massage.",no:[],w:["External use only. Do not swallow.","Patch-test on your arm first; avoid broken skin."]},
+ {c:"oil",id:"ln-ny",b:"Link Natural",n:"Neelyadi Oil",sz:"Bottle (size to confirm)",lkr:300,usd:1.00,g:120,d:"A traditional Ayurvedic oil used for head massage.",no:[],w:["External use only.","Patch-test first; keep out of the eyes."]},
+ {c:"oil",id:"ln-sc",b:"Link Natural",n:"Sheershapathi Hair Care Cool Hair Oil",sz:"100 ml",lkr:1500,usd:5.00,g:180,d:"An Ayurvedic cooling hair oil.",no:[],w:["External use only. Patch-test first."]},
+ {c:"oil",id:"ln-ak",b:"Link Natural",n:"Sheershapathi Akalapalitha Hair Oil",sz:"100 ml",lkr:1200,usd:4.00,g:180,d:"A traditional Ayurvedic hair oil (akalapalitha, අකාලපලිත).",no:[],w:["External use only. Patch-test first."]},
+ {c:"oil",id:"bk-je",b:"Baraka",n:"JointEase Oil",sz:"50 ml",lkr:790,usd:2.63,g:100,d:"A warming herbal rub oil for massage.",no:[],w:["External use only. Do not use on broken skin.","Keep away from eyes and children."]},
+ {c:"oil",id:"bk-hair",b:"Baraka",n:"Hairmenn Hair Oil",sz:"110 ml",lkr:500,usd:1.67,g:180,d:"Herbal hair oil for men.",no:[],w:["External use only. Patch-test on your arm first."]},
+ {c:"care",id:"bk-balm",b:"Baraka",n:"Herbal Balm",sz:"50 g",lkr:1200,usd:4.00,g:100,d:"A warming rub with black seed, cinnamon, clove, citronella and eucalyptus oils, menthol and camphor.",no:[],w:["External use only. Do not swallow.","Contains camphor: not for children under 2, and keep away from eyes, nose and broken skin."]},
+ {c:"care",id:"bk-soap-h",b:"Baraka",n:"Bee Honey Soap",sz:"50 g",lkr:670,usd:2.24,g:70,d:"Gentle soap with bee honey.",no:[],w:["Stop if your skin gets red or itchy."]},
+ {c:"care",id:"bk-soap-c",b:"Baraka",n:"Virgin Coconut Oil Soap",sz:"50 g",lkr:670,usd:2.24,g:70,d:"Mild soap made with virgin coconut oil.",no:[],w:["Stop if your skin gets red or itchy."]},
+ {c:"care",id:"bk-cocole",b:"Baraka · Cocole",n:"Moisturising Face Cream",sz:"50 g",lkr:1890,usd:6.30,g:110,d:"Daily face moisturiser from Baraka's Cocole range.",no:[],w:["Patch-test first; stop if irritation appears."]},
+ {c:"food",id:"bk-honey",b:"Baraka",n:"Bee Honey",sz:"275 g",lkr:1760,usd:5.86,g:450,lk:true,d:"Pure Sri Lankan bee honey for tea, porridge and toast.",no:["diabetes"],w:["Never give honey to a baby under 1 year old.","Honey is sugar: count it if you have diabetes."]}
 ];
+var CATS={all:"All",tea:"Herbal teas",oil:"Herbal oils",care:"Balms and skin care",food:"Food"},CAT="all";
+/* Overseas courier estimate (USD): first 500 g, then each extra 500 g. Placeholder rates to replace with real Sri Lanka Post EMS or courier quotes. */
+var ZONES={A:{n:"South Asia",f:12,x:4},B:{n:"Middle East and East Asia",f:18,x:5},C:{n:"Europe and UK",f:25,x:7},D:{n:"Americas and Oceania",f:30,x:8}};
+var PACK_USD=3,PACK_G=150;
+var COUNTRIES=[["LK","Sri Lanka",""],["IN","India","A"],["MV","Maldives","A"],["PK","Pakistan","A"],["BD","Bangladesh","A"],["AE","United Arab Emirates","B"],["SA","Saudi Arabia","B"],["QA","Qatar","B"],["KW","Kuwait","B"],["OM","Oman","B"],["BH","Bahrain","B"],["MY","Malaysia","B"],["SG","Singapore","B"],["JP","Japan","B"],["KR","South Korea","B"],["GB","United Kingdom","C"],["IT","Italy","C"],["DE","Germany","C"],["FR","France","C"],["CH","Switzerland","C"],["EU","Other Europe","C"],["US","United States","D"],["CA","Canada","D"],["AU","Australia","D"],["NZ","New Zealand","D"],["XX","Other country","D"]];
 var CART=S.cart||{};
-function money(n){return "LKR "+n.toLocaleString("en-LK")}
+function where(){var c=COUNTRIES.filter(function(x){return x[0]===S.country})[0];return c||null}
+function abroad(){var c=where();return !!(c&&c[0]!=="LK")}
+function price(it){return abroad()?it.usd:it.lkr}
+function money(n){return abroad()?"USD "+n.toFixed(2):"LKR "+Math.round(n).toLocaleString("en-LK")}
+function avail(it){return !(abroad()&&it.lk)}
+$("country").innerHTML='<option value="">Choose your country</option>'+COUNTRIES.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+'</option>'}).join("");
+$("country").addEventListener("change",function(){S.country=this.value;save();drawShop()});
 function drawShop(){
- $("shopGrid").innerHTML=P.map(function(it){
-  var hit=it.no.filter(has),q=CART[it.id]||0;
-  return '<div class="card"><span class="pill">'+esc(it.b)+'</span><h3 style="margin-top:8px">'+esc(it.n)+'</h3><div class="names">'+esc(it.sz)+(it.stock?' · '+esc(it.stock):'')+'</div><p class="small">'+esc(it.d)+'</p>'+
+ $("country").value=S.country||"";
+ var c=where();
+ $("shopIntro").textContent=!c?"Tell us where you are first, so we can show the right prices.":abroad()?"Prices in US dollars. Packaging and courier to "+c[1]+" are added at checkout.":"Trusted Sri Lankan brands, delivered to your door within 3 days. Pay cash on delivery or by bank transfer.";
+ $("shopBody").classList.toggle("hide",!c);if(!c)return;
+ $("shopCats").innerHTML=Object.keys(CATS).map(function(k){return '<button data-cat="'+k+'" aria-selected="'+(k===CAT)+'">'+CATS[k]+'</button>'}).join("");
+ $("shopGrid").innerHTML=P.filter(function(it){return CAT==="all"||it.c===CAT}).map(function(it){
+  var hit=it.no.filter(has),q=CART[it.id]||0,ok=avail(it);
+  return '<div class="card'+(ok?'':' blocked')+'"'+(ok?'':' style="opacity:.6"')+'><span class="pill">'+esc(it.b)+'</span><h3 style="margin-top:8px">'+esc(it.n)+'</h3><div class="names">'+esc(it.sz)+(it.stock?' · '+esc(it.stock):'')+'</div><p class="small">'+esc(it.d)+'</p>'+
   '<div class="warnbox"><b>'+(hit.length?'Check with your doctor first':'Safety notes')+'</b><ul>'+hit.map(function(f){return WHY[f]?'<li><b>'+esc(WHY[f][0])+':</b> '+esc(WHY[f][1])+'</li>':''}).join("")+it.w.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'+
-  '<div class="row" style="justify-content:space-between"><b>'+money(it.lkr)+'</b><span class="row"><button class="btn ghost" data-q="-1" data-p="'+it.id+'" aria-label="Remove one">−</button><b style="min-width:20px;text-align:center">'+q+'</b><button class="btn" data-q="1" data-p="'+it.id+'" aria-label="Add one">+</button></span></div></div>';
+  (ok?'<div class="row" style="justify-content:space-between"><b>'+money(price(it))+'</b><span class="row"><button class="btn ghost" data-q="-1" data-p="'+it.id+'" aria-label="Remove one">−</button><b style="min-width:20px;text-align:center">'+q+'</b><button class="btn" data-q="1" data-p="'+it.id+'" aria-label="Add one">+</button></span></div>':'<p class="small"><b>Sri Lanka only.</b> Many countries do not allow honey to be posted in.</p>')+'</div>';
  }).join("");
+ $("codOpt").classList.toggle("hide",abroad());
+ if(abroad()){var r=document.querySelector('input[name=pay][value="Bank transfer"]');if(r)r.checked=true}
+ $("deliveryNote").textContent=abroad()?"Sent by international courier, usually 5 to 10 working days. Courier cost is an estimate until we confirm it on WhatsApp. Import duties or taxes in your country, if any, are paid by you.":"Delivery within 3 days. The delivery fee and final total are confirmed on WhatsApp before we send your order.";
  drawCart();
 }
-function drawCart(){
- var ids=Object.keys(CART).filter(function(k){return CART[k]>0}),tot=0;
- if(!ids.length){$("cartList").innerHTML='<p>Your order is empty. Tap + to add items.</p>';$("orderForm").classList.add("hide");return}
- $("cartList").innerHTML=ids.map(function(k){var it=P.filter(function(x){return x.id===k})[0];tot+=it.lkr*CART[k];return '<div class="day"><div class="k">'+CART[k]+' ×</div><div><b>'+esc(it.b+" "+it.n)+'</b> ('+esc(it.sz)+')<br><span class="small">'+money(it.lkr*CART[k])+'</span></div></div>'}).join("")+'<p style="margin-top:10px"><b>Items total: '+money(tot)+'</b> + delivery</p>';
- $("orderForm").classList.remove("hide");
+function cartItems(){return Object.keys(CART).filter(function(k){return CART[k]>0}).map(function(k){return {it:P.filter(function(x){return x.id===k})[0],q:CART[k]}}).filter(function(o){return o.it&&avail(o.it)})}
+function totals(){
+ var items=cartItems(),sub=0,g=PACK_G;items.forEach(function(o){sub+=price(o.it)*o.q;g+=o.it.g*o.q});
+ if(!abroad())return {items:items,sub:sub};
+ var z=ZONES[where()[2]],ship=z.f+Math.max(0,Math.ceil((g-500)/500))*z.x;
+ return {items:items,sub:sub,pack:PACK_USD,ship:ship,g:g,zone:z.n,total:sub+PACK_USD+ship};
 }
-document.addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(!b)return;var id=b.dataset.p;CART[id]=Math.max(0,(CART[id]||0)+(+b.dataset.q));S.cart=CART;save();drawShop()});
+function drawCart(){
+ var t=totals();
+ if(!t.items.length){$("cartList").innerHTML='<p>Your order is empty. Tap + to add items.</p>';$("orderForm").classList.add("hide");return}
+ var h=t.items.map(function(o){return '<div class="day"><div class="k">'+o.q+' ×</div><div><b>'+esc(o.it.b+" "+o.it.n)+'</b> ('+esc(o.it.sz)+')<br><span class="small">'+money(price(o.it)*o.q)+'</span></div></div>'}).join("");
+ h+=abroad()?'<p style="margin-top:10px">Items: '+money(t.sub)+'<br>Packaging: '+money(t.pack)+'<br>Courier to '+esc(where()[1])+' (about '+(t.g/1000).toFixed(1)+' kg, estimate): '+money(t.ship)+'<br><b>Estimated total: '+money(t.total)+'</b></p>':'<p style="margin-top:10px"><b>Items total: '+money(t.sub)+'</b> + delivery</p>';
+ $("cartList").innerHTML=h;$("orderForm").classList.remove("hide");
+}
+document.addEventListener("click",function(e){
+ var c=e.target.closest("[data-cat]");if(c){CAT=c.dataset.cat;drawShop();return}
+ var d=e.target.closest("[data-doctor]");if(d){window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent("Hello, I'd like to book a talk with an Ayurvedic doctor through My Life."+(where()?" I am in "+where()[1]+".":"")),"_blank");return}
+ var b=e.target.closest("[data-q]");if(!b)return;var id=b.dataset.p;CART[id]=Math.max(0,(CART[id]||0)+(+b.dataset.q));S.cart=CART;save();drawShop()});
 $("orderForm").addEventListener("submit",function(e){
- e.preventDefault();var f=e.target,lines=[],tot=0;
- Object.keys(CART).forEach(function(k){if(CART[k]>0){var it=P.filter(function(x){return x.id===k})[0];tot+=it.lkr*CART[k];lines.push(CART[k]+" x "+it.b+" "+it.n+" ("+it.sz+") - "+money(it.lkr*CART[k]))}});
- var msg="New My Life order\n\n"+lines.join("\n")+"\n\nItems total: "+money(tot)+" + delivery\nPayment: "+f.pay.value+"\n\nName: "+f.name.value+"\nPhone: "+f.phone.value+"\nAddress: "+f.addr.value;
+ e.preventDefault();var f=e.target,t=totals();
+ var lines=t.items.map(function(o){return o.q+" x "+o.it.b+" "+o.it.n+" ("+o.it.sz+") - "+money(price(o.it)*o.q)});
+ var sum=abroad()?"Items: "+money(t.sub)+"\nPackaging: "+money(t.pack)+"\nCourier estimate ("+(t.g/1000).toFixed(1)+" kg): "+money(t.ship)+"\nEstimated total: "+money(t.total):"Items total: "+money(t.sub)+" + delivery";
+ var msg="New My Life order\n\n"+lines.join("\n")+"\n\n"+sum+"\nPayment: "+f.pay.value+"\n\nName: "+f.name.value+"\nPhone: "+f.phone.value+"\nCountry: "+where()[1]+"\nAddress: "+f.addr.value;
  window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg),"_blank");
 });
 
@@ -544,6 +619,7 @@ function openHerb(h){
   '<h3>How to use it</h3><p>'+esc(h.how)+'</p>'+
   '<h3>Possible side effects</h3><p>'+esc(h.side)+' Stop and get advice if you notice a rash, stomach upset or any new symptom.</p>'+
   '<div class="warnbox"><b>Take care if you have these conditions</b><ul>'+h.no.filter(function(f){return WHY[f]}).map(function(f){return '<li><b>'+esc(WHY[f][0])+':</b> '+esc(WHY[f][1])+'</li>'}).join("")+h.notes.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'+
+  (h.group==="ayur"?'<button class="btn ghost" data-doctor="1" style="margin-bottom:10px">Talk to an Ayurvedic doctor</button>':'')+
   '<p class="small">Source: '+esc(h.src)+'. Last checked December 2026.</p>';
  $("herbDlg").showModal();
 }
