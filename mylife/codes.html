@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My Life Plus codes · staff</title>
+<title>My Life codes · staff</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/png" href="/img/icon-512.png">
@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1p
 <body>
 <div class="wrap">
 <p class="note" style="margin:0">My Life · staff only</p>
-<h1>My Life Plus codes</h1>
+<h1>My Life codes</h1>
 <div class="card" id="need" hidden><p>Please <a href="/heartspace/staff">sign in as staff</a> first, then come back to this page.</p></div>
 <form class="card" id="make" hidden>
 <p class="note" style="margin:0">After you confirm a payment slip, make a code and send it to the customer on WhatsApp. The first phone that enters it gets My Life Plus.</p>
@@ -34,6 +34,17 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1p
 <p class="err" id="err" role="alert"></p>
 <div id="out" hidden><div class="code" id="code"></div><button type="button" class="btn" id="wa">Copy message for WhatsApp</button></div>
 </form>
+<form class="card" id="dmake" hidden>
+<h2 style="margin:0 0 4px;font:600 1.2rem Georgia,serif">Discount code for one customer</h2>
+<p class="note" style="margin:0">Each code works once, on one phone, for any service in the Services tab.</p>
+<label for="pct">Discount (%)</label><input id="pct" type="number" min="5" max="90" value="10">
+<label for="dd">Valid for (days)</label><input id="dd" type="number" min="1" max="365" value="30">
+<label for="dn">Customer name</label><input id="dn">
+<button class="btn" type="submit">Make a discount code</button>
+<p class="err" id="derr" role="alert"></p>
+<div id="dout" hidden><div class="code" id="dcode"></div><button type="button" class="btn" id="dwa">Copy message for WhatsApp</button></div>
+</form>
+<div class="card" id="dlistCard" hidden><h2 style="margin:0 0 8px;font:600 1.2rem Georgia,serif">Recent discount codes</h2><div id="dlist"></div></div>
 <div class="card" id="listCard" hidden><h2 style="margin:0 0 8px;font:600 1.2rem Georgia,serif">Recent codes</h2><div id="list"></div></div>
 </div>
 <script>
@@ -44,7 +55,12 @@ function api(b){return fetch("/api/mylife",{method:"POST",headers:{"Content-Type
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function d(ms){return ms?new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"not used yet"}
 function list(){api({action:"listCodes",token:t}).then(function(r){$("listCard").hidden=false;$("list").innerHTML=r.codes.length?'<table><tr><th>Code</th><th>Plan</th><th>Name / ref</th><th>Ends</th></tr>'+r.codes.map(function(c){return "<tr><td>"+esc(c.code)+"</td><td>"+esc(c.plan)+"</td><td>"+esc(c.name)+" "+esc(c.ref)+"</td><td>"+d(c.until)+"</td></tr>"}).join("")+"</table>":'<p class="note">No codes yet.</p>'}).catch(function(e){if(/sign in/i.test(e.message)){$("make").hidden=true;$("need").hidden=false}})}
-if(!t){$("need").hidden=false}else{$("make").hidden=false;list()}
+function dlist(){api({action:"listDiscounts",token:t}).then(function(r){$("dlistCard").hidden=false;$("dlist").innerHTML=r.codes.length?'<table><tr><th>Code</th><th>%</th><th>Name</th><th>Used</th><th>Expires</th></tr>'+r.codes.map(function(c){return "<tr><td>"+esc(c.code)+"</td><td>"+c.percent+"</td><td>"+esc(c.name)+"</td><td>"+(c.used?d(c.used):"no")+"</td><td>"+d(c.expires)+"</td></tr>"}).join("")+"</table>":'<p class="note">No discount codes yet.</p>'}).catch(function(){})}
+if(!t){$("need").hidden=false}else{$("make").hidden=false;$("dmake").hidden=false;list();dlist()}
+var dlast=null;
+$("dmake").onsubmit=function(e){e.preventDefault();$("derr").textContent="";
+ api({action:"makeDiscount",token:t,percent:$("pct").value,days:$("dd").value,name:$("dn").value}).then(function(r){dlast=r;$("dcode").textContent=r.code+" · "+r.percent+"%";$("dout").hidden=false;dlist()}).catch(function(x){$("derr").textContent=x.message})};
+$("dwa").onclick=function(){if(!dlast)return;var m="Here is your personal My Life discount code: "+dlast.code+" ("+dlast.percent+"% off). Open veridian.lk/mylife, go to Services, choose a service and enter the code. Valid until "+d(dlast.expires)+".";(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){$("dwa").textContent="Copied"},function(){prompt("Copy this message:",m)})};
 var last="";
 $("make").onsubmit=function(e){e.preventDefault();$("err").textContent="";
  api({action:"makeCode",token:t,plan:$("plan").value,ref:$("ref").value,name:$("nm").value}).then(function(r){last=r.code;$("code").textContent=r.code;$("out").hidden=false;list()}).catch(function(x){$("err").textContent=x.message})};

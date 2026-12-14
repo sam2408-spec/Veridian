@@ -1,4 +1,4 @@
-// My Life Plus activation codes.
+// My Life Plus activation codes and one-per-customer discount codes.
 // Staff (signed in through Heartspace staff sign-in) create a code after a payment is confirmed.
 // A visitor enters the code in My Life; the first phone to use it is linked to it until the code's end date.
 
@@ -47,6 +47,42 @@ module.exports = async function handler(req, res) {
       if (!codes.length) return res.status(200).json({ codes: [] });
       const rows = await redis(codes.map(c => ['HGETALL', 'ml:code:' + c]));
       return res.status(200).json({ codes: rows.map((r, i) => Object.assign({ code: codes[i] }, toObj(r))).map(x => ({ code: x.code, plan: x.plan, ref: x.ref, name: x.name, created: +x.created || 0, until: +x.until || 0 })) });
+    }
+    if (b.action === 'makeDiscount') {
+      const who = await staffFromToken(b.token);
+      if (!who) return res.status(401).json({ error: 'Please sign in as staff.' });
+      const pct = Math.round(+b.percent);
+      if (!(pct >= 5 && pct <= 90)) return res.status(400).json({ error: 'Choose a discount between 5% and 90%.' });
+      const days = Math.min(365, Math.max(1, Math.round(+b.days || 30)));
+      const code = newCode();
+      await redis([
+        ['HSET', 'ml:disc:' + code, 'percent', String(pct), 'expires', String(Date.now() + days * DAY), 'name', String(b.name || '').slice(0, 80), 'by', who, 'created', String(Date.now())],
+        ['ZADD', 'ml:discs', String(Date.now()), code]
+      ]);
+      return res.status(200).json({ code, percent: pct, expires: Date.now() + days * DAY });
+    }
+    if (b.action === 'listDiscounts') {
+      const who = await staffFromToken(b.token);
+      if (!who) return res.status(401).json({ error: 'Please sign in as staff.' });
+      const codes = (await redis([['ZREVRANGE', 'ml:discs', 0, 49]]))[0] || [];
+      if (!codes.length) return res.status(200).json({ codes: [] });
+      const rows = await redis(codes.map(c => ['HGETALL', 'ml:disc:' + c]));
+      return res.status(200).json({ codes: rows.map((r, i) => { const x = toObj(r); return { code: codes[i], percent: +x.percent, name: x.name, expires: +x.expires || 0, used: +x.used || 0 }; }) });
+    }
+    if (b.action === 'checkDiscount') {
+      const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const device = String(b.device || '');
+      if (code.length !== 8 || !/^[a-z0-9]{16,40}$/.test(device)) return res.status(400).json({ error: 'Please check the code and try again.' });
+      const key = 'ml:disc:' + code.slice(0, 4) + '-' + code.slice(4);
+      const failKey = 'ml:fail:' + device;
+      const [c, fails] = await redis([['HGETALL', key], ['GET', failKey]]);
+      if ((+fails || 0) >= 10) return res.status(429).json({ error: 'Too many tries. Please wait an hour or contact us on WhatsApp.' });
+      const o = toObj(c);
+      if (!o.percent) { await redis([['INCR', failKey], ['EXPIRE', failKey, 3600]]); return res.status(404).json({ error: 'That discount code was not found.' }); }
+      if (+o.expires < Date.now()) return res.status(410).json({ error: 'This discount code has expired.' });
+      if (o.device && o.device !== device) return res.status(409).json({ error: 'This discount code has already been used.' });
+      if (!o.device) await redis([['HSET', key, 'device', device, 'used', String(Date.now())]]);
+      return res.status(200).json({ ok: true, code: code.slice(0, 4) + '-' + code.slice(4), percent: +o.percent });
     }
     if (b.action === 'activate') {
       const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');

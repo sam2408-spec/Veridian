@@ -264,10 +264,13 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
     <div id="svcList"></div>
     <div class="card hide" id="payCard">
       <h2>Pay for <span id="paySvc"></span></h2>
-      <p style="font-size:1.3rem"><b id="payAmt"></b></p>
+      <p style="font-size:1.3rem;margin-bottom:4px"><b id="payAmt"></b></p>
+      <p class="small" id="discMsg"></p>
+      <div class="row" style="flex-wrap:nowrap"><input id="discIn" placeholder="Discount code" autocomplete="off" style="flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink);text-transform:uppercase;letter-spacing:.06em"><button class="btn ghost" id="discBtn">Apply</button></div>
       <p>Your payment code: <b id="payRef"></b><br><span class="small">Use it as the reference when you pay.</span></p>
       <label class="opt" style="display:block;border:0"><b>Your name</b><br><input id="payName" autocomplete="name" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></label>
-      <h3>Bank transfer or deposit</h3>
+      <h3 style="margin-top:14px">Bank transfer or deposit</h3>
+      <p class="small">Pay by online or mobile banking, or deposit cash at any Commercial Bank branch or cash deposit machine. From another bank, use a CEFTS or SLIPS transfer. Write your payment code as the reference.</p>
       <div class="warnbox" style="background:var(--soft);color:var(--ink)" id="bankBox"></div>
       <p class="small" id="payAbroad"></p>
       <button class="btn ghost" disabled style="margin:4px 0 12px">Card payment · coming soon</button>
@@ -636,24 +639,32 @@ var SVC=[
  {id:"g-calm",n:"30-day Calm Mind",lkr:1490,usd:9,d:"A guided plan for everyday stress: breathing, gentle movement, calming teas and journaling."},
  {id:"ayur",n:"Talk to an Ayurvedic doctor",lkr:2500,usd:15,d:"A private 20-minute phone or video consultation with a registered Ayurvedic doctor, in Sinhala, Tamil or English."}
 ];
-var PAY=null;
+var PAY=null,DISC=null;
+function net(n){return DISC?n*(100-DISC.percent)/100:n}
 function cur(){var r=document.querySelector('input[name=cur]:checked');return r?r.value:"LKR"}
-function fee(x){return cur()==="USD"?"USD "+x.usd.toFixed(2):"LKR "+x.lkr.toLocaleString("en-LK")}
+function fee(x,d){var u=d?net(x.usd):x.usd,l=d?Math.round(net(x.lkr)):x.lkr;return cur()==="USD"?"USD "+u.toFixed(2):"LKR "+l.toLocaleString("en-LK")}
 function drawSvc(){
  $("svcList").innerHTML=SVC.map(function(x){return '<div class="card"><h3>'+esc(x.n)+'</h3><p class="small">'+esc(x.d)+'</p><div class="row" style="justify-content:space-between"><b>'+fee(x)+'</b><button class="btn" data-buy="'+x.id+'">Choose</button></div></div>'}).join("");
  if(PAY)showPay(PAY.x);
 }
-var BANK=[["Account name","Veridian Academy Pvt Ltd"],["Account number","1000668832"],["Bank","Commercial Bank of Ceylon"],["Branch","Kollupitiya"]];
+var BANK=[["Account name","Veridian Academy Pvt Ltd"],["Account number","1000668832"],["Bank","Commercial Bank of Ceylon PLC"],["Branch","Kollupitiya"]];
 function showPay(x){
  PAY=PAY&&PAY.x.id===x.id?PAY:{x:x,ref:"ML-"+String(Date.now()).slice(-6)};
- $("paySvc").textContent=x.n;$("payAmt").textContent=fee(x);$("payRef").textContent=PAY.ref;
- $("bankBox").innerHTML=BANK.concat([["Reference",PAY.ref]]).map(function(r){return '<div><b style="display:inline">'+r[0]+':</b> '+esc(r[1])+'</div>'}).join("");
- $("payAbroad").textContent=cur()==="USD"?"Paying from overseas? You can send an international transfer to this account. Ask us on WhatsApp for the SWIFT details, or wait for card payment, coming soon.":"";
+ $("paySvc").textContent=x.n;$("payAmt").innerHTML=DISC?'<s style="opacity:.6;font-weight:400">'+fee(x)+'</s> '+fee(x,1):fee(x);$("payRef").textContent=PAY.ref;
+ $("bankBox").innerHTML=BANK.concat(cur()==="USD"?[["SWIFT code","CCEYLKLX"]]:[]).concat([["Reference",PAY.ref]]).map(function(r){return '<div><b style="display:inline">'+r[0]+':</b> '+esc(r[1])+'</div>'}).join("");
+ $("payAbroad").textContent=cur()==="USD"?"Paying from overseas? Send an international bank transfer (or use a service such as Wise) to this account with the SWIFT code above. Your bank may charge a fee; please make sure the full amount arrives.":"";
  $("payCard").classList.remove("hide");
 }
 document.querySelectorAll('input[name=cur]').forEach(function(r){r.addEventListener("change",drawSvc)});
+$("discBtn").addEventListener("click",function(){
+ var c=$("discIn").value.trim();if(!c)return;$("discMsg").textContent="Checking…";
+ fetch("/api/mylife",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"checkDiscount",code:c,device:S.device})})
+ .then(function(r){return r.json().catch(function(){return {error:"Discounts are not available right now."}}).then(function(d){if(!r.ok)throw new Error(d.error||"Something went wrong.");return d})})
+ .then(function(d){DISC={code:d.code,percent:d.percent};$("discMsg").textContent=d.percent+"% discount applied 🎉";if(PAY)showPay(PAY.x)})
+ .catch(function(x){$("discMsg").textContent=/fetch|network/i.test(x.message)?"No internet connection. Please try again.":x.message});
+});
 document.addEventListener("click",function(e){var b=e.target.closest("[data-buy]");if(!b)return;showPay(SVC.filter(function(x){return x.id===b.dataset.buy})[0]);$("payCard").scrollIntoView({behavior:"smooth"})});
-$("paySend").addEventListener("click",function(){if(!PAY)return;var m="Hello, I have paid for a My Life service.\nService: "+PAY.x.n+"\nAmount: "+fee(PAY.x)+"\nPayment code: "+PAY.ref+($("payName").value?"\nName: "+$("payName").value:"")+"\nMy payment slip is attached.";window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(m),"_blank")});
+$("paySend").addEventListener("click",function(){if(!PAY)return;var m="Hello, I have paid for a My Life service.\nService: "+PAY.x.n+"\nAmount: "+fee(PAY.x,1)+(DISC?"\nDiscount code: "+DISC.code+" ("+DISC.percent+"% off)":"")+"\nPayment code: "+PAY.ref+($("payName").value?"\nName: "+$("payName").value:"")+"\nMy payment slip is attached.";window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(m),"_blank")});
 
 /* ---------- Free trial and My Life Plus ----------
    Today, My plan and the workout are free for 3 days from when the person starts the trial, then need My Life Plus.
