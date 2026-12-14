@@ -40,6 +40,7 @@
         a("/#founder", "Founder") + a("/#community", "Community projects") +
         '<li><a href="/heartspace"' + (on === "quiet-room" ? ' class="on" aria-current="page"' : '') + '>Heartspace<span class="vn-new">New</span></a></li>' +
         a("/school", "Zaytoun School") +
+        '<li><a href="/mylife"' + (on === "mylife" ? ' class="on" aria-current="page"' : '') + '>My Life<span class="vn-new">New</span></a></li>' +
         '<li><button aria-expanded="false">E-Learning</button><ul class="vn-sub">' + a("/#courses", "Online courses") + a("/#adult-learning", "Computer &amp; English for adults") + a("/#ebooks", "E-books") + '</ul></li>' +
         a("/#contact", "Contact us") +
         '</ul></nav><div class="vn-mini">+94 76 171 8171<br>+94 11 228 5097<br>veridian@sltnet.lk<br><a href="/heartspace/staff" style="color:inherit;opacity:.8">Staff login</a></div>';

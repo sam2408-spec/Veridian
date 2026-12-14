@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Life – safe herbal tips and your own daily plan · Veridian</title>
+<meta name="description" content="Everyday herbal tips with the safety warnings included, a daily 7-minute workout, and a personal plan for sleep, stress, digestion, energy or focus. By Veridian Academy.">
+<link rel="canonical" href="https://veridian.lk/mylife">
+<link rel="icon" type="image/png" href="/img/icon-512.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/mylife/manifest.webmanifest">
+<meta name="theme-color" content="#1f5a3d">
+<style>
+:root{--bg:#f3f6f2;--card:#fff;--ink:#16261d;--mut:#4d5e54;--acc:#1f5a3d;--acc2:#2f7d55;--acc-ink:#fff;--line:#dbe4dc;--warn:#9b1c1c;--warnbg:#fdecec;--amber:#FDBA1E;--soft:#e8f1ea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a14;--card:#16271e;--ink:#e6efe8;--mut:#a9bcb0;--acc:#7fd1a3;--acc2:#7fd1a3;--acc-ink:#0e1a14;--line:#28402f;--warn:#ffb4b4;--warnbg:#3a1a1a;--soft:#1d3326;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0 0 8px}
+h1{font-size:1.9rem}h2{font-size:1.35rem}h3{font-size:1.1rem}
+p{margin:0 0 10px;color:var(--mut)}
+.draft{background:var(--amber);color:#153462;font:600 13px/1.4 system-ui,sans-serif;padding:8px 12px;border-radius:8px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 16px;padding-bottom:4px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:8px}
+@media(max-width:999px){.tabs{top:64px}}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 15px;font:600 14px system-ui,sans-serif;cursor:pointer;min-height:42px}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font:600 15px system-ui,sans-serif;padding:12px 18px;cursor:pointer;min-height:46px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.warnbox{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14.5px}
+.warnbox b{display:block;margin-bottom:4px}.warnbox li b{display:inline}
+.warnbox ul{margin:0;padding-left:18px}
+.pill{display:inline-block;font:600 12px/1.4 system-ui,sans-serif;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--acc)}
+.pill.strong{background:#d7f0df;color:#145233}.pill.some{background:#fff3cc;color:#6b4e00}.pill.little{background:#eee;color:#555}
+@media (prefers-color-scheme:dark){.pill.strong{background:#1f4a31;color:#bff0d2}.pill.some{background:#4a3c10;color:#ffe9a8}.pill.little{background:#333;color:#ddd}}
+.names{font-size:14px;color:var(--mut);margin:-4px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.herb{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.herb.blocked{opacity:.55}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.opt:last-child{border-bottom:0}
+label.opt input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.choices label{border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;font-weight:600;font-size:14.5px;background:var(--card)}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices input:checked+span{color:var(--acc)}
+.choices label:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.day{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.day .k{flex:none;width:86px;font:600 13px system-ui,sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc2);width:0}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.dots i{width:16px;height:16px;border-radius:4px;background:var(--line)}.dots i.done{background:var(--acc2)}.dots i.today{outline:2px solid var(--amber)}
+.timer{text-align:center}
+.big{font:700 4.2rem/1 Georgia,serif;margin:10px 0;color:var(--acc)}
+.exname{font:600 1.5rem/1.2 Georgia,serif;margin:6px 0}
+.small{font-size:13.5px}
+.foot{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog .in{padding:18px}
+ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>My Life 🌿</h1>
+  <p>Everyday herbal tips with the warnings included, a daily 7-minute workout, and a plan made for you.</p>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="welcome" aria-selected="true">Welcome</button>
+    <button role="tab" data-tab="today">Today</button>
+    <button role="tab" data-tab="plan">My plan</button>
+    <button role="tab" data-tab="move">7-minute workout</button>
+    <button role="tab" data-tab="library">Herbs</button>
+    <button role="tab" data-tab="shop">Shop</button>
+    <button role="tab" data-tab="inquire">Inquire<span id="inqCount"></span></button>
+    <button role="tab" data-tab="services">Services</button>
+    <button role="tab" data-tab="safety">My safety check</button>
+  </nav>
+
+  <!-- TODAY -->
+  <!-- WELCOME -->
+  <section data-panel="welcome">
+    <div class="card" style="background:linear-gradient(160deg,var(--soft),var(--card))">
+      <span class="pill">The herbal way of life</span>
+      <h2 style="font-size:1.6rem;margin-top:10px">Small, daily rituals from the Sri Lankan kitchen garden</h2>
+      <p>Long before wellness had a name, our grandmothers had a cup of koththamalli (කොත්තමල්ලි, coriander) for a cold evening, a plate of gotukola mallum (මැල්ලුම්, a chopped green salad) at lunch, and a quiet moment of gilanpasa (ගිලන්පස, an evening herbal drink) as the light went down.</p>
+      <p>A herbal lifestyle is not about one magic herb. It is about rhythm: what you eat, how you move, how you rest and how you breathe, day after day. My Life brings that wisdom into your day, with the safety information our grandmothers never had.</p>
+      <div class="row" style="margin-top:6px"><button class="btn" data-go="safety">Start in 2 minutes</button><button class="btn ghost" data-go="shop">Explore the shop</button></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>🍵 Herbs you already know</h3><p class="small">28 kitchen and Ayurvedic herbs, each with its traditional uses, how to use it, side effects, and who should take care.</p></div>
+      <div class="card"><h3>🛡️ Safety first</h3><p class="small">A 2-minute health check keeps out anything that may not suit your medicines or health, so every tip is right for you.</p></div>
+      <div class="card"><h3>🌱 A plan made for you</h3><p class="small">Pick sleep, calm, digestion, energy or focus. Get 7, 21 or 30 days of simple daily steps with a check-in.</p></div>
+      <div class="card"><h3>💪 7 minutes to move</h3><p class="small">A guided daily workout with a timer and voice, plus a gentle version if you need it.</p></div>
+    </div>
+    <div class="card">
+      <h3>Trusted Sri Lankan brands, to your door</h3>
+      <p>Herbal teas, Ayurvedic oils, balms and pure foods from Baraka, Beam and Link Natural. Delivered within 3 days in Sri Lanka, and sent overseas too.</p>
+      <button class="btn ghost" data-go="shop">See the products</button>
+    </div>
+    <div class="card">
+      <h3>Guided by people who care</h3>
+      <p>Created by Veridian Academy, led by a clinical psychologist, with a mind-and-body approach. Talk to a registered Ayurvedic doctor, or to a psychologist through Heartspace, whenever you need more than a tip.</p>
+      <div class="row"><button class="btn ghost" data-go="services">See our services</button><a class="btn ghost" href="/heartspace">Heartspace</a></div>
+    </div>
+  </section>
+
+  <section data-panel="today" class="hide">
+    <div class="card">
+      <span class="pill">Tip of the day</span>
+      <h2 id="tipTitle" style="margin-top:8px"></h2>
+      <p id="tipText"></p>
+      <p class="small" id="tipSrc"></p>
+    </div>
+    <div class="card" id="todayPlan"></div>
+    <div class="card">
+      <h3>Talk to someone</h3>
+      <p>Some days a tea is not enough. Heartspace offers private sessions with a clinical psychologist, by voice or chat, in Sinhala, Tamil or English.</p>
+      <a class="btn ghost" href="/heartspace">Open Heartspace</a>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section data-panel="plan" class="hide">
+    <div id="planView"></div>
+    <div class="card" id="planBuilder">
+      <h2>Build my plan</h2>
+      <p id="builderNote"></p>
+      <form id="planForm">
+        <h3>1. My goal</h3>
+        <div class="choices" id="goalChoices"></div>
+        <h3>2. How long?</h3>
+        <div class="choices">
+          <label><input type="radio" name="len" value="7" checked><span>7 days</span></label>
+          <label><input type="radio" name="len" value="21"><span>21 days</span></label>
+          <label><input type="radio" name="len" value="30"><span>30 days</span></label>
+        </div>
+        <h3>3. Time I can give each day</h3>
+        <div class="choices">
+          <label><input type="radio" name="effort" value="5"><span>About 5 minutes</span></label>
+          <label><input type="radio" name="effort" value="15" checked><span>About 15 minutes</span></label>
+          <label><input type="radio" name="effort" value="30"><span>About 30 minutes</span></label>
+        </div>
+        <h3>4. My food</h3>
+        <div class="choices">
+          <label><input type="radio" name="diet" value="any" checked><span>Anything</span></label>
+          <label><input type="radio" name="diet" value="veg"><span>Vegetarian</span></label>
+          <label><input type="radio" name="diet" value="halal"><span>Halal</span></label>
+        </div>
+        <label class="opt"><input type="checkbox" name="workout" checked><span><b>Add the daily 7-minute workout</b><br><span class="small">A gentle version is chosen for you if your safety check needs it.</span></span></label>
+        <div class="row" style="margin-top:12px"><button class="btn" type="submit">Make my plan</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- WORKOUT -->
+  <section data-panel="move" class="hide">
+    <div class="card">
+      <h2>Daily 7-minute workout</h2>
+      <p>12 moves, 30 seconds each, with 10 seconds of rest between them. You only need a wall and a sturdy chair. Based on the high-intensity circuit published by Klika and Jordan in the ACSM's Health &amp; Fitness Journal (2013).</p>
+      <div class="choices">
+        <label><input type="radio" name="wver" value="standard"><span>Standard</span></label>
+        <label><input type="radio" name="wver" value="gentle"><span>Gentle (low impact)</span></label>
+      </div>
+      <div class="warnbox" id="workoutWarn"><b>Before you start</b><ul>
+        <li>Stop straight away if you feel chest pain, dizziness, faintness or unusual breathlessness, and get medical help.</li>
+        <li>If you have a heart condition, high blood pressure, are pregnant, have recently had surgery, or have joint or back problems, ask your doctor first and use the gentle version.</li>
+        <li>Work at a level where you can still say a few words. Drink water.</li>
+      </ul></div>
+      <ol class="steps" id="exList"></ol>
+      <div class="row"><button class="btn" id="startW">Start workout</button></div>
+    </div>
+    <div class="card timer hide" id="timerCard">
+      <div class="small" id="wStep"></div>
+      <div class="exname" id="wName"></div>
+      <div class="big" id="wTime">30</div>
+      <p id="wHow"></p>
+      <p class="small" id="wNext"></p>
+      <div class="bar"><i id="wBar"></i></div>
+      <div class="row" style="justify-content:center;margin-top:14px">
+        <button class="btn ghost" id="pauseW">Pause</button>
+        <button class="btn ghost" id="stopW">Stop</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section data-panel="library" class="hide">
+    <p>Faded cards are not suitable for you, based on your safety check, or need a doctor’s advice first.</p>
+    <div class="grid" id="herbGrid"></div>
+  </section>
+
+  <!-- SHOP -->
+  <section data-panel="shop" class="hide">
+    <div class="card">
+      <h2>Shop</h2>
+      <p id="shopIntro"></p>
+      <label style="display:block"><b>Where should we deliver?</b><br>
+        <select id="country" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:6px;background:var(--card);color:var(--ink)"></select></label>
+    </div>
+    <div id="shopBody" class="hide">
+    <div class="card">
+      <h3>Talk to an Ayurvedic doctor</h3>
+      <p>Not sure what suits you? Book a private phone or video talk with a registered Ayurvedic doctor, in Sinhala, Tamil or English. The fee is confirmed when you book.</p>
+      <button class="btn ghost" data-doctor="1">Book a talk on WhatsApp</button>
+    </div>
+    <div class="tabs" style="position:static;padding-top:0" id="shopCats"></div>
+    <div class="grid" id="shopGrid"></div>
+    <div class="row" style="margin-top:4px"><button class="btn" data-go="inquire">Go to my inquiry</button></div>
+    </div>
+  </section>
+
+  <!-- INQUIRE -->
+  <section data-panel="inquire" class="hide">
+    <div class="card">
+      <h2>Inquire</h2>
+      <p>Ask us about any product, price or delivery. We reply on WhatsApp. In Sri Lanka we deliver within 3 days; we also send overseas.</p>
+      <h3>Products I'm asking about</h3>
+      <div id="cartList"></div>
+      <form id="orderForm">
+        <label class="opt" style="display:block;border:0"><b>Name</b><br><input name="name" required autocomplete="name" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></label>
+        <label class="opt" style="display:block;border:0"><b>Phone (WhatsApp)</b><br><input name="phone" required type="tel" autocomplete="tel" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></label>
+        <label class="opt" style="display:block;border:0"><b>Country</b><br><select name="country" id="inqCountry" required style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></select></label>
+        <label class="opt" style="display:block;border:0"><b>City or delivery address</b> <span class="small">(optional)</span><br><textarea name="addr" rows="2" autocomplete="street-address" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></textarea></label>
+        <label class="opt" style="display:block;border:0"><b>My question</b> <span class="small">(optional)</span><br><textarea name="msg" rows="3" placeholder="For example: price and delivery time to Kandy" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></textarea></label>
+        <label class="opt"><input type="checkbox" name="ok" required><span class="small">I will read the safety notes for each product, and check with my doctor or pharmacist first if I take medicines, am pregnant or breastfeeding, or have a health condition.</span></label>
+        <p class="small" id="deliveryNote"></p>
+        <button class="btn" type="submit">Send my inquiry on WhatsApp</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Talk to an Ayurvedic doctor</h3>
+      <p>Book a private phone or video talk with a registered Ayurvedic doctor, in Sinhala, Tamil or English.</p>
+      <button class="btn ghost" data-doctor="1">Book a talk on WhatsApp</button>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section data-panel="services" class="hide">
+    <div class="card">
+      <h2>Services</h2>
+      <p>Choose a service, then pay by bank transfer. We confirm on WhatsApp, usually the same day.</p>
+      <div class="choices" id="svcCur">
+        <label><input type="radio" name="cur" value="LKR" checked><span>I'm in Sri Lanka (LKR)</span></label>
+        <label><input type="radio" name="cur" value="USD"><span>I'm overseas (USD)</span></label>
+      </div>
+    </div>
+    <div id="svcList"></div>
+    <div class="card hide" id="payCard">
+      <h2>Pay for <span id="paySvc"></span></h2>
+      <p style="font-size:1.3rem"><b id="payAmt"></b></p>
+      <p>Your payment code: <b id="payRef"></b><br><span class="small">Use it as the reference when you pay.</span></p>
+      <label class="opt" style="display:block;border:0"><b>Your name</b><br><input id="payName" autocomplete="name" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></label>
+      <h3>Bank transfer or deposit</h3>
+      <div class="warnbox" style="background:var(--soft);color:var(--ink)" id="bankBox"></div>
+      <p class="small" id="payAbroad"></p>
+      <button class="btn ghost" disabled style="margin:4px 0 12px">Card payment · coming soon</button>
+      <h3>After you pay</h3>
+      <ol class="steps"><li>Send a photo or screenshot of your payment slip on WhatsApp, with your payment code.</li><li>We confirm and set up your service on WhatsApp.</li></ol>
+      <button class="btn" id="paySend">Send my payment slip on WhatsApp</button>
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section data-panel="safety" class="hide">
+    <div class="card">
+      <h2>My safety check</h2>
+      <p>Herbs can interact with medicines and are not safe for everyone. Tick everything that applies. Your answers stay on this phone and are only used to keep unsuitable herbs and moves out of your plan.</p>
+      <form id="safetyForm"></form>
+      <div class="row" style="margin-top:12px"><button class="btn" id="saveSafety">Save my answers</button></div>
+      <p class="small" id="safetySaved" style="margin-top:8px"></p>
+    </div>
+    <div class="card">
+      <h3>Get help now</h3>
+      <p>Chest pain, trouble breathing, heavy bleeding, fainting, or thoughts of harming yourself: don't wait for a tip. Call <b>1990</b> (Suwa Seriya ambulance) or go to the nearest hospital. For emotional support, call the National Mental Health Helpline <b>1926</b>, or <b>1333</b> (CCCline).</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <b>General wellness information only.</b> Not medical advice, diagnosis or treatment, and not Ayurvedic treatment. Talk to your doctor or pharmacist before using herbs, especially if you take medicines, are pregnant or breastfeeding, or have a health condition. Herb information is drawn from the US National Institutes of Health (NCCIH, the Office of Dietary Supplements and PubMed Central case reports) and Memorial Sloan Kettering's About Herbs, and is awaiting review by a registered Ayurvedic doctor and a pharmacist.<br><br>
+    © Veridian Academy · <a href="/heartspace" style="color:inherit">Heartspace</a> · <a href="#" id="resetAll" style="color:inherit">Clear my data on this phone</a>
+  </div>
+</main>
+
+<dialog id="herbDlg"><div class="in" id="herbBody"></div><div class="in" style="padding-top:0"><button class="btn" id="closeDlg">Close</button></div></dialog>
+
+<script src="/vnav.js"></script>
+<script>VNav.draw("mylife")</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ---------- Safety questions. Each id is a flag that herbs and moves can be excluded by. ---------- */
+var Q=[
+ ["pregnant","I am pregnant, trying to get pregnant, or breastfeeding"],
+ ["under18","I am under 18"],
+ ["bloodthin","I take a blood thinner (for example warfarin, aspirin every day, clopidogrel)"],
+ ["diabetes","I take medicine for diabetes"],
+ ["bp","I take medicine for blood pressure or a heart condition"],
+ ["thyroid","I take thyroid medicine"],
+ ["mood","I take an antidepressant, sleeping tablet, or medicine for anxiety or epilepsy"],
+ ["liver","I have liver or kidney disease"],
+ ["surgery","I have surgery planned in the next 2 weeks"],
+ ["reflux","I get heartburn or acid reflux"],
+ ["daisy","I am allergic to ragweed, daisies, marigold or chrysanthemum"],
+ ["heart","I have a heart condition, chest pain on effort, or get dizzy or faint"],
+ ["joints","I have knee, hip, back or shoulder pain"],
+ ["othermeds","I take other regular medicines not listed here"]
+];
+var LS="vmylife.v1";
+var S=load();
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+S.flags=S.flags||{};
+function has(f){return !!S.flags[f]}
+var hardStop=function(){return has("pregnant")||has("under18")};
+
+/* ---------- Herbs: food and tea amounts only ---------- */
+var H=[
+ {id:"ginger",n:"Ginger",si:"ඉඟුරු (inguru)",ta:"இஞ்சி (inji)",
+  use:"Used for an upset stomach and nausea.",
+  side:"Heartburn, gas or a mild stomach upset, mostly with larger amounts.",
+  how:"2 to 3 thin slices of fresh ginger in hot water for 5 to 10 minutes, or add to curry. Up to 2 cups a day.",
+  no:["bloodthin","surgery","pregnant"],notes:["May add to the effect of blood thinners.","In pregnancy, only with your doctor's advice."],
+  goals:["digestion","energy"],when:"morning",src:"NIH NCCIH: Ginger"},
+ {id:"turmeric",n:"Turmeric",si:"කහ (kaha)",ta:"மஞ்சள் (manjal)",
+  use:"Used in cooking and as a traditional anti-inflammatory spice.",
+  side:"Cooking amounts rarely cause problems. Larger amounts can upset the stomach, and turmeric capsules have been linked to liver injury in some people.",
+  how:"Cook with it as usual, or a pinch in warm milk with a pinch of black pepper at night. No capsules in this app.",
+  no:["bloodthin","surgery","liver"],notes:["Supplements have been linked to liver injury.","May add to the effect of blood thinners.","Speak to your doctor if you have gallstones."],
+  goals:["sleep","energy"],when:"evening",src:"NIH NCCIH: Turmeric"},
+ {id:"coriander",n:"Coriander seed",si:"කොත්තමල්ලි (koththamalli)",ta:"கொத்தமல்லி (koththamalli)",
+  use:"A traditional Sri Lankan home drink for colds and digestion.",
+  side:"Rarely, an allergic reaction such as a rash or itching.",
+  how:"1 tablespoon of lightly crushed seeds boiled in 2 cups of water for 10 minutes, with a little ginger. Strain.",
+  no:["diabetes"],notes:["Might lower blood sugar slightly; check your levels if you take diabetes medicine.","Stop if you get a rash or itching."],
+  goals:["digestion"],when:"evening",src:"NIH NCCIH herb safety guidance; traditional use"},
+ {id:"cinnamon",n:"Ceylon cinnamon",si:"කුරුඳු (kurundu)",ta:"கறுவா (karuvaa)",
+  use:"A warming spice for tea and food.",
+  side:"Some people get mouth or lip irritation. Cassia cinnamon in large amounts contains coumarin, which can harm the liver; Ceylon cinnamon has far less.",
+  how:"A small stick (or ¼ teaspoon) in tea or porridge. Choose Ceylon cinnamon.",
+  no:["liver"],notes:["Large amounts of cassia cinnamon can harm the liver.","Do not use cinnamon in place of diabetes medicine."],
+  goals:["energy","focus"],when:"morning",src:"NIH NCCIH: Cinnamon"},
+ {id:"gotukola",n:"Gotukola (Indian pennywort)",si:"ගොටුකොළ (gotukola)",ta:"வல்லாரை (vallaarai)",
+  use:"Eaten as mallum (මැල්ලුම්, a chopped leaf salad) and traditionally linked with memory.",
+  side:"Stomach upset, nausea or drowsiness in some people. Rare liver problems have been reported with gotukola supplements.",
+  how:"A handful of fresh leaves as mallum or kola kenda (කොළ කැඳ, herbal porridge) 2 to 3 times a week.",
+  no:["liver","pregnant","mood","surgery"],notes:["Rare reports of liver problems with supplements.","May add to the effect of sleeping tablets."],
+  goals:["focus"],when:"midday",src:"Memorial Sloan Kettering: Gotu kola; traditional use"},
+ {id:"tulsi",n:"Holy basil (tulsi)",si:"මදුරුතලා (maduruthala)",ta:"துளசி (thulasi)",
+  use:"Used traditionally for stress and colds.",
+  side:"Usually mild: nausea or loose stools in some people.",
+  how:"5 to 6 fresh leaves in hot water for 5 minutes. Up to 2 cups a day.",
+  no:["pregnant","bloodthin","diabetes","surgery"],notes:["Might lower blood sugar.","Might slow blood clotting."],
+  goals:["stress"],when:"afternoon",src:"Memorial Sloan Kettering: Holy basil"},
+ {id:"chamomile",n:"Chamomile",si:"කැමමයිල් (kæmamail)",ta:"சீமைச்சாமந்தி (seemai saamanthi)",
+  use:"A gentle bedtime tea.",
+  side:"Allergic reactions in people sensitive to the daisy family, and drowsiness.",
+  how:"1 tea bag in hot water for 5 minutes, about 45 minutes before bed.",
+  no:["daisy","bloodthin","pregnant"],notes:["Avoid if allergic to daisy-family plants.","May interact with warfarin."],
+  goals:["sleep","stress"],when:"evening",src:"NIH NCCIH: Chamomile"},
+ {id:"peppermint",n:"Peppermint",si:"මින්ට් (mint)",ta:"புதினா (puthinaa)",
+  use:"For a bloated or crampy stomach.",
+  side:"Heartburn, especially in people who get acid reflux.",
+  how:"A few fresh leaves or 1 tea bag in hot water after a meal.",
+  no:["reflux"],notes:["Can make heartburn worse."],
+  goals:["digestion"],when:"midday",src:"NIH NCCIH: Peppermint oil"},
+ {id:"fenugreek",n:"Fenugreek",si:"උළුහාල් (uluhal)",ta:"வெந்தயம் (venthayam)",
+  use:"Used in curries and soaked overnight as a traditional morning drink.",
+  side:"Gas, bloating or loose stools, and a maple-syrup smell in sweat or urine. Allergic reactions can happen, especially in people allergic to peanuts or chickpeas.",
+  how:"Use in cooking. Or soak 1 teaspoon of seeds overnight in a glass of water and drink the water in the morning.",
+  no:["pregnant","diabetes","bloodthin","surgery"],notes:["Not safe in pregnancy beyond food amounts.","May lower blood sugar and slow clotting."],
+  goals:["digestion","energy"],when:"morning",src:"NIH NCCIH: Fenugreek"},
+ {id:"curryleaf",n:"Curry leaves",si:"කරපිංචා (karapincha)",ta:"கறிவேப்பிலை (karuveppilai)",
+  use:"An everyday Sri Lankan leaf for flavour; also made into a green drink.",
+  side:"No common side effects at food amounts.",
+  how:"Add a sprig to dhal or curry, or blend a few leaves with water, lime and a little salt.",
+  no:[],notes:["Food amounts are generally safe."],
+  goals:["digestion","energy"],when:"midday",src:"Traditional food use"},
+ {id:"greentea",n:"Green tea",si:"කොළ තේ (kola thé)",ta:"பச்சை தேநீர் (pachchai theneer)",
+  use:"A lighter caffeine drink for focus.",
+  side:"From the caffeine: poor sleep, jitteriness, a fast heartbeat or an upset stomach. Concentrated green tea extracts (pills) have been linked to liver injury.",
+  how:"1 to 2 cups before 2 pm. Drinks only, no extracts.",
+  no:["bp","liver"],notes:["Extracts can lower levels of atorvastatin and nadolol.","Caffeine late in the day can spoil sleep."],
+  goals:["focus","energy"],when:"morning",src:"NIH NCCIH: Green tea; NCCIH herb-drug interactions"},
+ {id:"moringa",n:"Moringa (drumstick) leaves",si:"මුරුංගා (murunga)",ta:"முருங்கை (murungai)",
+  use:"An everyday Sri Lankan green, cooked as a curry or mallum; valued in Ayurveda as nourishing.",
+  side:"Leaves in food are usually well tolerated; large amounts can cause loose stools. The root and bark are not safe to eat.",
+  how:"Cook a handful of fresh leaves as mallum, in dhal or in a curry, 2 to 3 times a week. Leaves and pods only.",
+  no:["diabetes","bp","thyroid","pregnant"],notes:["May lower blood sugar and blood pressure.","May affect thyroid medicine; take it at a different time and tell your doctor.","Never use the root or bark, especially in pregnancy."],
+  goals:["energy"],when:"midday",src:"Memorial Sloan Kettering: Moringa"},
+ {id:"cumin",n:"Cumin",si:"සූදුරු (suduru)",ta:"சீரகம் (seeragam)",
+  use:"Used in Ayurveda and home cooking for digestion (jeera water).",
+  side:"Rarely, heartburn or an allergic reaction.",
+  how:"1 teaspoon of seeds boiled in 2 cups of water for 5 minutes; sip warm after meals. Or roast and add to food.",
+  no:["diabetes","bloodthin","surgery"],notes:["Large amounts may lower blood sugar and slow clotting."],
+  goals:["digestion"],when:"midday",src:"Traditional food use; Memorial Sloan Kettering: Cumin"},
+ {id:"cardamom",n:"Cardamom",si:"එනසාල් (enasal)",ta:"ஏலக்காய் (elakkai)",
+  use:"A warming spice added to tea in Ayurveda and Sri Lankan homes.",
+  side:"Rarely, an allergic reaction.",
+  how:"Crush 1 or 2 pods into tea or milk.",
+  no:[],notes:["Speak to your doctor first if you have gallstones."],
+  goals:["digestion","stress"],when:"afternoon",src:"Traditional food use"},
+ {id:"amla",n:"Amla (Indian gooseberry)",si:"නෙල්ලි (nelli)",ta:"நெல்லி (nelli)",
+  use:"A key rasayana fruit in Ayurveda, eaten for general health and as a source of vitamin C.",
+  side:"Large amounts can cause loose stools or acidity.",
+  how:"Eat 1 fresh fruit, or a small glass of fresh nelli juice diluted with water. No extracts or capsules in this app.",
+  no:["bloodthin","diabetes","surgery"],notes:["May slow blood clotting and lower blood sugar."],
+  goals:["energy"],when:"morning",src:"Memorial Sloan Kettering: Amla"},
+ {id:"ranawara",n:"Ranawara",si:"රණවරා (ranawara)",ta:"ஆவாரை (aavaarai)",
+  use:"A traditional Sri Lankan herbal tea (Senna auriculata flowers), drunk for general wellbeing.",
+  side:"Loose stools in some people.",
+  how:"A small handful of dried flowers in hot water for 5 to 10 minutes. 1 cup a day.",
+  no:["diabetes","pregnant"],notes:["Might lower blood sugar.","Stop if you get loose stools."],
+  goals:["energy","stress"],when:"afternoon",src:"Traditional Sri Lankan use"},
+ {id:"belimal",n:"Beli mal (bael flower)",si:"බෙලි මල් (beli mal)",ta:"வில்வம் (vilvam)",
+  use:"A traditional cooling tea in Sri Lanka, used for digestion.",
+  side:"Stomach upset in some people.",
+  how:"A few dried flowers in hot water for 5 to 10 minutes, with a little coriander if you like. 1 cup a day.",
+  no:["diabetes","pregnant"],notes:["Might lower blood sugar."],
+  goals:["digestion","sleep"],when:"evening",src:"Traditional Sri Lankan use"},
+ {id:"blackseed",n:"Black seed",si:"කළු දුරු (kalu duru)",ta:"கருஞ்சீரகம் (karunjeeragam)",
+  use:"A seed used in Sri Lankan, Middle Eastern and Unani traditions for general wellbeing; widely used in cooking and as an oil.",
+  side:"Stomach upset or bloating in some people. The oil on the skin can cause an allergic rash.",
+  how:"Sprinkle ¼ to ½ teaspoon of seeds on bread, rice or curry, or use a teaspoon of the oil in food.",
+  no:["pregnant","bloodthin","diabetes","bp","surgery"],notes:["Large amounts may lower blood sugar and blood pressure and slow clotting."],
+  goals:["energy"],when:"morning",src:"Memorial Sloan Kettering: Nigella sativa"},
+ {id:"garlic",n:"Garlic",si:"සුදු ළූණු (sudu lunu)",ta:"பூண்டு (poondu)",
+  use:"An everyday kitchen herb, used in Ayurveda and home remedies for heart health and colds.",
+  side:"Bad breath, body odour, heartburn and an upset stomach, especially raw.",
+  how:"1 to 2 cloves a day in cooking. No garlic pills in this app.",
+  no:["bloodthin","surgery","reflux"],notes:["May increase bleeding with blood thinners.","Garlic supplements reduce the effect of some HIV medicines."],
+  goals:["energy"],when:"midday",src:"NIH NCCIH: Garlic"},
+ {id:"clove",n:"Clove",si:"කරාබු නැටි (karabu nati)",ta:"கிராம்பு (kirambu)",
+  use:"A warming spice for tea, rice and curries; clove oil is a traditional remedy for toothache.",
+  side:"Food amounts are safe. Clove oil can burn the mouth and skin, and swallowing it is dangerous for children.",
+  how:"2 or 3 cloves in tea or rice. Never give clove oil to children by mouth.",
+  no:["bloodthin","surgery"],notes:["Clove oil by mouth can harm the liver, especially in children."],
+  goals:["digestion"],when:"afternoon",src:"Memorial Sloan Kettering: Clove"},
+ {id:"pepper",n:"Black pepper",si:"ගම්මිරිස් (gammiris)",ta:"மிளகு (milagu)",
+  use:"Used in Ayurveda to support digestion and added to turmeric drinks.",
+  side:"Food amounts are safe. Large amounts can cause heartburn or stomach irritation.",
+  how:"A pinch with turmeric milk, or in rasam and curries.",
+  no:["reflux"],notes:["Piperine in pepper can change how some medicines are absorbed; avoid pepper supplements."],
+  goals:["digestion"],when:"midday",src:"Traditional food use"},
+ {id:"ashwagandha",group:"ayur",n:"Ashwagandha",si:"අශ්වගන්ධා (ashwagandha)",ta:"அமுக்கரா (amukkaraa)",locked:true,
+  use:"A rasayana (රසායන, rasayana: rejuvenating tonic) herb used in Ayurveda for strength, stress and sleep.",
+  side:"Upset stomach, loose stools, nausea and drowsiness. It has been linked to liver injury in some people.",
+  how:"Not added to My Life plans. Use only with advice from your doctor or a registered Ayurvedic doctor.",
+  no:["pregnant","thyroid","liver","diabetes","bp","mood"],notes:["May not be safe in pregnancy or breastfeeding.","May affect thyroid function and thyroid medicines.","Linked to liver injury in some people."],
+  goals:[],when:"",src:"NIH Office of Dietary Supplements: Ashwagandha"},
+ {id:"triphala",group:"ayur",locked:true,n:"Triphala",si:"ත්‍රිඵලා (thriphala)",ta:"திரிபலா (thiripalaa)",
+  use:"A classic Ayurvedic blend of three fruits: amla (nelli), haritaki (අරළු, aralu) and bibhitaki (බුලු, bulu). Used for digestion and general health.",
+  side:"Loose stools, stomach cramps and gas.",
+  how:"Not added to plans. Dose and form depend on the person; ask a registered Ayurvedic doctor.",
+  no:["pregnant","bloodthin","diabetes"],notes:["Can cause loose stools and stomach cramps.","Not for pregnancy or breastfeeding.","May interact with some medicines; tell your doctor."],
+  goals:[],when:"",src:"Memorial Sloan Kettering: Triphala"},
+ {id:"brahmi",group:"ayur",locked:true,n:"Brahmi (water hyssop)",si:"ලුණුවිල (lunuwila)",ta:"நீர்ப்பிரமி (neerpirami)",
+  use:"A medhya rasayana (මේධ්‍ය රසායන, medhya rasayana: tonic for the mind) used in Ayurveda for memory.",
+  side:"Nausea, stomach cramps, loose stools, dry mouth and tiredness.",
+  how:"Not added to plans. Ask a registered Ayurvedic doctor.",
+  no:["pregnant","thyroid","mood"],notes:["Common side effects: nausea, cramps, loose stools.","May affect thyroid hormones and add to sedatives."],
+  goals:[],when:"",src:"Memorial Sloan Kettering: Bacopa"},
+ {id:"guduchi",group:"ayur",locked:true,n:"Guduchi (giloy)",si:"රසකිඳ (rasakinda)",ta:"சீந்தில் (seenthil)",
+  use:"A rasayana herb used in Ayurveda for immunity and fevers.",
+  side:"Liver injury has been reported, often months after starting: watch for yellow eyes or skin, dark urine, itching or unusual tiredness. It may also lower blood sugar.",
+  how:"Not added to plans. Use only under a registered Ayurvedic doctor, with care.",
+  no:["liver","pregnant","diabetes","surgery"],notes:["Linked to liver injury; stop and see a doctor if you notice yellow eyes, dark urine or tiredness.","Avoid if you have an autoimmune condition.","May lower blood sugar."],
+  goals:[],when:"",src:"NIH PubMed Central: Tinospora cordifolia (Guduchi/Giloy)-induced liver injury, a case review"},
+ {id:"shatavari",group:"ayur",locked:true,n:"Shatavari",si:"හාතාවාරිය (hathawariya)",ta:"தண்ணீர்விட்டான் (thanneervittaan)",
+  use:"Used in Ayurveda as a tonic for women's health.",
+  side:"Allergic reactions in people allergic to asparagus. It may lower blood sugar.",
+  how:"Not added to plans. Ask a registered Ayurvedic doctor.",
+  no:["pregnant","diabetes"],notes:["Avoid if allergic to asparagus.","May lower blood sugar.","Safety in pregnancy and breastfeeding is not known."],
+  goals:[],when:"",src:"Memorial Sloan Kettering: Shatavari"},
+ {id:"licorice",group:"ayur",locked:true,n:"Licorice root (yashtimadhu)",si:"වැල්මී (welmee)",ta:"அதிமதுரம் (athimathuram)",
+  use:"Used in Ayurveda for the throat, cough and digestion.",
+  side:"With regular use: high blood pressure, low potassium (muscle weakness, cramps), swelling and an irregular heartbeat.",
+  how:"Not added to plans. Use only with medical advice.",
+  no:["bp","heart","liver","pregnant"],notes:["Can raise blood pressure and cause heart rhythm problems.","Large amounts are unsafe in pregnancy.","Interacts with corticosteroids and other medicines."],
+  goals:[],when:"",src:"NIH NCCIH: Licorice root"},
+ {id:"neem",group:"ayur",locked:true,n:"Neem",si:"කොහොඹ (kohomba)",ta:"வேப்பம் (veppam)",
+  use:"Widely used in Ayurveda and Sri Lankan homes, mostly on the skin and as a twig for teeth.",
+  side:"Neem oil taken by mouth has caused vomiting, drowsiness and seizures, especially in young children. On the skin it can occasionally cause irritation.",
+  how:"Not added to plans. Do not swallow neem oil, and never give neem to children by mouth.",
+  no:["pregnant","diabetes","liver"],notes:["Neem oil by mouth is dangerous for children.","May lower blood sugar.","Not for pregnancy or for anyone trying to conceive."],
+  goals:[],when:"",src:"Memorial Sloan Kettering: Neem"}
+];
+var WHY={
+ pregnant:["Pregnancy or breastfeeding","Herbs can affect the womb or pass to the baby. Use only normal food amounts, and only with your doctor's advice."],
+ bloodthin:["Blood thinners","This herb may slow blood clotting, which adds to blood thinners and raises the risk of bleeding or bruising."],
+ diabetes:["Diabetes medicine","This herb may lower blood sugar. With diabetes medicine, sugar can drop too low (shaking, sweating, confusion). Check your levels and tell your doctor."],
+ bp:["Blood pressure or heart medicine","This herb may change blood pressure or interact with heart medicines."],
+ thyroid:["Thyroid medicine","This herb may affect thyroid hormones or how well thyroid medicine works. Take it at a different time and tell your doctor."],
+ mood:["Antidepressants, sleeping tablets, anxiety or epilepsy medicine","This herb may add to the effect of sedatives or interact with these medicines."],
+ liver:["Liver or kidney disease","This herb can put extra strain on the liver or kidneys, so avoid it if yours are already affected."],
+ surgery:["Surgery in the next 2 weeks","This herb may affect bleeding or blood sugar during surgery. Stop it 2 weeks before."],
+ reflux:["Heartburn or acid reflux","This herb can relax the valve at the top of the stomach and make heartburn worse."],
+ daisy:["Daisy-family allergy","This herb can cause allergic reactions in people allergic to ragweed, daisies, marigold or chrysanthemum."],
+ heart:["Heart conditions","This herb can affect heart rhythm or blood pressure."]
+};
+
+/* ---------- Habits (no herbs): used for everyone, and the only items after a hard stop ---------- */
+var HB={
+ sleep:[["Same wake-up time","Get up at the same time every day, even after a bad night. It sets your body clock."],["Screens down","Phone and TV off 30 minutes before bed. Put the phone outside the bedroom if you can."],["Morning light","10 minutes of daylight within an hour of waking."],["Worry list","Write tomorrow's worries on paper before bed, so your mind can let go of them."]],
+ stress:[["Box breathing","Breathe in for 4, hold for 4, out for 4, hold for 4. Repeat 6 times."],["5-4-3-2-1","Name 5 things you see, 4 you hear, 3 you can touch, 2 you smell, 1 you taste."],["A short walk","10 minutes outside, no phone."],["One kind word","Send one kind message to someone, or say one kind thing to yourself."]],
+ digestion:[["Slow meals","Put the spoon down between bites. Take 15 minutes for a meal."],["Water first","A glass of warm water when you wake up."],["Walk after dinner","A gentle 10-minute walk after your main meal."],["Fibre","Add one extra portion of vegetables, gotukola or pulses today."]],
+ energy:[["Breakfast with protein","Egg, dhal, chickpeas or curd with breakfast."],["Water","Drink a glass of water each time you have tea."],["Move every hour","Stand up and stretch for 2 minutes every hour."],["Bed on time","Energy starts the night before. Aim for 7 to 8 hours."]],
+ focus:[["One task","25 minutes on one task, phone face down, then a 5-minute break."],["Daylight","Work near a window when you can."],["Plan tomorrow","Write the 3 most important tasks for tomorrow tonight."],["Snack smart","Nuts or fruit instead of sweets mid-afternoon."]]
+};
+var MIND=[["Grounding","Feet on the floor. Notice three slow breaths. That is enough for now."],["Journal","Write one line: what went well today?"],["Self-talk","Speak to yourself the way you would speak to a friend."],["Body scan","Lying down, notice each part of your body from toes to head, and let it soften."],["Gratitude","Name one person or small thing you are grateful for today."]];
+var GOALS={sleep:"Better sleep",stress:"Less stress",digestion:"Easy digestion",energy:"Steady energy",focus:"Focus"};
+
+/* ---------- Tips of the day ---------- */
+var TIPS=[
+ ["Natural is not the same as safe","Herbs can interact with medicines. Tell your doctor and pharmacist about any herbs or teas you take regularly.","NIH NCCIH"],
+ ["Kitchen amounts, not capsules","Turmeric in curry and turmeric capsules are very different doses. Capsules have been linked to liver injury in some people.","NIH NCCIH"],
+ ["Choose Ceylon cinnamon","True Ceylon cinnamon has much less coumarin than cassia, which can harm the liver in large amounts.","NIH NCCIH"],
+ ["Morning light, better nights","10 minutes of daylight soon after waking helps set your sleep clock.",""],
+ ["Ginger for a queasy stomach","A few slices of fresh ginger in hot water is a gentle option. Skip it if you take blood thinners.","NIH NCCIH"],
+ ["Chamomile and allergies","If daisies or marigolds make you sneeze, chamomile may too.","NIH NCCIH"],
+ ["Green tea before 2 pm","It still has caffeine. An afternoon cup can keep you awake at night.",""],
+ ["Honey and babies","Never give honey to a baby under 1 year old. It can cause infant botulism.","US CDC"],
+ ["Move a little, often","Seven focused minutes still count. Consistency beats intensity.",""],
+ ["Breathe out longer","Breathing out for longer than you breathe in helps your body calm down.",""]
+];
+
+/* ---------- 7-minute workout (Klika & Jordan 2013) ---------- */
+var EX=[
+ ["Jumping jacks","Jump feet apart, arms up; jump back.","Step jacks","Step one foot out to the side and raise your arms; alternate sides."],
+ ["Wall sit","Back flat on the wall, knees bent, thighs as level as feels okay.","Wall lean","Back on the wall, knees only slightly bent; keep breathing normally."],
+ ["Push-ups","Hands under shoulders, body straight, lower your chest and push up.","Wall push-ups","Hands on a wall at shoulder height, bend elbows towards the wall and push back."],
+ ["Crunches","Lie on your back, knees bent, lift shoulders a little off the floor.","Seated knee lifts","Sit tall on a chair, lift one knee, then the other."],
+ ["Step-ups","Step up onto a sturdy chair or step, then down. Alternate legs.","Low step-ups","Use the bottom stair and hold the rail."],
+ ["Squats","Feet hip-width, sit back as if into a chair, stand up.","Chair squats","Sit down onto a chair and stand up again, using your hands if needed."],
+ ["Chair dips","Hands on the chair edge behind you, bend elbows to lower, push up.","Arm circles","Arms out to the sides, small circles forwards, then backwards."],
+ ["Plank","Forearms on the floor, body straight from head to heels.","Wall plank","Forearms on a wall, step feet back, body straight; keep breathing."],
+ ["High knees","Run on the spot, bringing knees up.","Marching","March on the spot, swinging your arms."],
+ ["Lunges","Step forward, bend both knees, push back. Alternate legs.","Supported split squat","Hold a chair, one foot forward, bend knees slightly, then straighten."],
+ ["Push-up and rotate","Do a push-up, then turn and reach one arm to the ceiling. Alternate.","Wall push-up and reach","Wall push-up, then turn and reach one arm out to the side."],
+ ["Side plank","On one forearm, hips lifted, body straight. Switch sides halfway.","Standing side bends","Stand tall, slide one hand down your side, then the other."]
+];
+var WORK=30,REST=10;
+function gentleNeeded(){return has("heart")||has("pregnant")||has("joints")||has("bp")||has("surgery")}
+
+/* ---------- Shop catalog. No prices shown: customers send an inquiry on WhatsApp. lk: true = Sri Lanka only. ---------- */
+var SHOP_WA="94761718171";
+var P=[
+ {c:"tea",id:"bm-gc",b:"Beam",n:"Ginger Coriander Tea",sz:"10 tea bags (20 g)",d:"Ginger, coriander seed and green tea: a warm everyday cup.",no:["bloodthin","surgery"],w:["Contains green tea (caffeine): best before 2 pm.","Ginger may add to the effect of blood thinners."]},
+ {c:"tea",id:"bm-kh",b:"Beam",n:"Kothala Himbutu Tea",sz:"20 tea bags (40 g)",d:"Kothala himbutu (කොතල හිඹුටු, Salacia reticulata) with green tea, a traditional Sri Lankan infusion.",no:["diabetes","pregnant"],w:["Kothala himbutu may lower blood sugar: take care with diabetes medicine.","Contains green tea (caffeine)."]},
+ {c:"tea",id:"bm-kp",b:"Beam",n:"Katupila Tea",sz:"10 tea bags (20 g)",d:"Katupila (කටුපිල, Flueggea leucopyrus) with green tea, a light traditional cup.",no:["pregnant"],w:["The maker advises use under medical supervision.","Contains green tea (caffeine)."]},
+ {c:"tea",id:"bm-gp",b:"Beam",n:"Ashta Gilanpasa Herbal Drink",sz:"8 tea bags (16 g)",d:"Eight-herb traditional gilanpasa (ගිලන්පස, evening herbal drink): iramusu, beli mal, ranawara, coriander, nelli, rasakinda, curry leaves and cinnamon.",no:["liver","diabetes","pregnant"],w:["Contains rasakinda (guduchi), which has been linked to liver injury: avoid with liver disease, and stop if you notice yellow eyes or dark urine.","May lower blood sugar."],stock:"Check stock"},
+ {c:"tea",id:"ln-gk",b:"Link Natural",n:"Gotukola Herbal Tea",sz:"25 tea bags (37.5 g)",d:"Gotukola (ගොටුකොළ) herbal tea.",no:["liver","pregnant","mood"],w:["May add to the effect of sleeping tablets.","Rare reports of liver problems with gotukola supplements."]},
+ {c:"tea",id:"ln-sm",b:"Link Natural",n:"Samahan Herbal Drink",sz:"Sachets (pack size to confirm)",d:"Sri Lanka's best-known herbal drink, a blend of traditional herbs and spices taken hot.",no:["pregnant","diabetes"],w:["Read the full ingredient list on the pack before use.","Not for children or pregnancy without a doctor's advice."]},
+ {c:"oil",id:"bk-bso",b:"Baraka",n:"Black Seed Oil",sz:"100 ml",d:"Cold-pressed black seed (kalu duru, කළු දුරු) oil, a traditional kitchen and wellness oil.",no:["pregnant","bloodthin","diabetes","bp","surgery"],w:["May lower blood sugar and blood pressure, and may slow clotting.","Not for pregnancy beyond food amounts."]},
+ {c:"oil",id:"bk-vco",b:"Baraka",n:"Virgin Coconut Oil",sz:"750 ml",d:"Cold-pressed virgin coconut oil for cooking, skin and hair.",no:[],w:["High in saturated fat: use in normal cooking amounts."]},
+ {c:"oil",id:"ln-mn",b:"Link Natural",n:"Mahanarayana Oil",sz:"Bottle (size to confirm)",d:"A classic Ayurvedic massage oil (thailaya, තෛලය, herbal oil) for body massage.",no:[],w:["External use only. Do not swallow.","Patch-test on your arm first; avoid broken skin."]},
+ {c:"oil",id:"ln-ny",b:"Link Natural",n:"Neelyadi Oil",sz:"Bottle (size to confirm)",d:"A traditional Ayurvedic oil used for head massage.",no:[],w:["External use only.","Patch-test first; keep out of the eyes."]},
+ {c:"oil",id:"ln-sc",b:"Link Natural",n:"Sheershapathi Hair Care Cool Hair Oil",sz:"100 ml",d:"An Ayurvedic cooling hair oil.",no:[],w:["External use only. Patch-test first."]},
+ {c:"oil",id:"ln-ak",b:"Link Natural",n:"Sheershapathi Akalapalitha Hair Oil",sz:"100 ml",d:"A traditional Ayurvedic hair oil (akalapalitha, අකාලපලිත).",no:[],w:["External use only. Patch-test first."]},
+ {c:"oil",id:"bk-je",b:"Baraka",n:"JointEase Oil",sz:"50 ml",d:"A warming herbal rub oil for massage.",no:[],w:["External use only. Do not use on broken skin.","Keep away from eyes and children."]},
+ {c:"oil",id:"bk-hair",b:"Baraka",n:"Hairmenn Hair Oil",sz:"110 ml",d:"Herbal hair oil for men.",no:[],w:["External use only. Patch-test on your arm first."]},
+ {c:"care",id:"bk-balm",b:"Baraka",n:"Herbal Balm",sz:"50 g",d:"A warming rub with black seed, cinnamon, clove, citronella and eucalyptus oils, menthol and camphor.",no:[],w:["External use only. Do not swallow.","Contains camphor: not for children under 2, and keep away from eyes, nose and broken skin."]},
+ {c:"care",id:"bk-soap-h",b:"Baraka",n:"Bee Honey Soap",sz:"50 g",d:"Gentle soap with bee honey.",no:[],w:["Stop if your skin gets red or itchy."]},
+ {c:"care",id:"bk-soap-c",b:"Baraka",n:"Virgin Coconut Oil Soap",sz:"50 g",d:"Mild soap made with virgin coconut oil.",no:[],w:["Stop if your skin gets red or itchy."]},
+ {c:"care",id:"bk-cocole",b:"Baraka · Cocole",n:"Moisturising Face Cream",sz:"50 g",d:"Daily face moisturiser from Baraka's Cocole range.",no:[],w:["Patch-test first; stop if irritation appears."]},
+ {c:"food",id:"bk-honey",b:"Baraka",n:"Bee Honey",sz:"275 g",lk:true,d:"Pure Sri Lankan bee honey for tea, porridge and toast.",no:["diabetes"],w:["Never give honey to a baby under 1 year old.","Honey is sugar: count it if you have diabetes."]}
+];
+var CATS={all:"All",tea:"Herbal teas",oil:"Herbal oils",care:"Balms and skin care",food:"Food"},CAT="all";
+var COUNTRIES=[["LK","Sri Lanka"],["IN","India"],["MV","Maldives"],["PK","Pakistan"],["BD","Bangladesh"],["AE","United Arab Emirates"],["SA","Saudi Arabia"],["QA","Qatar"],["KW","Kuwait"],["OM","Oman"],["BH","Bahrain"],["MY","Malaysia"],["SG","Singapore"],["JP","Japan"],["KR","South Korea"],["GB","United Kingdom"],["IT","Italy"],["DE","Germany"],["FR","France"],["CH","Switzerland"],["EU","Other Europe"],["US","United States"],["CA","Canada"],["AU","Australia"],["NZ","New Zealand"],["XX","Other country"]];
+var CART=S.cart||{};
+function where(){var c=COUNTRIES.filter(function(x){return x[0]===S.country})[0];return c||null}
+function abroad(){var c=where();return !!(c&&c[0]!=="LK")}
+function avail(it){return !(abroad()&&it.lk)}
+var OPTS='<option value="">Choose your country</option>'+COUNTRIES.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+'</option>'}).join("");
+$("country").innerHTML=OPTS;$("inqCountry").innerHTML=OPTS;
+function setCountry(v){S.country=v;save();drawShop()}
+$("country").addEventListener("change",function(){setCountry(this.value)});
+$("inqCountry").addEventListener("change",function(){setCountry(this.value)});
+function drawShop(){
+ $("country").value=S.country||"";$("inqCountry").value=S.country||"";
+ var c=where();
+ $("shopIntro").textContent=!c?"Tell us where you are first, so we can show what we can send you.":abroad()?"We send overseas to "+c[1]+". Add what you like to your inquiry and we will reply with prices, packaging and courier.":"Trusted Sri Lankan brands, delivered to your door within 3 days. Add what you like to your inquiry and we will reply on WhatsApp.";
+ $("shopBody").classList.toggle("hide",!c);
+ if(c){
+ $("shopCats").innerHTML=Object.keys(CATS).map(function(k){return '<button data-cat="'+k+'" aria-selected="'+(k===CAT)+'">'+CATS[k]+'</button>'}).join("");
+ $("shopGrid").innerHTML=P.filter(function(it){return CAT==="all"||it.c===CAT}).map(function(it){
+  var hit=it.no.filter(has),q=CART[it.id]||0,ok=avail(it);
+  return '<div class="card"'+(ok?'':' style="opacity:.6"')+'><span class="pill">'+esc(it.b)+'</span><h3 style="margin-top:8px">'+esc(it.n)+'</h3><div class="names">'+esc(it.sz)+(it.stock?' · '+esc(it.stock):'')+'</div><p class="small">'+esc(it.d)+'</p>'+
+  '<div class="warnbox"><b>'+(hit.length?'Check with your doctor first':'Safety notes')+'</b><ul>'+hit.map(function(f){return WHY[f]?'<li><b>'+esc(WHY[f][0])+':</b> '+esc(WHY[f][1])+'</li>':''}).join("")+it.w.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'+
+  (ok?(q?'<div class="row" style="justify-content:space-between"><span class="small">In your inquiry</span><span class="row"><button class="btn ghost" data-q="-1" data-p="'+it.id+'" aria-label="Remove one">−</button><b style="min-width:20px;text-align:center">'+q+'</b><button class="btn" data-q="1" data-p="'+it.id+'" aria-label="Add one">+</button></span></div>':'<button class="btn ghost" data-q="1" data-p="'+it.id+'">Add to inquiry</button>'):'<p class="small"><b>Sri Lanka only.</b> Many countries do not allow honey to be posted in.</p>')+'</div>';
+ }).join("");
+ }
+ $("deliveryNote").textContent=abroad()?"We will reply on WhatsApp with prices in US dollars, including packaging and courier. Import duties or taxes in your country, if any, are paid by you.":"We will reply on WhatsApp with prices and the delivery fee. Delivery within 3 days in Sri Lanka.";
+ drawCart();
+}
+function cartItems(){return Object.keys(CART).filter(function(k){return CART[k]>0}).map(function(k){return {it:P.filter(function(x){return x.id===k})[0],q:CART[k]}}).filter(function(o){return o.it&&avail(o.it)})}
+function drawCart(){
+ var items=cartItems(),n=0;items.forEach(function(o){n+=o.q});
+ $("inqCount").textContent=n?" ("+n+")":"";
+ $("cartList").innerHTML=items.length?items.map(function(o){return '<div class="day"><div class="k">'+o.q+' ×</div><div><b>'+esc(o.it.b+" "+o.it.n)+'</b><br><span class="small">'+esc(o.it.sz)+'</span></div><button class="btn ghost" data-q="-1" data-p="'+o.it.id+'" aria-label="Remove one" style="margin-left:auto">−</button></div>'}).join(""):'<p class="small">None yet. Add products from the Shop tab, or just write your question below.</p>';
+}
+document.addEventListener("click",function(e){
+ var c=e.target.closest("[data-cat]");if(c){CAT=c.dataset.cat;drawShop();return}
+ var d=e.target.closest("[data-doctor]");if(d){window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent("Hello, I'd like to book a talk with an Ayurvedic doctor through My Life."+(where()?" I am in "+where()[1]+".":"")),"_blank");return}
+ var b=e.target.closest("[data-q]");if(!b)return;var id=b.dataset.p;CART[id]=Math.max(0,(CART[id]||0)+(+b.dataset.q));S.cart=CART;save();drawShop()});
+$("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();var f=e.target,items=cartItems();
+ var msg="My Life inquiry\n\n"+(items.length?"Products:\n"+items.map(function(o){return o.q+" x "+o.it.b+" "+o.it.n+" ("+o.it.sz+")"}).join("\n")+"\n\n":"")+(f.msg.value?"Question: "+f.msg.value+"\n\n":"")+"Name: "+f.name.value+"\nPhone: "+f.phone.value+"\nCountry: "+(where()?where()[1]:"")+(f.addr.value?"\nAddress: "+f.addr.value:"");
+ window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg),"_blank");
+});
+
+/* ---------- Paid services. Draft prices to confirm. ---------- */
+var SVC=[
+ {id:"plus-m",n:"My Life Plus · monthly",lkr:590,usd:4.99,d:"Unlimited plans, all herb cards, daily check-ins and reminders, in English, Sinhala and Tamil as they arrive."},
+ {id:"plus-y",n:"My Life Plus · yearly",lkr:4900,usd:39,d:"Everything in Plus for 12 months: about two months free."},
+ {id:"g-sleep",n:"21-day Sleep Reset",lkr:1490,usd:9,d:"A guided plan with short audio from our psychologist: evening herbal rituals, wind-down routines and sleep habits."},
+ {id:"g-calm",n:"30-day Calm Mind",lkr:1490,usd:9,d:"A guided plan for everyday stress: breathing, gentle movement, calming teas and journaling."},
+ {id:"ayur",n:"Talk to an Ayurvedic doctor",lkr:2500,usd:15,d:"A private 20-minute phone or video consultation with a registered Ayurvedic doctor, in Sinhala, Tamil or English."}
+];
+var PAY=null;
+function cur(){var r=document.querySelector('input[name=cur]:checked');return r?r.value:"LKR"}
+function fee(x){return cur()==="USD"?"USD "+x.usd.toFixed(2):"LKR "+x.lkr.toLocaleString("en-LK")}
+function drawSvc(){
+ $("svcList").innerHTML=SVC.map(function(x){return '<div class="card"><h3>'+esc(x.n)+'</h3><p class="small">'+esc(x.d)+'</p><div class="row" style="justify-content:space-between"><b>'+fee(x)+'</b><button class="btn" data-buy="'+x.id+'">Choose</button></div></div>'}).join("");
+ if(PAY)showPay(PAY.x);
+}
+var BANK=[["Account name","Veridian Academy Pvt Ltd"],["Account number","1000668832"],["Bank","Commercial Bank of Ceylon"],["Branch","Kollupitiya"]];
+function showPay(x){
+ PAY=PAY&&PAY.x.id===x.id?PAY:{x:x,ref:"ML-"+String(Date.now()).slice(-6)};
+ $("paySvc").textContent=x.n;$("payAmt").textContent=fee(x);$("payRef").textContent=PAY.ref;
+ $("bankBox").innerHTML=BANK.concat([["Reference",PAY.ref]]).map(function(r){return '<div><b style="display:inline">'+r[0]+':</b> '+esc(r[1])+'</div>'}).join("");
+ $("payAbroad").textContent=cur()==="USD"?"Paying from overseas? You can send an international transfer to this account. Ask us on WhatsApp for the SWIFT details, or wait for card payment, coming soon.":"";
+ $("payCard").classList.remove("hide");
+}
+document.querySelectorAll('input[name=cur]').forEach(function(r){r.addEventListener("change",drawSvc)});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-buy]");if(!b)return;showPay(SVC.filter(function(x){return x.id===b.dataset.buy})[0]);$("payCard").scrollIntoView({behavior:"smooth"})});
+$("paySend").addEventListener("click",function(){if(!PAY)return;var m="Hello, I have paid for a My Life service.\nService: "+PAY.x.n+"\nAmount: "+fee(PAY.x)+"\nPayment code: "+PAY.ref+($("payName").value?"\nName: "+$("payName").value:"")+"\nMy payment slip is attached.";window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(m),"_blank")});
+
+/* ---------- Tabs ---------- */
+function show(t){
+ document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===t?"true":"false")});
+ document.querySelectorAll("[data-panel]").forEach(function(p){p.classList.toggle("hide",p.dataset.panel!==t)});
+ if(t==="library")drawLib();if(t==="plan")drawPlan();if(t==="today")drawToday();if(t==="move")drawEx();if(t==="shop"||t==="inquire")drawShop();if(t==="services")drawSvc();
+ window.scrollTo(0,0);
+}
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.tab)})});
+
+/* ---------- Safety form ---------- */
+function drawSafety(){
+ $("safetyForm").innerHTML=Q.map(function(q){return '<label class="opt"><input type="checkbox" name="'+q[0]+'"'+(has(q[0])?" checked":"")+'><span>'+esc(q[1])+'</span></label>'}).join("")+
+ '<label class="opt"><input type="checkbox" name="none"'+(S.checked&&!Object.keys(S.flags).some(has)?" checked":"")+'><span><b>None of these apply to me</b></span></label>';
+}
+$("saveSafety").addEventListener("click",function(e){
+ e.preventDefault();
+ var f={};Q.forEach(function(q){f[q[0]]=$("safetyForm").elements[q[0]].checked});
+ var none=$("safetyForm").elements.none.checked,any=Object.keys(f).some(function(k){return f[k]});
+ if(!any&&!none){$("safetySaved").textContent="Please tick what applies, or \"None of these apply to me\".";return}
+ S.flags=f;S.checked=true;save();
+ var msg="Saved. ";
+ if(hardStop())msg+="Herbal tips are switched off for you; your plan will use habits only. ";
+ if(f.othermeds)msg+="Please check any herb with your pharmacist before trying it. ";
+ if(gentleNeeded())msg+="The gentle workout is chosen for you; ask your doctor before starting.";
+ $("safetySaved").textContent=msg;
+});
+
+/* ---------- Herb suitability ---------- */
+function blockedBy(h){
+ if(h.locked)return [h.group==="ayur"?"Not added to plans automatically: use only with advice from a registered Ayurvedic doctor":"Not used in My Life plans"];
+ if(hardStop())return [has("under18")?"Herbal tips are not offered under 18":"Herbal tips are switched off in pregnancy and breastfeeding"];
+ return h.no.filter(has).map(function(f){var q=Q.filter(function(x){return x[0]===f})[0];return q?q[1]:f});
+}
+function drawLib(){
+ function card(h){var i=H.indexOf(h);
+  var b=blockedBy(h);
+  return '<button class="card herb'+(b.length?" blocked":"")+'" data-i="'+i+'"><h3>'+esc(h.n)+'</h3><div class="names">'+esc(h.si)+' · '+esc(h.ta)+'</div>'+(b.length?'<p class="small" style="margin-top:8px;color:var(--warn)">'+(h.locked&&!hardStop()&&!h.no.some(has)?'Ask an Ayurvedic doctor first':'Not suitable for you')+'</p>':'')+'</button>';
+ }
+ var k=H.filter(function(h){return h.group!=="ayur"}),a=H.filter(function(h){return h.group==="ayur"});
+ $("herbGrid").innerHTML='<h2 style="grid-column:1/-1;margin-top:4px">Kitchen herbs</h2><p style="grid-column:1/-1">Used in your plans, in food and tea amounts.</p>'+k.map(card).join("")+
+  '<h2 style="grid-column:1/-1;margin-top:14px">Ayurvedic herbs for general wellness</h2><p style="grid-column:1/-1">For learning. These are stronger and are not added to plans automatically: use them only with advice from a registered Ayurvedic doctor.</p>'+a.map(card).join("");
+}
+$("herbGrid").addEventListener("click",function(e){var c=e.target.closest(".herb");if(c)openHerb(H[+c.dataset.i])});
+function openHerb(h){
+ var b=blockedBy(h);
+ $("herbBody").innerHTML='<h2>'+esc(h.n)+'</h2><div class="names">Sinhala: '+esc(h.si)+' · Tamil: '+esc(h.ta)+'</div>'+
+  (b.length?'<div class="warnbox"><b>'+(h.locked&&!hardStop()&&!h.no.some(has)?'Ask a doctor first':'Not suitable for you')+'</b><ul>'+b.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>':'')+
+  '<h3 style="margin-top:12px">Uses</h3><p>'+esc(h.use)+'</p>'+
+  '<h3>How to use it</h3><p>'+esc(h.how)+'</p>'+
+  '<h3>Possible side effects</h3><p>'+esc(h.side)+' Stop and get advice if you notice a rash, stomach upset or any new symptom.</p>'+
+  '<div class="warnbox"><b>Take care if you have these conditions</b><ul>'+h.no.filter(function(f){return WHY[f]}).map(function(f){return '<li><b>'+esc(WHY[f][0])+':</b> '+esc(WHY[f][1])+'</li>'}).join("")+h.notes.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'+
+  (h.group==="ayur"?'<button class="btn ghost" data-doctor="1" style="margin-bottom:10px">Talk to an Ayurvedic doctor</button>':'')+
+  '<p class="small">Source: '+esc(h.src)+'. Last checked December 2026.</p>';
+ $("herbDlg").showModal();
+}
+$("closeDlg").addEventListener("click",function(){$("herbDlg").close()});
+
+/* ---------- Plan builder ---------- */
+$("goalChoices").innerHTML=Object.keys(GOALS).map(function(g,i){return '<label><input type="radio" name="goal" value="'+g+'"'+(i===0?" checked":"")+'><span>'+GOALS[g]+'</span></label>'}).join("");
+function pick(arr,n){return arr[n%arr.length]}
+function makePlan(o){
+ var herbs=hardStop()?[]:H.filter(function(h){return h.goals.indexOf(o.goal)>=0&&!blockedBy(h).length});
+ var days=[];
+ for(var d=0;d<o.len;d++){
+  var items=[];
+  var hb=HB[o.goal];
+  items.push(["Habit"].concat(pick(hb,d)));
+  if(o.effort>=15&&herbs.length){var h=pick(herbs,d);items.push(["Herb",h.n,h.how,h.id])}
+  if(o.workout)items.push(["Move",(o.gentle?"Gentle ":"")+"7-minute workout","12 moves, 30 seconds each. Open the workout tab to start the timer."]);
+  if(o.effort>=15)items.push(["Mind"].concat(pick(MIND,d)));
+  if(o.effort>=30){items.push(["Habit"].concat(pick(hb,d+1)))}
+  days.push(items);
+ }
+ return {goal:o.goal,len:o.len,effort:o.effort,workout:o.workout,gentle:o.gentle,start:todayKey(),days:days,done:{},herbsUsed:herbs.length};
+}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function dayIndex(p){var s=p.start.split("-"),st=new Date(+s[0],+s[1]-1,+s[2]),n=new Date();n.setHours(0,0,0,0);return Math.floor((n-st)/864e5)}
+$("planForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!S.checked){alertBox("Please do your safety check first, so we can keep unsuitable herbs out of your plan.");show("safety");return}
+ var f=e.target;
+ S.plan=makePlan({goal:f.goal.value,len:+f.len.value,effort:+f.effort.value,diet:f.diet.value,workout:f.workout.checked,gentle:gentleNeeded()});
+ save();drawPlan();window.scrollTo(0,0);
+});
+function alertBox(m){$("builderNote").innerHTML='<span style="color:var(--warn)">'+esc(m)+'</span>'}
+function itemsHTML(items){return items.map(function(it){return '<div class="day"><div class="k">'+esc(it[0])+'</div><div><b>'+esc(it[1])+'</b><br><span class="small">'+esc(it[2])+'</span>'+(it[3]?' <a href="#" class="small" data-herb="'+it[3]+'">Safety info</a>':'')+'</div></div>'}).join("")}
+function drawPlan(){
+ var p=S.plan,v=$("planView");
+ $("builderNote").textContent=S.checked?"Your safety answers are applied automatically.":"Start with your safety check, then build your plan.";
+ if(!p){v.innerHTML="";return}
+ var di=dayIndex(p),done=Object.keys(p.done).length;
+ var dots="";for(var i=0;i<p.len;i++)dots+='<i class="'+(p.done[i]?"done ":"")+(i===di?"today":"")+'" title="Day '+(i+1)+'"></i>';
+ var cur=Math.min(Math.max(di,0),p.len-1);
+ v.innerHTML='<div class="card"><span class="pill">'+esc(GOALS[p.goal])+' · '+p.len+' days</span><h2 style="margin-top:8px">'+(di>=p.len?"Plan complete 🎉":"Day "+(cur+1)+" of "+p.len)+'</h2>'+
+  '<div class="dots">'+dots+'</div><p class="small">'+done+' of '+p.len+' days checked in.'+(p.herbsUsed===0?" This plan uses habits only, based on your safety check.":"")+'</p>'+
+  itemsHTML(p.days[cur])+checkinHTML(p,cur)+'</div>';
+ bindCheckin(p,cur);
+}
+function checkinHTML(p,i){
+ if(p.done[i])return '<p style="margin-top:10px">✅ Checked in. Felt: '+esc(p.done[i])+'</p>';
+ return '<div style="margin-top:12px"><b>Daily check-in: how did today go?</b><div class="row" style="margin-top:8px">'+["Better","Same","Worse"].map(function(x){return '<button class="btn ghost" data-ci="'+x+'">'+x+'</button>'}).join("")+'</div></div>';
+}
+function bindCheckin(p,i){
+ document.querySelectorAll("[data-ci]").forEach(function(b){b.addEventListener("click",function(){p.done[i]=b.dataset.ci;save();drawPlan();drawToday()})});
+}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-herb]");if(a){e.preventDefault();openHerb(H.filter(function(h){return h.id===a.dataset.herb})[0])}});
+
+/* ---------- Today ---------- */
+function drawToday(){
+ var n=Math.floor(Date.now()/864e5),t=TIPS[n%TIPS.length];
+ $("tipTitle").textContent=t[0];$("tipText").textContent=t[1];$("tipSrc").textContent=t[2]?"Source: "+t[2]:"";
+ var p=S.plan,c=$("todayPlan");
+ if(!S.checked){c.innerHTML='<h3>Start here</h3><p>Two minutes: tell us about any medicines or health conditions, so your tips are safe for you.</p><button class="btn" data-go="safety">Do my safety check</button>';}
+ else if(!p){c.innerHTML='<h3>Make your plan</h3><p>Pick one goal and how much time you have. We do the rest.</p><button class="btn" data-go="plan">Build my plan</button>';}
+ else{var di=dayIndex(p);if(di>=p.len){c.innerHTML='<h3>Your plan is complete 🎉</h3><p>Well done. Start a new one when you are ready.</p><button class="btn" data-go="plan">New plan</button>'}
+  else{var i=Math.max(di,0);c.innerHTML='<h3>Today · Day '+(i+1)+' of '+p.len+'</h3>'+itemsHTML(p.days[i])+checkinHTML(p,i);bindCheckin(p,i)}}
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
+
+/* ---------- Workout ---------- */
+function wGentle(){var r=document.querySelector('input[name="wver"]:checked');return r?r.value==="gentle":gentleNeeded()}
+function drawEx(){
+ if(!document.querySelector('input[name="wver"]:checked'))document.querySelector('input[name="wver"][value="'+(gentleNeeded()?"gentle":"standard")+'"]').checked=true;
+ var g=wGentle();
+ $("exList").innerHTML=EX.map(function(x){return '<li><b>'+esc(g?x[2]:x[0])+'</b>: '+esc(g?x[3]:x[1])+'</li>'}).join("");
+}
+document.querySelectorAll('input[name="wver"]').forEach(function(r){r.addEventListener("change",drawEx)});
+var W=null;
+function say(t){try{if("speechSynthesis" in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";speechSynthesis.speak(u)}}catch(e){}}
+var AC=null;function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.15)}catch(e){}}
+$("startW").addEventListener("click",function(){
+ var g=wGentle();W={i:0,phase:"work",left:WORK,g:g,paused:false};
+ $("timerCard").classList.remove("hide");$("startW").disabled=true;
+ setEx();W.t=setInterval(tick,1000);$("timerCard").scrollIntoView({behavior:"smooth"});
+});
+function exN(i){return W.g?EX[i][2]:EX[i][0]}
+function setEx(){
+ var x=EX[W.i];
+ if(W.phase==="work"){$("wStep").textContent="Move "+(W.i+1)+" of 12";$("wName").textContent=exN(W.i);$("wHow").textContent=W.g?x[3]:x[1];$("wNext").textContent=W.i<11?"Next: "+exN(W.i+1):"Last one!";say(exN(W.i))}
+ else{$("wStep").textContent="Rest";$("wName").textContent="Breathe";$("wHow").textContent="Shake out your arms and legs.";$("wNext").textContent="Next: "+exN(W.i+1);say("Rest. Next, "+exN(W.i+1))}
+ $("wTime").textContent=W.left;bar();
+}
+function bar(){var total=12*WORK+11*REST,el=W.i*(WORK+REST)+(W.phase==="work"?WORK-W.left:WORK+REST-W.left);$("wBar").style.width=Math.min(100,el/total*100)+"%"}
+function tick(){
+ if(W.paused)return;W.left--;
+ if(W.left<=3&&W.left>0)beep();
+ if(W.left<=0){
+  if(W.phase==="work"){if(W.i===11)return finish();W.phase="rest";W.left=REST}
+  else{W.i++;W.phase="work";W.left=WORK}
+  setEx();return;
+ }
+ $("wTime").textContent=W.left;bar();
+}
+function finish(){
+ clearInterval(W.t);$("wStep").textContent="Done";$("wName").textContent="Well done 🎉";$("wTime").textContent="✓";$("wHow").textContent="Seven minutes for yourself. Drink some water.";$("wNext").textContent="";$("wBar").style.width="100%";say("Well done. Workout complete.");
+ S.workouts=S.workouts||{};S.workouts[todayKey()]=1;save();$("startW").disabled=false;W=null;
+}
+$("pauseW").addEventListener("click",function(){if(!W)return;W.paused=!W.paused;this.textContent=W.paused?"Resume":"Pause"});
+$("stopW").addEventListener("click",function(){if(W){clearInterval(W.t);W=null}try{speechSynthesis.cancel()}catch(e){}$("timerCard").classList.add("hide");$("startW").disabled=false;$("pauseW").textContent="Pause"});
+
+$("resetAll").addEventListener("click",function(e){e.preventDefault();if(confirm("Clear your safety answers and plan from this phone?")){localStorage.removeItem(LS);location.reload()}});
+
+drawSafety();drawToday();drawShop();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("/mylife-sw.js",{scope:"/mylife"}).catch(function(){})}
+})();
+</script>
+</body>
+</html>
