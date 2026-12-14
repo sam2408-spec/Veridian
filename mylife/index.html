@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Veridian Herbs – safe herbal tips and your own daily plan</title>
+<title>My Life – safe herbal tips and your own daily plan · Veridian</title>
 <meta name="description" content="Everyday herbal tips with the safety warnings included, a daily 7-minute workout, and a personal plan for sleep, stress, digestion, energy or focus. By Veridian Academy.">
-<link rel="canonical" href="https://veridian.lk/herbs">
+<link rel="canonical" href="https://veridian.lk/mylife">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/img/icon-512.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="manifest" href="/herbs/manifest.webmanifest">
+<link rel="manifest" href="/mylife/manifest.webmanifest">
 <meta name="theme-color" content="#1f5a3d">
 <style>
 :root{--bg:#f3f6f2;--card:#fff;--ink:#16261d;--mut:#4d5e54;--acc:#1f5a3d;--acc2:#2f7d55;--acc-ink:#fff;--line:#dbe4dc;--warn:#9b1c1c;--warnbg:#fdecec;--amber:#FDBA1E;--soft:#e8f1ea;color-scheme:light}
@@ -30,7 +30,7 @@ p{margin:0 0 10px;color:var(--mut)}
 .btn:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .warnbox{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14.5px}
-.warnbox b{display:block;margin-bottom:4px}
+.warnbox b{display:block;margin-bottom:4px}.warnbox li b{display:inline}
 .warnbox ul{margin:0;padding-left:18px}
 .pill{display:inline-block;font:600 12px/1.4 system-ui,sans-serif;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--acc)}
 .pill.strong{background:#d7f0df;color:#145233}.pill.some{background:#fff3cc;color:#6b4e00}.pill.little{background:#eee;color:#555}
@@ -67,7 +67,7 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
 <body>
 <main>
   <div class="draft">Draft preview. Not open to the public yet; no payments are taken.</div>
-  <h1>Veridian Herbs 🌿</h1>
+  <h1>My Life 🌿</h1>
   <p>Everyday herbal tips with the warnings included, a daily 7-minute workout, and a plan made for you.</p>
 
   <nav class="tabs" role="tablist" aria-label="Sections">
@@ -160,7 +160,7 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
 
   <!-- LIBRARY -->
   <section data-panel="library" class="hide">
-    <p>Food and tea amounts only. Faded cards are not suitable for you, based on your safety check.</p>
+    <p>Faded cards are not suitable for you, based on your safety check, or need a doctor’s advice first.</p>
     <div class="grid" id="herbGrid"></div>
   </section>
 
@@ -180,7 +180,7 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
   </section>
 
   <div class="foot">
-    <b>General wellness information only.</b> Not medical advice, diagnosis or treatment, and not Ayurvedic treatment. Talk to your doctor or pharmacist before using herbs, especially if you take medicines, are pregnant or breastfeeding, or have a health condition. Herb information is drawn from the US National Institutes of Health (NCCIH and the Office of Dietary Supplements) and is awaiting review by a registered Ayurvedic doctor and a pharmacist.<br><br>
+    <b>General wellness information only.</b> Not medical advice, diagnosis or treatment, and not Ayurvedic treatment. Talk to your doctor or pharmacist before using herbs, especially if you take medicines, are pregnant or breastfeeding, or have a health condition. Herb information is drawn from the US National Institutes of Health (NCCIH, the Office of Dietary Supplements and PubMed Central case reports) and Memorial Sloan Kettering's About Herbs, and is awaiting review by a registered Ayurvedic doctor and a pharmacist.<br><br>
     © Veridian Academy · <a href="/heartspace" style="color:inherit">Heartspace</a> · <a href="#" id="resetAll" style="color:inherit">Clear my data on this phone</a>
   </div>
 </main>
@@ -188,7 +188,7 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
 <dialog id="herbDlg"><div class="in" id="herbBody"></div><div class="in" style="padding-top:0"><button class="btn" id="closeDlg">Close</button></div></dialog>
 
 <script src="/vnav.js"></script>
-<script>VNav.draw("herbs")</script>
+<script>VNav.draw("mylife")</script>
 <script>
 (function(){
 "use strict";
@@ -212,7 +212,7 @@ var Q=[
  ["joints","I have knee, hip, back or shoulder pain"],
  ["othermeds","I take other regular medicines not listed here"]
 ];
-var LS="vherbs.v1";
+var LS="vmylife.v1";
 var S=load();
 function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
@@ -222,80 +222,164 @@ var hardStop=function(){return has("pregnant")||has("under18")};
 
 /* ---------- Herbs: food and tea amounts only ---------- */
 var H=[
- {id:"ginger",n:"Ginger",si:"ඉඟුරු (inguru)",ta:"இஞ்சி (inji)",ev:"some",
+ {id:"ginger",n:"Ginger",si:"ඉඟුරු (inguru)",ta:"இஞ்சி (inji)",
   use:"Used for an upset stomach and nausea.",
-  sci:"Some studies suggest ginger may help with nausea, including in pregnancy, but more research is needed.",
+  side:"Heartburn, gas or a mild stomach upset, mostly with larger amounts.",
   how:"2 to 3 thin slices of fresh ginger in hot water for 5 to 10 minutes, or add to curry. Up to 2 cups a day.",
   no:["bloodthin","surgery","pregnant"],notes:["May add to the effect of blood thinners.","In pregnancy, only with your doctor's advice."],
   goals:["digestion","energy"],when:"morning",src:"NIH NCCIH: Ginger"},
- {id:"turmeric",n:"Turmeric",si:"කහ (kaha)",ta:"மஞ்சள் (manjal)",ev:"little",
+ {id:"turmeric",n:"Turmeric",si:"කහ (kaha)",ta:"மஞ்சள் (manjal)",
   use:"Used in cooking and as a traditional anti-inflammatory spice.",
-  sci:"Research in people is limited and mixed. Turmeric supplements (capsules) have been linked to liver injury in some people; cooking amounts are not the same thing.",
+  side:"Cooking amounts rarely cause problems. Larger amounts can upset the stomach, and turmeric capsules have been linked to liver injury in some people.",
   how:"Cook with it as usual, or a pinch in warm milk with a pinch of black pepper at night. No capsules in this app.",
   no:["bloodthin","surgery","liver"],notes:["Supplements have been linked to liver injury.","May add to the effect of blood thinners.","Speak to your doctor if you have gallstones."],
   goals:["sleep","energy"],when:"evening",src:"NIH NCCIH: Turmeric"},
- {id:"coriander",n:"Coriander seed",si:"කොත්තමල්ලි (koththamalli)",ta:"கொத்தமல்லி (koththamalli)",ev:"little",
+ {id:"coriander",n:"Coriander seed",si:"කොත්තමල්ලි (koththamalli)",ta:"கொத்தமல்லி (koththamalli)",
   use:"A traditional Sri Lankan home drink for colds and digestion.",
-  sci:"Very little research in people. Enjoy it as a warm, comforting drink rather than a cure.",
+  side:"Rarely, an allergic reaction such as a rash or itching.",
   how:"1 tablespoon of lightly crushed seeds boiled in 2 cups of water for 10 minutes, with a little ginger. Strain.",
   no:["diabetes"],notes:["Might lower blood sugar slightly; check your levels if you take diabetes medicine.","Stop if you get a rash or itching."],
   goals:["digestion"],when:"evening",src:"NIH NCCIH herb safety guidance; traditional use"},
- {id:"cinnamon",n:"Ceylon cinnamon",si:"කුරුඳු (kurundu)",ta:"கறுவா (karuvaa)",ev:"little",
+ {id:"cinnamon",n:"Ceylon cinnamon",si:"කුරුඳු (kurundu)",ta:"கறுவா (karuvaa)",
   use:"A warming spice for tea and food.",
-  sci:"Studies on blood sugar are mixed and do not show cinnamon can treat diabetes. Ceylon (true) cinnamon contains far less coumarin than cassia cinnamon, which can harm the liver in large amounts.",
+  side:"Some people get mouth or lip irritation. Cassia cinnamon in large amounts contains coumarin, which can harm the liver; Ceylon cinnamon has far less.",
   how:"A small stick (or ¼ teaspoon) in tea or porridge. Choose Ceylon cinnamon.",
   no:["liver"],notes:["Large amounts of cassia cinnamon can harm the liver.","Do not use cinnamon in place of diabetes medicine."],
   goals:["energy","focus"],when:"morning",src:"NIH NCCIH: Cinnamon"},
- {id:"gotukola",n:"Gotukola (Indian pennywort)",si:"ගොටුකොළ (gotukola)",ta:"வல்லாரை (vallaarai)",ev:"little",
+ {id:"gotukola",n:"Gotukola (Indian pennywort)",si:"ගොටුකොළ (gotukola)",ta:"வல்லாரை (vallaarai)",
   use:"Eaten as mallum (මැල්ලුම්, a chopped leaf salad) and traditionally linked with memory.",
-  sci:"Small, early studies only. Rare reports of liver problems with gotukola supplements.",
+  side:"Stomach upset, nausea or drowsiness in some people. Rare liver problems have been reported with gotukola supplements.",
   how:"A handful of fresh leaves as mallum or kola kenda (කොළ කැඳ, herbal porridge) 2 to 3 times a week.",
   no:["liver","pregnant","mood","surgery"],notes:["Rare reports of liver problems with supplements.","May add to the effect of sleeping tablets."],
   goals:["focus"],when:"midday",src:"Memorial Sloan Kettering: Gotu kola; traditional use"},
- {id:"tulsi",n:"Holy basil (tulsi)",si:"මදුරුතලා (maduruthala)",ta:"துளசி (thulasi)",ev:"little",
+ {id:"tulsi",n:"Holy basil (tulsi)",si:"මදුරුතලා (maduruthala)",ta:"துளசி (thulasi)",
   use:"Used traditionally for stress and colds.",
-  sci:"A few small studies on stress, of low quality. Not enough to be sure it works.",
+  side:"Usually mild: nausea or loose stools in some people.",
   how:"5 to 6 fresh leaves in hot water for 5 minutes. Up to 2 cups a day.",
   no:["pregnant","bloodthin","diabetes","surgery"],notes:["Might lower blood sugar.","Might slow blood clotting."],
   goals:["stress"],when:"afternoon",src:"Memorial Sloan Kettering: Holy basil"},
- {id:"chamomile",n:"Chamomile",si:"කැමමයිල් (kæmamail)",ta:"சீமைச்சாமந்தி (seemai saamanthi)",ev:"some",
+ {id:"chamomile",n:"Chamomile",si:"කැමමයිල් (kæmamail)",ta:"சீமைச்சாமந்தி (seemai saamanthi)",
   use:"A gentle bedtime tea.",
-  sci:"Some small studies suggest it may help a little with sleep and anxiety. Results are not strong.",
+  side:"Allergic reactions in people sensitive to the daisy family, and drowsiness.",
   how:"1 tea bag in hot water for 5 minutes, about 45 minutes before bed.",
   no:["daisy","bloodthin","pregnant"],notes:["Avoid if allergic to daisy-family plants.","May interact with warfarin."],
   goals:["sleep","stress"],when:"evening",src:"NIH NCCIH: Chamomile"},
- {id:"peppermint",n:"Peppermint",si:"මින්ට් (mint)",ta:"புதினா (puthinaa)",ev:"some",
+ {id:"peppermint",n:"Peppermint",si:"මින්ට් (mint)",ta:"புதினா (puthinaa)",
   use:"For a bloated or crampy stomach.",
-  sci:"Enteric-coated peppermint oil capsules have reasonable evidence for irritable bowel symptoms. The tea is gentler and less studied.",
+  side:"Heartburn, especially in people who get acid reflux.",
   how:"A few fresh leaves or 1 tea bag in hot water after a meal.",
   no:["reflux"],notes:["Can make heartburn worse."],
   goals:["digestion"],when:"midday",src:"NIH NCCIH: Peppermint oil"},
- {id:"fenugreek",n:"Fenugreek",si:"උළුහාල් (uluhal)",ta:"வெந்தயம் (venthayam)",ev:"little",
+ {id:"fenugreek",n:"Fenugreek",si:"උළුහාල් (uluhal)",ta:"வெந்தயம் (venthayam)",
   use:"Used in curries and soaked overnight as a traditional morning drink.",
-  sci:"Some small studies on blood sugar, not strong enough to rely on.",
+  side:"Gas, bloating or loose stools, and a maple-syrup smell in sweat or urine. Allergic reactions can happen, especially in people allergic to peanuts or chickpeas.",
   how:"Use in cooking. Or soak 1 teaspoon of seeds overnight in a glass of water and drink the water in the morning.",
   no:["pregnant","diabetes","bloodthin","surgery"],notes:["Not safe in pregnancy beyond food amounts.","May lower blood sugar and slow clotting."],
   goals:["digestion","energy"],when:"morning",src:"NIH NCCIH: Fenugreek"},
- {id:"curryleaf",n:"Curry leaves",si:"කරපිංචා (karapincha)",ta:"கறிவேப்பிலை (karuveppilai)",ev:"little",
+ {id:"curryleaf",n:"Curry leaves",si:"කරපිංචා (karapincha)",ta:"கறிவேப்பிலை (karuveppilai)",
   use:"An everyday Sri Lankan leaf for flavour; also made into a green drink.",
-  sci:"Mainly lab and animal studies. Treat it as good food, not medicine.",
+  side:"No common side effects at food amounts.",
   how:"Add a sprig to dhal or curry, or blend a few leaves with water, lime and a little salt.",
   no:[],notes:["Food amounts are generally safe."],
   goals:["digestion","energy"],when:"midday",src:"Traditional food use"},
- {id:"greentea",n:"Green tea",si:"කොළ තේ (kola thé)",ta:"பச்சை தேநீர் (pachchai theneer)",ev:"some",
+ {id:"greentea",n:"Green tea",si:"කොළ තේ (kola thé)",ta:"பச்சை தேநீர் (pachchai theneer)",
   use:"A lighter caffeine drink for focus.",
-  sci:"Contains caffeine and L-theanine; may help alertness. Concentrated green tea extracts (pills) have been linked to liver injury and can lower the levels of some heart medicines.",
+  side:"From the caffeine: poor sleep, jitteriness, a fast heartbeat or an upset stomach. Concentrated green tea extracts (pills) have been linked to liver injury.",
   how:"1 to 2 cups before 2 pm. Drinks only, no extracts.",
   no:["bp","liver"],notes:["Extracts can lower levels of atorvastatin and nadolol.","Caffeine late in the day can spoil sleep."],
   goals:["focus","energy"],when:"morning",src:"NIH NCCIH: Green tea; NCCIH herb-drug interactions"},
- {id:"ashwagandha",n:"Ashwagandha",si:"අශ්වගන්ධා (ashwagandha)",ta:"அமுக்கரா (amukkaraa)",ev:"some",locked:true,
-  use:"Popular for stress and sleep. Shown here so you know why it is NOT in our plans.",
-  sci:"Some studies suggest it may help with stress and sleep for up to about 3 months. It has been linked to liver injury in some people, may affect thyroid function, and may interact with diabetes, blood pressure, sedative and immune medicines.",
-  how:"Not included in Veridian Herbs plans. Use only with your doctor's advice.",
+ {id:"moringa",n:"Moringa (drumstick) leaves",si:"මුරුංගා (murunga)",ta:"முருங்கை (murungai)",
+  use:"An everyday Sri Lankan green, cooked as a curry or mallum; valued in Ayurveda as nourishing.",
+  side:"Leaves in food are usually well tolerated; large amounts can cause loose stools. The root and bark are not safe to eat.",
+  how:"Cook a handful of fresh leaves as mallum, in dhal or in a curry, 2 to 3 times a week. Leaves and pods only.",
+  no:["diabetes","bp","thyroid","pregnant"],notes:["May lower blood sugar and blood pressure.","May affect thyroid medicine; take it at a different time and tell your doctor.","Never use the root or bark, especially in pregnancy."],
+  goals:["energy"],when:"midday",src:"Memorial Sloan Kettering: Moringa"},
+ {id:"cumin",n:"Cumin",si:"සූදුරු (suduru)",ta:"சீரகம் (seeragam)",
+  use:"Used in Ayurveda and home cooking for digestion (jeera water).",
+  side:"Rarely, heartburn or an allergic reaction.",
+  how:"1 teaspoon of seeds boiled in 2 cups of water for 5 minutes; sip warm after meals. Or roast and add to food.",
+  no:["diabetes","bloodthin","surgery"],notes:["Large amounts may lower blood sugar and slow clotting."],
+  goals:["digestion"],when:"midday",src:"Traditional food use; Memorial Sloan Kettering: Cumin"},
+ {id:"cardamom",n:"Cardamom",si:"එනසාල් (enasal)",ta:"ஏலக்காய் (elakkai)",
+  use:"A warming spice added to tea in Ayurveda and Sri Lankan homes.",
+  side:"Rarely, an allergic reaction.",
+  how:"Crush 1 or 2 pods into tea or milk.",
+  no:[],notes:["Speak to your doctor first if you have gallstones."],
+  goals:["digestion","stress"],when:"afternoon",src:"Traditional food use"},
+ {id:"amla",n:"Amla (Indian gooseberry)",si:"නෙල්ලි (nelli)",ta:"நெல்லி (nelli)",
+  use:"A key rasayana fruit in Ayurveda, eaten for general health and as a source of vitamin C.",
+  side:"Large amounts can cause loose stools or acidity.",
+  how:"Eat 1 fresh fruit, or a small glass of fresh nelli juice diluted with water. No extracts or capsules in this app.",
+  no:["bloodthin","diabetes","surgery"],notes:["May slow blood clotting and lower blood sugar."],
+  goals:["energy"],when:"morning",src:"Memorial Sloan Kettering: Amla"},
+ {id:"ranawara",n:"Ranawara",si:"රණවරා (ranawara)",ta:"ஆவாரை (aavaarai)",
+  use:"A traditional Sri Lankan herbal tea (Senna auriculata flowers), drunk for general wellbeing.",
+  side:"Loose stools in some people.",
+  how:"A small handful of dried flowers in hot water for 5 to 10 minutes. 1 cup a day.",
+  no:["diabetes","pregnant"],notes:["Might lower blood sugar.","Stop if you get loose stools."],
+  goals:["energy","stress"],when:"afternoon",src:"Traditional Sri Lankan use"},
+ {id:"belimal",n:"Beli mal (bael flower)",si:"බෙලි මල් (beli mal)",ta:"வில்வம் (vilvam)",
+  use:"A traditional cooling tea in Sri Lanka, used for digestion.",
+  side:"Stomach upset in some people.",
+  how:"A few dried flowers in hot water for 5 to 10 minutes, with a little coriander if you like. 1 cup a day.",
+  no:["diabetes","pregnant"],notes:["Might lower blood sugar."],
+  goals:["digestion","sleep"],when:"evening",src:"Traditional Sri Lankan use"},
+ {id:"ashwagandha",group:"ayur",n:"Ashwagandha",si:"අශ්වගන්ධා (ashwagandha)",ta:"அமுக்கரா (amukkaraa)",locked:true,
+  use:"A rasayana (රසායන, rasayana: rejuvenating tonic) herb used in Ayurveda for strength, stress and sleep.",
+  side:"Upset stomach, loose stools, nausea and drowsiness. It has been linked to liver injury in some people.",
+  how:"Not added to My Life plans. Use only with advice from your doctor or a registered Ayurvedic doctor.",
   no:["pregnant","thyroid","liver","diabetes","bp","mood"],notes:["May not be safe in pregnancy or breastfeeding.","May affect thyroid function and thyroid medicines.","Linked to liver injury in some people."],
-  goals:[],when:"",src:"NIH Office of Dietary Supplements: Ashwagandha"}
+  goals:[],when:"",src:"NIH Office of Dietary Supplements: Ashwagandha"},
+ {id:"triphala",group:"ayur",locked:true,n:"Triphala",si:"ත්‍රිඵලා (thriphala)",ta:"திரிபலா (thiripalaa)",
+  use:"A classic Ayurvedic blend of three fruits: amla (nelli), haritaki (අරළු, aralu) and bibhitaki (බුලු, bulu). Used for digestion and general health.",
+  side:"Loose stools, stomach cramps and gas.",
+  how:"Not added to plans. Dose and form depend on the person; ask a registered Ayurvedic doctor.",
+  no:["pregnant","bloodthin","diabetes"],notes:["Can cause loose stools and stomach cramps.","Not for pregnancy or breastfeeding.","May interact with some medicines; tell your doctor."],
+  goals:[],when:"",src:"Memorial Sloan Kettering: Triphala"},
+ {id:"brahmi",group:"ayur",locked:true,n:"Brahmi (water hyssop)",si:"ලුණුවිල (lunuwila)",ta:"நீர்ப்பிரமி (neerpirami)",
+  use:"A medhya rasayana (මේධ්‍ය රසායන, medhya rasayana: tonic for the mind) used in Ayurveda for memory.",
+  side:"Nausea, stomach cramps, loose stools, dry mouth and tiredness.",
+  how:"Not added to plans. Ask a registered Ayurvedic doctor.",
+  no:["pregnant","thyroid","mood"],notes:["Common side effects: nausea, cramps, loose stools.","May affect thyroid hormones and add to sedatives."],
+  goals:[],when:"",src:"Memorial Sloan Kettering: Bacopa"},
+ {id:"guduchi",group:"ayur",locked:true,n:"Guduchi (giloy)",si:"රසකිඳ (rasakinda)",ta:"சீந்தில் (seenthil)",
+  use:"A rasayana herb used in Ayurveda for immunity and fevers.",
+  side:"Liver injury has been reported, often months after starting: watch for yellow eyes or skin, dark urine, itching or unusual tiredness. It may also lower blood sugar.",
+  how:"Not added to plans. Use only under a registered Ayurvedic doctor, with care.",
+  no:["liver","pregnant","diabetes","surgery"],notes:["Linked to liver injury; stop and see a doctor if you notice yellow eyes, dark urine or tiredness.","Avoid if you have an autoimmune condition.","May lower blood sugar."],
+  goals:[],when:"",src:"NIH PubMed Central: Tinospora cordifolia (Guduchi/Giloy)-induced liver injury, a case review"},
+ {id:"shatavari",group:"ayur",locked:true,n:"Shatavari",si:"හාතාවාරිය (hathawariya)",ta:"தண்ணீர்விட்டான் (thanneervittaan)",
+  use:"Used in Ayurveda as a tonic for women's health.",
+  side:"Allergic reactions in people allergic to asparagus. It may lower blood sugar.",
+  how:"Not added to plans. Ask a registered Ayurvedic doctor.",
+  no:["pregnant","diabetes"],notes:["Avoid if allergic to asparagus.","May lower blood sugar.","Safety in pregnancy and breastfeeding is not known."],
+  goals:[],when:"",src:"Memorial Sloan Kettering: Shatavari"},
+ {id:"licorice",group:"ayur",locked:true,n:"Licorice root (yashtimadhu)",si:"වැල්මී (welmee)",ta:"அதிமதுரம் (athimathuram)",
+  use:"Used in Ayurveda for the throat, cough and digestion.",
+  side:"With regular use: high blood pressure, low potassium (muscle weakness, cramps), swelling and an irregular heartbeat.",
+  how:"Not added to plans. Use only with medical advice.",
+  no:["bp","heart","liver","pregnant"],notes:["Can raise blood pressure and cause heart rhythm problems.","Large amounts are unsafe in pregnancy.","Interacts with corticosteroids and other medicines."],
+  goals:[],when:"",src:"NIH NCCIH: Licorice root"},
+ {id:"neem",group:"ayur",locked:true,n:"Neem",si:"කොහොඹ (kohomba)",ta:"வேப்பம் (veppam)",
+  use:"Widely used in Ayurveda and Sri Lankan homes, mostly on the skin and as a twig for teeth.",
+  side:"Neem oil taken by mouth has caused vomiting, drowsiness and seizures, especially in young children. On the skin it can occasionally cause irritation.",
+  how:"Not added to plans. Do not swallow neem oil, and never give neem to children by mouth.",
+  no:["pregnant","diabetes","liver"],notes:["Neem oil by mouth is dangerous for children.","May lower blood sugar.","Not for pregnancy or for anyone trying to conceive."],
+  goals:[],when:"",src:"Memorial Sloan Kettering: Neem"}
 ];
-var EVL={strong:"Strong evidence",some:"Some evidence",little:"Little evidence (mostly traditional use)"};
+var WHY={
+ pregnant:["Pregnancy or breastfeeding","Herbs can affect the womb or pass to the baby. Use only normal food amounts, and only with your doctor's advice."],
+ bloodthin:["Blood thinners","This herb may slow blood clotting, which adds to blood thinners and raises the risk of bleeding or bruising."],
+ diabetes:["Diabetes medicine","This herb may lower blood sugar. With diabetes medicine, sugar can drop too low (shaking, sweating, confusion). Check your levels and tell your doctor."],
+ bp:["Blood pressure or heart medicine","This herb may change blood pressure or interact with heart medicines."],
+ thyroid:["Thyroid medicine","This herb may affect thyroid hormones or how well thyroid medicine works. Take it at a different time and tell your doctor."],
+ mood:["Antidepressants, sleeping tablets, anxiety or epilepsy medicine","This herb may add to the effect of sedatives or interact with these medicines."],
+ liver:["Liver or kidney disease","This herb can put extra strain on the liver or kidneys, so avoid it if yours are already affected."],
+ surgery:["Surgery in the next 2 weeks","This herb may affect bleeding or blood sugar during surgery. Stop it 2 weeks before."],
+ reflux:["Heartburn or acid reflux","This herb can relax the valve at the top of the stomach and make heartburn worse."],
+ daisy:["Daisy-family allergy","This herb can cause allergic reactions in people allergic to ragweed, daisies, marigold or chrysanthemum."],
+ heart:["Heart conditions","This herb can affect heart rhythm or blood pressure."]
+};
 
 /* ---------- Habits (no herbs): used for everyone, and the only items after a hard stop ---------- */
 var HB={
@@ -369,26 +453,28 @@ $("saveSafety").addEventListener("click",function(e){
 
 /* ---------- Herb suitability ---------- */
 function blockedBy(h){
- if(h.locked)return ["Not used in Veridian Herbs plans"];
+ if(h.locked)return [h.group==="ayur"?"Not added to plans automatically: use only with advice from a registered Ayurvedic doctor":"Not used in My Life plans"];
  if(hardStop())return [has("under18")?"Herbal tips are not offered under 18":"Herbal tips are switched off in pregnancy and breastfeeding"];
  return h.no.filter(has).map(function(f){var q=Q.filter(function(x){return x[0]===f})[0];return q?q[1]:f});
 }
 function drawLib(){
- $("herbGrid").innerHTML=H.map(function(h,i){
+ function card(h){var i=H.indexOf(h);
   var b=blockedBy(h);
-  return '<button class="card herb'+(b.length?" blocked":"")+'" data-i="'+i+'"><h3>'+esc(h.n)+'</h3><div class="names">'+esc(h.si)+' · '+esc(h.ta)+'</div><span class="pill '+h.ev+'">'+EVL[h.ev].split(" (")[0]+'</span>'+(b.length?'<p class="small" style="margin-top:8px;color:var(--warn)">Not suitable for you</p>':'')+'</button>';
- }).join("");
+  return '<button class="card herb'+(b.length?" blocked":"")+'" data-i="'+i+'"><h3>'+esc(h.n)+'</h3><div class="names">'+esc(h.si)+' · '+esc(h.ta)+'</div>'+(b.length?'<p class="small" style="margin-top:8px;color:var(--warn)">'+(h.locked&&!hardStop()&&!h.no.some(has)?'Ask an Ayurvedic doctor first':'Not suitable for you')+'</p>':'')+'</button>';
+ }
+ var k=H.filter(function(h){return h.group!=="ayur"}),a=H.filter(function(h){return h.group==="ayur"});
+ $("herbGrid").innerHTML='<h2 style="grid-column:1/-1;margin-top:4px">Kitchen herbs</h2><p style="grid-column:1/-1">Used in your plans, in food and tea amounts.</p>'+k.map(card).join("")+
+  '<h2 style="grid-column:1/-1;margin-top:14px">Ayurvedic herbs for general wellness</h2><p style="grid-column:1/-1">For learning. These are stronger and are not added to plans automatically: use them only with advice from a registered Ayurvedic doctor.</p>'+a.map(card).join("");
 }
 $("herbGrid").addEventListener("click",function(e){var c=e.target.closest(".herb");if(c)openHerb(H[+c.dataset.i])});
 function openHerb(h){
  var b=blockedBy(h);
  $("herbBody").innerHTML='<h2>'+esc(h.n)+'</h2><div class="names">Sinhala: '+esc(h.si)+' · Tamil: '+esc(h.ta)+'</div>'+
-  '<span class="pill '+h.ev+'">'+EVL[h.ev]+'</span>'+
-  (b.length?'<div class="warnbox"><b>Not suitable for you</b><ul>'+b.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>':'')+
-  '<h3 style="margin-top:12px">Traditional use</h3><p>'+esc(h.use)+'</p>'+
-  '<h3>What research says</h3><p>'+esc(h.sci)+'</p>'+
+  (b.length?'<div class="warnbox"><b>'+(h.locked&&!hardStop()&&!h.no.some(has)?'Ask a doctor first':'Not suitable for you')+'</b><ul>'+b.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>':'')+
+  '<h3 style="margin-top:12px">Uses</h3><p>'+esc(h.use)+'</p>'+
   '<h3>How to use it</h3><p>'+esc(h.how)+'</p>'+
-  '<div class="warnbox"><b>Who should not use this, or check with a doctor first</b><ul>'+h.notes.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'<li>Stop and get advice if you notice a rash, stomach upset, or any new symptom.</li></ul></div>'+
+  '<h3>Possible side effects</h3><p>'+esc(h.side)+' Stop and get advice if you notice a rash, stomach upset or any new symptom.</p>'+
+  '<div class="warnbox"><b>Take care if you have these conditions</b><ul>'+h.no.filter(function(f){return WHY[f]}).map(function(f){return '<li><b>'+esc(WHY[f][0])+':</b> '+esc(WHY[f][1])+'</li>'}).join("")+h.notes.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'+
   '<p class="small">Source: '+esc(h.src)+'. Last checked December 2026.</p>';
  $("herbDlg").showModal();
 }
@@ -500,7 +586,7 @@ $("stopW").addEventListener("click",function(){if(W){clearInterval(W.t);W=null}t
 $("resetAll").addEventListener("click",function(e){e.preventDefault();if(confirm("Clear your safety answers and plan from this phone?")){localStorage.removeItem(LS);location.reload()}});
 
 drawSafety();drawToday();
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("/herbs-sw.js",{scope:"/herbs"}).catch(function(){})}
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("/mylife-sw.js",{scope:"/mylife"}).catch(function(){})}
 })();
 </script>
 </body>

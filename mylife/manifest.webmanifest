@@ -1,8 +1,8 @@
 {
-  "name": "Veridian Herbs",
-  "short_name": "Herbs",
-  "start_url": "/herbs",
-  "scope": "/herbs",
+  "name": "My Life · Veridian",
+  "short_name": "My Life",
+  "start_url": "/mylife",
+  "scope": "/mylife",
   "display": "standalone",
   "background_color": "#f3f6f2",
   "theme_color": "#1f5a3d",
