@@ -1,0 +1,11 @@
+{
+  "name": "Veridian Herbs",
+  "short_name": "Herbs",
+  "start_url": "/herbs",
+  "scope": "/herbs",
+  "display": "standalone",
+  "background_color": "#f3f6f2",
+  "theme_color": "#1f5a3d",
+  "lang": "en",
+  "icons": [{"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]
+}
