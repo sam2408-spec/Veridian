@@ -41,7 +41,7 @@ p{margin:0 0 10px;color:var(--mut)}
 .herb.blocked{opacity:.55}
 label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
 label.opt:last-child{border-bottom:0}
-label.opt input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+label.opt input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
 .choices{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .choices label{border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;font-weight:600;font-size:14.5px;background:var(--card)}
 .choices input{position:absolute;opacity:0;pointer-events:none}
@@ -76,6 +76,7 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
     <button role="tab" data-tab="move">7-minute workout</button>
     <button role="tab" data-tab="library">Herbs</button>
     <button role="tab" data-tab="shop">Shop</button>
+    <button role="tab" data-tab="inquire">Inquire<span id="inqCount"></span></button>
     <button role="tab" data-tab="safety">My safety check</button>
   </nav>
 
@@ -172,7 +173,6 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
       <p id="shopIntro"></p>
       <label style="display:block"><b>Where should we deliver?</b><br>
         <select id="country" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:6px;background:var(--card);color:var(--ink)"></select></label>
-      <p class="small" style="margin-top:8px">Draft prices: estimated from online listings and to be confirmed with each supplier before launch.</p>
     </div>
     <div id="shopBody" class="hide">
     <div class="card">
@@ -182,23 +182,32 @@ ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:4px 0}
     </div>
     <div class="tabs" style="position:static;padding-top:0" id="shopCats"></div>
     <div class="grid" id="shopGrid"></div>
-    <div class="card" id="cartCard" style="margin-top:14px">
-      <h2>My order</h2>
+    <div class="row" style="margin-top:4px"><button class="btn" data-go="inquire">Go to my inquiry</button></div>
+    </div>
+  </section>
+
+  <!-- INQUIRE -->
+  <section data-panel="inquire" class="hide">
+    <div class="card">
+      <h2>Inquire</h2>
+      <p>Ask us about any product, price or delivery. We reply on WhatsApp. In Sri Lanka we deliver within 3 days; we also send overseas.</p>
+      <h3>Products I'm asking about</h3>
       <div id="cartList"></div>
-      <form id="orderForm" class="hide">
-        <label class="opt" style="display:block;border:0"><b>Name</b><br><input name="name" required autocomplete="name" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px"></label>
-        <label class="opt" style="display:block;border:0"><b>Phone (WhatsApp)</b><br><input name="phone" required type="tel" autocomplete="tel" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px"></label>
-        <label class="opt" style="display:block;border:0"><b>Delivery address</b><br><textarea name="addr" required rows="3" autocomplete="street-address" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px"></textarea></label>
-        <h3>Payment</h3>
-        <div class="choices">
-          <label id="codOpt"><input type="radio" name="pay" value="Cash on delivery" checked><span>Cash on delivery</span></label>
-          <label><input type="radio" name="pay" value="Bank transfer"><span>Bank transfer</span></label>
-        </div>
-        <label class="opt"><input type="checkbox" name="ok" required><span class="small">I have read the safety notes for each item. I will check with my doctor or pharmacist first if I take medicines, am pregnant or breastfeeding, or have a health condition.</span></label>
+      <form id="orderForm">
+        <label class="opt" style="display:block;border:0"><b>Name</b><br><input name="name" required autocomplete="name" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></label>
+        <label class="opt" style="display:block;border:0"><b>Phone (WhatsApp)</b><br><input name="phone" required type="tel" autocomplete="tel" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></label>
+        <label class="opt" style="display:block;border:0"><b>Country</b><br><select name="country" id="inqCountry" required style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></select></label>
+        <label class="opt" style="display:block;border:0"><b>City or delivery address</b> <span class="small">(optional)</span><br><textarea name="addr" rows="2" autocomplete="street-address" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></textarea></label>
+        <label class="opt" style="display:block;border:0"><b>My question</b> <span class="small">(optional)</span><br><textarea name="msg" rows="3" placeholder="For example: price and delivery time to Kandy" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)"></textarea></label>
+        <label class="opt"><input type="checkbox" name="ok" required><span class="small">I will read the safety notes for each product, and check with my doctor or pharmacist first if I take medicines, am pregnant or breastfeeding, or have a health condition.</span></label>
         <p class="small" id="deliveryNote"></p>
-        <button class="btn" type="submit">Send my order on WhatsApp</button>
+        <button class="btn" type="submit">Send my inquiry on WhatsApp</button>
       </form>
     </div>
+    <div class="card">
+      <h3>Talk to an Ayurvedic doctor</h3>
+      <p>Book a private phone or video talk with a registered Ayurvedic doctor, in Sinhala, Tamil or English.</p>
+      <button class="btn ghost" data-doctor="1">Book a talk on WhatsApp</button>
     </div>
   </section>
 
@@ -486,85 +495,70 @@ var EX=[
 var WORK=30,REST=10;
 function gentleNeeded(){return has("heart")||has("pregnant")||has("joints")||has("bp")||has("surgery")}
 
-/* ---------- Shop catalog (draft) ----------
-   lkr: estimated Sri Lankan price; usd: price for overseas buyers, from USD online listings (Kapruka, Lakpura).
-   g: estimated packed weight in grams, for the courier estimate. lk: true = Sri Lanka only.
-   All prices and courier rates are estimates to confirm before launch. */
+/* ---------- Shop catalog. No prices shown: customers send an inquiry on WhatsApp. lk: true = Sri Lanka only. ---------- */
 var SHOP_WA="94761718171";
 var P=[
- {c:"tea",id:"bm-gc",b:"Beam",n:"Ginger Coriander Tea",sz:"10 tea bags (20 g)",lkr:600,usd:2.00,g:60,d:"Ginger, coriander seed and green tea: a warm everyday cup.",no:["bloodthin","surgery"],w:["Contains green tea (caffeine): best before 2 pm.","Ginger may add to the effect of blood thinners."]},
- {c:"tea",id:"bm-kh",b:"Beam",n:"Kothala Himbutu Tea",sz:"20 tea bags (40 g)",lkr:900,usd:3.00,g:90,d:"Kothala himbutu (කොතල හිඹුටු, Salacia reticulata) with green tea, a traditional Sri Lankan infusion.",no:["diabetes","pregnant"],w:["Kothala himbutu may lower blood sugar: take care with diabetes medicine.","Contains green tea (caffeine)."]},
- {c:"tea",id:"bm-kp",b:"Beam",n:"Katupila Tea",sz:"10 tea bags (20 g)",lkr:300,usd:1.00,g:50,d:"Katupila (කටුපිල, Flueggea leucopyrus) with green tea, a light traditional cup.",no:["pregnant"],w:["The maker advises use under medical supervision.","Contains green tea (caffeine)."]},
- {c:"tea",id:"bm-gp",b:"Beam",n:"Ashta Gilanpasa Herbal Drink",sz:"8 tea bags (16 g)",lkr:400,usd:1.34,g:45,d:"Eight-herb traditional gilanpasa (ගිලන්පස, evening herbal drink): iramusu, beli mal, ranawara, coriander, nelli, rasakinda, curry leaves and cinnamon.",no:["liver","diabetes","pregnant"],w:["Contains rasakinda (guduchi), which has been linked to liver injury: avoid with liver disease, and stop if you notice yellow eyes or dark urine.","May lower blood sugar."],stock:"Check stock"},
- {c:"tea",id:"ln-gk",b:"Link Natural",n:"Gotukola Herbal Tea",sz:"25 tea bags (37.5 g)",lkr:900,usd:3.00,g:90,d:"Gotukola (ගොටුකොළ) herbal tea.",no:["liver","pregnant","mood"],w:["May add to the effect of sleeping tablets.","Rare reports of liver problems with gotukola supplements."]},
- {c:"tea",id:"ln-sm",b:"Link Natural",n:"Samahan Herbal Drink",sz:"Sachets (pack size to confirm)",lkr:900,usd:3.00,g:120,d:"Sri Lanka's best-known herbal drink, a blend of traditional herbs and spices taken hot.",no:["pregnant","diabetes"],w:["Read the full ingredient list on the pack before use.","Not for children or pregnancy without a doctor's advice."]},
- {c:"oil",id:"bk-bso",b:"Baraka",n:"Black Seed Oil",sz:"100 ml",lkr:1820,usd:6.07,g:220,d:"Cold-pressed black seed (kalu duru, කළු දුරු) oil, a traditional kitchen and wellness oil.",no:["pregnant","bloodthin","diabetes","bp","surgery"],w:["May lower blood sugar and blood pressure, and may slow clotting.","Not for pregnancy beyond food amounts."]},
- {c:"oil",id:"bk-vco",b:"Baraka",n:"Virgin Coconut Oil",sz:"750 ml",lkr:2950,usd:9.83,g:950,d:"Cold-pressed virgin coconut oil for cooking, skin and hair.",no:[],w:["High in saturated fat: use in normal cooking amounts."]},
- {c:"oil",id:"ln-mn",b:"Link Natural",n:"Mahanarayana Oil",sz:"Bottle (size to confirm)",lkr:300,usd:1.00,g:120,d:"A classic Ayurvedic massage oil (thailaya, තෛලය, herbal oil) for body massage.",no:[],w:["External use only. Do not swallow.","Patch-test on your arm first; avoid broken skin."]},
- {c:"oil",id:"ln-ny",b:"Link Natural",n:"Neelyadi Oil",sz:"Bottle (size to confirm)",lkr:300,usd:1.00,g:120,d:"A traditional Ayurvedic oil used for head massage.",no:[],w:["External use only.","Patch-test first; keep out of the eyes."]},
- {c:"oil",id:"ln-sc",b:"Link Natural",n:"Sheershapathi Hair Care Cool Hair Oil",sz:"100 ml",lkr:1500,usd:5.00,g:180,d:"An Ayurvedic cooling hair oil.",no:[],w:["External use only. Patch-test first."]},
- {c:"oil",id:"ln-ak",b:"Link Natural",n:"Sheershapathi Akalapalitha Hair Oil",sz:"100 ml",lkr:1200,usd:4.00,g:180,d:"A traditional Ayurvedic hair oil (akalapalitha, අකාලපලිත).",no:[],w:["External use only. Patch-test first."]},
- {c:"oil",id:"bk-je",b:"Baraka",n:"JointEase Oil",sz:"50 ml",lkr:790,usd:2.63,g:100,d:"A warming herbal rub oil for massage.",no:[],w:["External use only. Do not use on broken skin.","Keep away from eyes and children."]},
- {c:"oil",id:"bk-hair",b:"Baraka",n:"Hairmenn Hair Oil",sz:"110 ml",lkr:500,usd:1.67,g:180,d:"Herbal hair oil for men.",no:[],w:["External use only. Patch-test on your arm first."]},
- {c:"care",id:"bk-balm",b:"Baraka",n:"Herbal Balm",sz:"50 g",lkr:1200,usd:4.00,g:100,d:"A warming rub with black seed, cinnamon, clove, citronella and eucalyptus oils, menthol and camphor.",no:[],w:["External use only. Do not swallow.","Contains camphor: not for children under 2, and keep away from eyes, nose and broken skin."]},
- {c:"care",id:"bk-soap-h",b:"Baraka",n:"Bee Honey Soap",sz:"50 g",lkr:670,usd:2.24,g:70,d:"Gentle soap with bee honey.",no:[],w:["Stop if your skin gets red or itchy."]},
- {c:"care",id:"bk-soap-c",b:"Baraka",n:"Virgin Coconut Oil Soap",sz:"50 g",lkr:670,usd:2.24,g:70,d:"Mild soap made with virgin coconut oil.",no:[],w:["Stop if your skin gets red or itchy."]},
- {c:"care",id:"bk-cocole",b:"Baraka · Cocole",n:"Moisturising Face Cream",sz:"50 g",lkr:1890,usd:6.30,g:110,d:"Daily face moisturiser from Baraka's Cocole range.",no:[],w:["Patch-test first; stop if irritation appears."]},
- {c:"food",id:"bk-honey",b:"Baraka",n:"Bee Honey",sz:"275 g",lkr:1760,usd:5.86,g:450,lk:true,d:"Pure Sri Lankan bee honey for tea, porridge and toast.",no:["diabetes"],w:["Never give honey to a baby under 1 year old.","Honey is sugar: count it if you have diabetes."]}
+ {c:"tea",id:"bm-gc",b:"Beam",n:"Ginger Coriander Tea",sz:"10 tea bags (20 g)",d:"Ginger, coriander seed and green tea: a warm everyday cup.",no:["bloodthin","surgery"],w:["Contains green tea (caffeine): best before 2 pm.","Ginger may add to the effect of blood thinners."]},
+ {c:"tea",id:"bm-kh",b:"Beam",n:"Kothala Himbutu Tea",sz:"20 tea bags (40 g)",d:"Kothala himbutu (කොතල හිඹුටු, Salacia reticulata) with green tea, a traditional Sri Lankan infusion.",no:["diabetes","pregnant"],w:["Kothala himbutu may lower blood sugar: take care with diabetes medicine.","Contains green tea (caffeine)."]},
+ {c:"tea",id:"bm-kp",b:"Beam",n:"Katupila Tea",sz:"10 tea bags (20 g)",d:"Katupila (කටුපිල, Flueggea leucopyrus) with green tea, a light traditional cup.",no:["pregnant"],w:["The maker advises use under medical supervision.","Contains green tea (caffeine)."]},
+ {c:"tea",id:"bm-gp",b:"Beam",n:"Ashta Gilanpasa Herbal Drink",sz:"8 tea bags (16 g)",d:"Eight-herb traditional gilanpasa (ගිලන්පස, evening herbal drink): iramusu, beli mal, ranawara, coriander, nelli, rasakinda, curry leaves and cinnamon.",no:["liver","diabetes","pregnant"],w:["Contains rasakinda (guduchi), which has been linked to liver injury: avoid with liver disease, and stop if you notice yellow eyes or dark urine.","May lower blood sugar."],stock:"Check stock"},
+ {c:"tea",id:"ln-gk",b:"Link Natural",n:"Gotukola Herbal Tea",sz:"25 tea bags (37.5 g)",d:"Gotukola (ගොටුකොළ) herbal tea.",no:["liver","pregnant","mood"],w:["May add to the effect of sleeping tablets.","Rare reports of liver problems with gotukola supplements."]},
+ {c:"tea",id:"ln-sm",b:"Link Natural",n:"Samahan Herbal Drink",sz:"Sachets (pack size to confirm)",d:"Sri Lanka's best-known herbal drink, a blend of traditional herbs and spices taken hot.",no:["pregnant","diabetes"],w:["Read the full ingredient list on the pack before use.","Not for children or pregnancy without a doctor's advice."]},
+ {c:"oil",id:"bk-bso",b:"Baraka",n:"Black Seed Oil",sz:"100 ml",d:"Cold-pressed black seed (kalu duru, කළු දුරු) oil, a traditional kitchen and wellness oil.",no:["pregnant","bloodthin","diabetes","bp","surgery"],w:["May lower blood sugar and blood pressure, and may slow clotting.","Not for pregnancy beyond food amounts."]},
+ {c:"oil",id:"bk-vco",b:"Baraka",n:"Virgin Coconut Oil",sz:"750 ml",d:"Cold-pressed virgin coconut oil for cooking, skin and hair.",no:[],w:["High in saturated fat: use in normal cooking amounts."]},
+ {c:"oil",id:"ln-mn",b:"Link Natural",n:"Mahanarayana Oil",sz:"Bottle (size to confirm)",d:"A classic Ayurvedic massage oil (thailaya, තෛලය, herbal oil) for body massage.",no:[],w:["External use only. Do not swallow.","Patch-test on your arm first; avoid broken skin."]},
+ {c:"oil",id:"ln-ny",b:"Link Natural",n:"Neelyadi Oil",sz:"Bottle (size to confirm)",d:"A traditional Ayurvedic oil used for head massage.",no:[],w:["External use only.","Patch-test first; keep out of the eyes."]},
+ {c:"oil",id:"ln-sc",b:"Link Natural",n:"Sheershapathi Hair Care Cool Hair Oil",sz:"100 ml",d:"An Ayurvedic cooling hair oil.",no:[],w:["External use only. Patch-test first."]},
+ {c:"oil",id:"ln-ak",b:"Link Natural",n:"Sheershapathi Akalapalitha Hair Oil",sz:"100 ml",d:"A traditional Ayurvedic hair oil (akalapalitha, අකාලපලිත).",no:[],w:["External use only. Patch-test first."]},
+ {c:"oil",id:"bk-je",b:"Baraka",n:"JointEase Oil",sz:"50 ml",d:"A warming herbal rub oil for massage.",no:[],w:["External use only. Do not use on broken skin.","Keep away from eyes and children."]},
+ {c:"oil",id:"bk-hair",b:"Baraka",n:"Hairmenn Hair Oil",sz:"110 ml",d:"Herbal hair oil for men.",no:[],w:["External use only. Patch-test on your arm first."]},
+ {c:"care",id:"bk-balm",b:"Baraka",n:"Herbal Balm",sz:"50 g",d:"A warming rub with black seed, cinnamon, clove, citronella and eucalyptus oils, menthol and camphor.",no:[],w:["External use only. Do not swallow.","Contains camphor: not for children under 2, and keep away from eyes, nose and broken skin."]},
+ {c:"care",id:"bk-soap-h",b:"Baraka",n:"Bee Honey Soap",sz:"50 g",d:"Gentle soap with bee honey.",no:[],w:["Stop if your skin gets red or itchy."]},
+ {c:"care",id:"bk-soap-c",b:"Baraka",n:"Virgin Coconut Oil Soap",sz:"50 g",d:"Mild soap made with virgin coconut oil.",no:[],w:["Stop if your skin gets red or itchy."]},
+ {c:"care",id:"bk-cocole",b:"Baraka · Cocole",n:"Moisturising Face Cream",sz:"50 g",d:"Daily face moisturiser from Baraka's Cocole range.",no:[],w:["Patch-test first; stop if irritation appears."]},
+ {c:"food",id:"bk-honey",b:"Baraka",n:"Bee Honey",sz:"275 g",lk:true,d:"Pure Sri Lankan bee honey for tea, porridge and toast.",no:["diabetes"],w:["Never give honey to a baby under 1 year old.","Honey is sugar: count it if you have diabetes."]}
 ];
 var CATS={all:"All",tea:"Herbal teas",oil:"Herbal oils",care:"Balms and skin care",food:"Food"},CAT="all";
-/* Overseas courier estimate (USD): first 500 g, then each extra 500 g. Placeholder rates to replace with real Sri Lanka Post EMS or courier quotes. */
-var ZONES={A:{n:"South Asia",f:12,x:4},B:{n:"Middle East and East Asia",f:18,x:5},C:{n:"Europe and UK",f:25,x:7},D:{n:"Americas and Oceania",f:30,x:8}};
-var PACK_USD=3,PACK_G=150;
-var COUNTRIES=[["LK","Sri Lanka",""],["IN","India","A"],["MV","Maldives","A"],["PK","Pakistan","A"],["BD","Bangladesh","A"],["AE","United Arab Emirates","B"],["SA","Saudi Arabia","B"],["QA","Qatar","B"],["KW","Kuwait","B"],["OM","Oman","B"],["BH","Bahrain","B"],["MY","Malaysia","B"],["SG","Singapore","B"],["JP","Japan","B"],["KR","South Korea","B"],["GB","United Kingdom","C"],["IT","Italy","C"],["DE","Germany","C"],["FR","France","C"],["CH","Switzerland","C"],["EU","Other Europe","C"],["US","United States","D"],["CA","Canada","D"],["AU","Australia","D"],["NZ","New Zealand","D"],["XX","Other country","D"]];
+var COUNTRIES=[["LK","Sri Lanka"],["IN","India"],["MV","Maldives"],["PK","Pakistan"],["BD","Bangladesh"],["AE","United Arab Emirates"],["SA","Saudi Arabia"],["QA","Qatar"],["KW","Kuwait"],["OM","Oman"],["BH","Bahrain"],["MY","Malaysia"],["SG","Singapore"],["JP","Japan"],["KR","South Korea"],["GB","United Kingdom"],["IT","Italy"],["DE","Germany"],["FR","France"],["CH","Switzerland"],["EU","Other Europe"],["US","United States"],["CA","Canada"],["AU","Australia"],["NZ","New Zealand"],["XX","Other country"]];
 var CART=S.cart||{};
 function where(){var c=COUNTRIES.filter(function(x){return x[0]===S.country})[0];return c||null}
 function abroad(){var c=where();return !!(c&&c[0]!=="LK")}
-function price(it){return abroad()?it.usd:it.lkr}
-function money(n){return abroad()?"USD "+n.toFixed(2):"LKR "+Math.round(n).toLocaleString("en-LK")}
 function avail(it){return !(abroad()&&it.lk)}
-$("country").innerHTML='<option value="">Choose your country</option>'+COUNTRIES.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+'</option>'}).join("");
-$("country").addEventListener("change",function(){S.country=this.value;save();drawShop()});
+var OPTS='<option value="">Choose your country</option>'+COUNTRIES.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+'</option>'}).join("");
+$("country").innerHTML=OPTS;$("inqCountry").innerHTML=OPTS;
+function setCountry(v){S.country=v;save();drawShop()}
+$("country").addEventListener("change",function(){setCountry(this.value)});
+$("inqCountry").addEventListener("change",function(){setCountry(this.value)});
 function drawShop(){
- $("country").value=S.country||"";
+ $("country").value=S.country||"";$("inqCountry").value=S.country||"";
  var c=where();
- $("shopIntro").textContent=!c?"Tell us where you are first, so we can show the right prices.":abroad()?"Prices in US dollars. Packaging and courier to "+c[1]+" are added at checkout.":"Trusted Sri Lankan brands, delivered to your door within 3 days. Pay cash on delivery or by bank transfer.";
- $("shopBody").classList.toggle("hide",!c);if(!c)return;
+ $("shopIntro").textContent=!c?"Tell us where you are first, so we can show what we can send you.":abroad()?"We send overseas to "+c[1]+". Add what you like to your inquiry and we will reply with prices, packaging and courier.":"Trusted Sri Lankan brands, delivered to your door within 3 days. Add what you like to your inquiry and we will reply on WhatsApp.";
+ $("shopBody").classList.toggle("hide",!c);
+ if(c){
  $("shopCats").innerHTML=Object.keys(CATS).map(function(k){return '<button data-cat="'+k+'" aria-selected="'+(k===CAT)+'">'+CATS[k]+'</button>'}).join("");
  $("shopGrid").innerHTML=P.filter(function(it){return CAT==="all"||it.c===CAT}).map(function(it){
   var hit=it.no.filter(has),q=CART[it.id]||0,ok=avail(it);
-  return '<div class="card'+(ok?'':' blocked')+'"'+(ok?'':' style="opacity:.6"')+'><span class="pill">'+esc(it.b)+'</span><h3 style="margin-top:8px">'+esc(it.n)+'</h3><div class="names">'+esc(it.sz)+(it.stock?' · '+esc(it.stock):'')+'</div><p class="small">'+esc(it.d)+'</p>'+
+  return '<div class="card"'+(ok?'':' style="opacity:.6"')+'><span class="pill">'+esc(it.b)+'</span><h3 style="margin-top:8px">'+esc(it.n)+'</h3><div class="names">'+esc(it.sz)+(it.stock?' · '+esc(it.stock):'')+'</div><p class="small">'+esc(it.d)+'</p>'+
   '<div class="warnbox"><b>'+(hit.length?'Check with your doctor first':'Safety notes')+'</b><ul>'+hit.map(function(f){return WHY[f]?'<li><b>'+esc(WHY[f][0])+':</b> '+esc(WHY[f][1])+'</li>':''}).join("")+it.w.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'+
-  (ok?'<div class="row" style="justify-content:space-between"><b>'+money(price(it))+'</b><span class="row"><button class="btn ghost" data-q="-1" data-p="'+it.id+'" aria-label="Remove one">−</button><b style="min-width:20px;text-align:center">'+q+'</b><button class="btn" data-q="1" data-p="'+it.id+'" aria-label="Add one">+</button></span></div>':'<p class="small"><b>Sri Lanka only.</b> Many countries do not allow honey to be posted in.</p>')+'</div>';
+  (ok?(q?'<div class="row" style="justify-content:space-between"><span class="small">In your inquiry</span><span class="row"><button class="btn ghost" data-q="-1" data-p="'+it.id+'" aria-label="Remove one">−</button><b style="min-width:20px;text-align:center">'+q+'</b><button class="btn" data-q="1" data-p="'+it.id+'" aria-label="Add one">+</button></span></div>':'<button class="btn ghost" data-q="1" data-p="'+it.id+'">Add to inquiry</button>'):'<p class="small"><b>Sri Lanka only.</b> Many countries do not allow honey to be posted in.</p>')+'</div>';
  }).join("");
- $("codOpt").classList.toggle("hide",abroad());
- if(abroad()){var r=document.querySelector('input[name=pay][value="Bank transfer"]');if(r)r.checked=true}
- $("deliveryNote").textContent=abroad()?"Sent by international courier, usually 5 to 10 working days. Courier cost is an estimate until we confirm it on WhatsApp. Import duties or taxes in your country, if any, are paid by you.":"Delivery within 3 days. The delivery fee and final total are confirmed on WhatsApp before we send your order.";
+ }
+ $("deliveryNote").textContent=abroad()?"We will reply on WhatsApp with prices in US dollars, including packaging and courier. Import duties or taxes in your country, if any, are paid by you.":"We will reply on WhatsApp with prices and the delivery fee. Delivery within 3 days in Sri Lanka.";
  drawCart();
 }
 function cartItems(){return Object.keys(CART).filter(function(k){return CART[k]>0}).map(function(k){return {it:P.filter(function(x){return x.id===k})[0],q:CART[k]}}).filter(function(o){return o.it&&avail(o.it)})}
-function totals(){
- var items=cartItems(),sub=0,g=PACK_G;items.forEach(function(o){sub+=price(o.it)*o.q;g+=o.it.g*o.q});
- if(!abroad())return {items:items,sub:sub};
- var z=ZONES[where()[2]],ship=z.f+Math.max(0,Math.ceil((g-500)/500))*z.x;
- return {items:items,sub:sub,pack:PACK_USD,ship:ship,g:g,zone:z.n,total:sub+PACK_USD+ship};
-}
 function drawCart(){
- var t=totals();
- if(!t.items.length){$("cartList").innerHTML='<p>Your order is empty. Tap + to add items.</p>';$("orderForm").classList.add("hide");return}
- var h=t.items.map(function(o){return '<div class="day"><div class="k">'+o.q+' ×</div><div><b>'+esc(o.it.b+" "+o.it.n)+'</b> ('+esc(o.it.sz)+')<br><span class="small">'+money(price(o.it)*o.q)+'</span></div></div>'}).join("");
- h+=abroad()?'<p style="margin-top:10px">Items: '+money(t.sub)+'<br>Packaging: '+money(t.pack)+'<br>Courier to '+esc(where()[1])+' (about '+(t.g/1000).toFixed(1)+' kg, estimate): '+money(t.ship)+'<br><b>Estimated total: '+money(t.total)+'</b></p>':'<p style="margin-top:10px"><b>Items total: '+money(t.sub)+'</b> + delivery</p>';
- $("cartList").innerHTML=h;$("orderForm").classList.remove("hide");
+ var items=cartItems(),n=0;items.forEach(function(o){n+=o.q});
+ $("inqCount").textContent=n?" ("+n+")":"";
+ $("cartList").innerHTML=items.length?items.map(function(o){return '<div class="day"><div class="k">'+o.q+' ×</div><div><b>'+esc(o.it.b+" "+o.it.n)+'</b><br><span class="small">'+esc(o.it.sz)+'</span></div><button class="btn ghost" data-q="-1" data-p="'+o.it.id+'" aria-label="Remove one" style="margin-left:auto">−</button></div>'}).join(""):'<p class="small">None yet. Add products from the Shop tab, or just write your question below.</p>';
 }
 document.addEventListener("click",function(e){
  var c=e.target.closest("[data-cat]");if(c){CAT=c.dataset.cat;drawShop();return}
  var d=e.target.closest("[data-doctor]");if(d){window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent("Hello, I'd like to book a talk with an Ayurvedic doctor through My Life."+(where()?" I am in "+where()[1]+".":"")),"_blank");return}
  var b=e.target.closest("[data-q]");if(!b)return;var id=b.dataset.p;CART[id]=Math.max(0,(CART[id]||0)+(+b.dataset.q));S.cart=CART;save();drawShop()});
 $("orderForm").addEventListener("submit",function(e){
- e.preventDefault();var f=e.target,t=totals();
- var lines=t.items.map(function(o){return o.q+" x "+o.it.b+" "+o.it.n+" ("+o.it.sz+") - "+money(price(o.it)*o.q)});
- var sum=abroad()?"Items: "+money(t.sub)+"\nPackaging: "+money(t.pack)+"\nCourier estimate ("+(t.g/1000).toFixed(1)+" kg): "+money(t.ship)+"\nEstimated total: "+money(t.total):"Items total: "+money(t.sub)+" + delivery";
- var msg="New My Life order\n\n"+lines.join("\n")+"\n\n"+sum+"\nPayment: "+f.pay.value+"\n\nName: "+f.name.value+"\nPhone: "+f.phone.value+"\nCountry: "+where()[1]+"\nAddress: "+f.addr.value;
+ e.preventDefault();var f=e.target,items=cartItems();
+ var msg="My Life inquiry\n\n"+(items.length?"Products:\n"+items.map(function(o){return o.q+" x "+o.it.b+" "+o.it.n+" ("+o.it.sz+")"}).join("\n")+"\n\n":"")+(f.msg.value?"Question: "+f.msg.value+"\n\n":"")+"Name: "+f.name.value+"\nPhone: "+f.phone.value+"\nCountry: "+(where()?where()[1]:"")+(f.addr.value?"\nAddress: "+f.addr.value:"");
  window.open("https://wa.me/"+SHOP_WA+"?text="+encodeURIComponent(msg),"_blank");
 });
 
@@ -572,7 +566,7 @@ $("orderForm").addEventListener("submit",function(e){
 function show(t){
  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===t?"true":"false")});
  document.querySelectorAll("[data-panel]").forEach(function(p){p.classList.toggle("hide",p.dataset.panel!==t)});
- if(t==="library")drawLib();if(t==="plan")drawPlan();if(t==="today")drawToday();if(t==="move")drawEx();if(t==="shop")drawShop();
+ if(t==="library")drawLib();if(t==="plan")drawPlan();if(t==="today")drawToday();if(t==="move")drawEx();if(t==="shop"||t==="inquire")drawShop();
  window.scrollTo(0,0);
 }
 document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.tab)})});
@@ -730,7 +724,7 @@ $("stopW").addEventListener("click",function(){if(W){clearInterval(W.t);W=null}t
 
 $("resetAll").addEventListener("click",function(e){e.preventDefault();if(confirm("Clear your safety answers and plan from this phone?")){localStorage.removeItem(LS);location.reload()}});
 
-drawSafety();drawToday();
+drawSafety();drawToday();drawShop();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("/mylife-sw.js",{scope:"/mylife"}).catch(function(){})}
 })();
 </script>
